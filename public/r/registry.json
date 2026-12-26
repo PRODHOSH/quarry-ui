@@ -3820,6 +3820,112 @@
       }
     },
     {
+      "name": "ondee",
+      "type": "registry:block",
+      "title": "Ondée Salon",
+      "description": "A cinematic scroll site for a hair salon. The screen is a curtain of thousands of real 3D strands that follow the pointer. Scrolling runs new colour down from the roots and turns straight hair into waves and then curls, until the curtain opens onto the salon. Then services, prices by hair length, stylists and booking.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/depth-walk.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/depth-walk.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/ondee/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/ondee/assets.ts"
+        },
+        {
+          "path": "lib/ondee/data.ts",
+          "type": "registry:lib",
+          "target": "lib/ondee/data.ts"
+        },
+        {
+          "path": "components/ondee/film.ts",
+          "type": "registry:component",
+          "target": "components/ondee/film.ts"
+        },
+        {
+          "path": "components/ondee/hair.ts",
+          "type": "registry:component",
+          "target": "components/ondee/hair.ts"
+        },
+        {
+          "path": "components/ondee/page.tsx",
+          "type": "registry:component",
+          "target": "components/ondee/page.tsx"
+        },
+        {
+          "path": "app/preview/ondee/layout.tsx",
+          "type": "registry:page",
+          "target": "app/ondee/layout.tsx"
+        },
+        {
+          "path": "app/preview/ondee/page.tsx",
+          "type": "registry:page",
+          "target": "app/ondee/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/ondee. Run your dev server, open /ondee and scroll.\n\nEach look is four numbers and colours in LOOKS at the top of components/ondee/film.ts: how wavy, how curly, and the root, tip and shine colours. Services, prices by length and stylists are in lib/ondee/data.ts, and the words are in components/ondee/page.tsx. Phones draw fewer strands to stay smooth. The booking form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/ondee and change the path in lib/ondee/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/ondee",
+        "route": "/ondee",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Beauty"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",

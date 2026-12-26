@@ -28,7 +28,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { BookOpenText, LoaderCircle, Mail, Palette, Pizza, Smile, TrainFront, Wallpaper, Waves } from "lucide-react";
+import { BookOpenText, LoaderCircle, Mail, Palette, Pizza, Scissors, Smile, TrainFront, Wallpaper, Waves } from "lucide-react";
 import { BrandLogo } from "@/components/design/brand-logo";
 import { Bookmark } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -55,7 +55,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Blog: Newspaper,
   Startup: BookOpen,
 };
-const TEMPLATE_ICONS: Record<string, LucideIcon> = { "ai-chat": Bot, "file-manager": FileText, lms: GraduationCap, abyss: Waves, corvelle: TrainFront, tizzone: Pizza, mintwell: Smile };
+const TEMPLATE_ICONS: Record<string, LucideIcon> = { "ai-chat": Bot, "file-manager": FileText, lms: GraduationCap, abyss: Waves, corvelle: TrainFront, tizzone: Pizza, mintwell: Smile, ondee: Scissors };
 
 const TEMPLATE_GROUPS: { title: string; items: string[] }[] = [
   { title: "Applications", items: ["Dashboard", "Chat", "AI", "Admin panel", "SaaS"] },
