@@ -3502,6 +3502,112 @@
       }
     },
     {
+      "name": "corvelle",
+      "type": "registry:block",
+      "title": "Corvelle Night Train",
+      "description": "A cinematic scroll site for a sleeper train. Scrolling walks you from a snowy platform through the lounge and the dining car to a glass observation car, while the scenery runs past the windows and the night turns into sunrise over the sea. Then cabins, a timetable and booking.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/depth-walk.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/depth-walk.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/corvelle/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/corvelle/assets.ts"
+        },
+        {
+          "path": "lib/corvelle/data.ts",
+          "type": "registry:lib",
+          "target": "lib/corvelle/data.ts"
+        },
+        {
+          "path": "components/corvelle/film.ts",
+          "type": "registry:component",
+          "target": "components/corvelle/film.ts"
+        },
+        {
+          "path": "components/corvelle/page.tsx",
+          "type": "registry:component",
+          "target": "components/corvelle/page.tsx"
+        },
+        {
+          "path": "components/corvelle/scenery.ts",
+          "type": "registry:component",
+          "target": "components/corvelle/scenery.ts"
+        },
+        {
+          "path": "app/preview/corvelle/layout.tsx",
+          "type": "registry:page",
+          "target": "app/corvelle/layout.tsx"
+        },
+        {
+          "path": "app/preview/corvelle/page.tsx",
+          "type": "registry:page",
+          "target": "app/corvelle/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/corvelle. Run your dev server, open /corvelle and scroll.\n\nThe walk is made from still pictures with depth maps, so there is no video to load. Change the shots, doors and timing at the top of components/corvelle/film.ts, the words in components/corvelle/page.tsx, and cabins, times and fares in lib/corvelle/data.ts. The booking form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/corvelle and change the path in lib/corvelle/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/corvelle",
+        "route": "/corvelle",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Travel"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",

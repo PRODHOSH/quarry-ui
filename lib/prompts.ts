@@ -101,7 +101,7 @@ Steps
 1. Confirm this is a Next.js project using the App Router, Tailwind CSS and shadcn/ui. If there is no components.json, run \`npx shadcn@latest init\` first.
 2. Install the template with the shadcn CLI:
    npx shadcn@latest add ${registryUrl(item.name)}
-   It installs ${item.files.length} files and the packages framer-motion and lucide-react. If the CLI cannot run, fetch ${registryUrl(item.name)} and create each file at its "target" path with the content in the JSON.
+   It installs ${item.files.length} files and the packages ${item.dependencies.join(", ")}. If the CLI cannot run, fetch ${registryUrl(item.name)} and create each file at its "target" path with the content in the JSON.
 3. These files are created:
 
 ${files}
