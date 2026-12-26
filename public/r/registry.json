@@ -3714,6 +3714,112 @@
       }
     },
     {
+      "name": "mintwell",
+      "type": "registry:block",
+      "title": "Mintwell Dental",
+      "description": "A cinematic scroll site for a dentist, built around real 3D teeth. A molar turns, opens like a book to show enamel, dentine and pulp, then takes its place in a jaw where crooked teeth straighten under a clear aligner. It ends in the clinic, followed by prices, a first visit guide, questions and a time picker.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/depth-walk.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/depth-walk.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/mintwell/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/mintwell/assets.ts"
+        },
+        {
+          "path": "lib/mintwell/data.ts",
+          "type": "registry:lib",
+          "target": "lib/mintwell/data.ts"
+        },
+        {
+          "path": "components/mintwell/film.ts",
+          "type": "registry:component",
+          "target": "components/mintwell/film.ts"
+        },
+        {
+          "path": "components/mintwell/page.tsx",
+          "type": "registry:component",
+          "target": "components/mintwell/page.tsx"
+        },
+        {
+          "path": "components/mintwell/teeth.ts",
+          "type": "registry:component",
+          "target": "components/mintwell/teeth.ts"
+        },
+        {
+          "path": "app/preview/mintwell/layout.tsx",
+          "type": "registry:page",
+          "target": "app/mintwell/layout.tsx"
+        },
+        {
+          "path": "app/preview/mintwell/page.tsx",
+          "type": "registry:page",
+          "target": "app/mintwell/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/mintwell. Run your dev server, open /mintwell and scroll.\n\nPrices, opening times and questions are in lib/mintwell/data.ts, and the words are in components/mintwell/page.tsx. Camera shots and timing are in components/mintwell/film.ts, and the teeth, their materials and how crooked they start are in components/mintwell/teeth.ts. The booking form only shows a message, so connect it to your own system.\n\nThe models and the clinic picture load from the Quarry site until you copy them into public/films/mintwell and change the path in lib/mintwell/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/mintwell",
+        "route": "/mintwell",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Healthcare"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",

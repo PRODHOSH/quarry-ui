@@ -19,6 +19,8 @@ type Props = {
   mount: FilmMount;
   /** The first frame as a picture. It shows at once, and stays if the browser has no WebGL. */
   poster?: string;
+  /** For example `object-[72%_50%]`, to keep the subject in view on narrow screens. */
+  posterClassName?: string;
   /** Length of the film in screens of scrolling. */
   screens?: number;
   className?: string;
@@ -27,7 +29,7 @@ type Props = {
 };
 
 /** A pinned, full screen film that plays as the visitor scrolls through it. */
-export function Film({ mount, poster, screens = 9, className, canvasClassName, children }: Props) {
+export function Film({ mount, poster, posterClassName, screens = 9, className, canvasClassName, children }: Props) {
   const track = useRef<HTMLElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -57,7 +59,7 @@ export function Film({ mount, poster, screens = 9, className, canvasClassName, c
       <div ref={screen} className="sticky top-0 h-svh w-full overflow-hidden">
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <img src={poster} alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover", posterClassName)} />
         )}
         <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 size-full transition-opacity duration-700", state === "ready" ? "opacity-100" : "opacity-0", canvasClassName)} />
         {children}
