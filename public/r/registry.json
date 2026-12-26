@@ -4133,6 +4133,112 @@
       }
     },
     {
+      "name": "tickle",
+      "type": "registry:block",
+      "title": "Tickle Soda",
+      "description": "A cinematic scroll site for a drink brand. A wet 3D can spins in front of giant wriggling type and changes flavour as the colour bursts out behind it, fruit flies past, the whole screen fills with soda and then goes down in three gulps. Then a twelve-can case you mix yourself, ingredients, shops and ordering.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/tickle/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/tickle/assets.ts"
+        },
+        {
+          "path": "lib/tickle/data.ts",
+          "type": "registry:lib",
+          "target": "lib/tickle/data.ts"
+        },
+        {
+          "path": "components/tickle/can.ts",
+          "type": "registry:component",
+          "target": "components/tickle/can.ts"
+        },
+        {
+          "path": "components/tickle/film.ts",
+          "type": "registry:component",
+          "target": "components/tickle/film.ts"
+        },
+        {
+          "path": "components/tickle/page.tsx",
+          "type": "registry:component",
+          "target": "components/tickle/page.tsx"
+        },
+        {
+          "path": "components/tickle/soda.ts",
+          "type": "registry:component",
+          "target": "components/tickle/soda.ts"
+        },
+        {
+          "path": "app/preview/tickle/layout.tsx",
+          "type": "registry:page",
+          "target": "app/tickle/layout.tsx"
+        },
+        {
+          "path": "app/preview/tickle/page.tsx",
+          "type": "registry:page",
+          "target": "app/tickle/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/tickle. Run your dev server, open /tickle and scroll.\n\nThe can and its printed label are drawn in components/tickle/can.ts, so a new flavour only needs colours and a name in lib/tickle/data.ts. The drink, bubbles and fruit are in components/tickle/soda.ts, and the timing is in components/tickle/film.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/tickle and change the path in lib/tickle/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/tickle",
+        "route": "/tickle",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Shop"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",

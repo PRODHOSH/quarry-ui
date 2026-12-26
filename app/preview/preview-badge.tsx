@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 /** Full screen films use every edge of the window, so the link shrinks to a small tab there. */
-const FILMS = ["corvelle", "tizzone", "mintwell", "ondee", "aperta", "field-day"];
+const FILMS = ["corvelle", "tizzone", "mintwell", "ondee", "aperta", "field-day", "tickle"];
 
 const subscribe = () => () => {};
 
