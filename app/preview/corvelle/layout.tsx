@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Jost, Rozha_One } from "next/font/google";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni" });
+const rozha = Rozha_One({ subsets: ["latin"], weight: "400", variable: "--font-rozha" });
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className={`${bodoni.variable} ${jost.variable}`}>{children}</div>;
+  return <div className={`${rozha.variable} ${jost.variable}`}>{children}</div>;
 }

@@ -14,7 +14,7 @@ const mount = (ctx: FilmContext) => import("./film").then((m) => m.mountCorvelle
 
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--night)]";
 const brassButton = cn("inline-flex h-12 items-center justify-center rounded-[3px] bg-[var(--brass)] px-6 text-[15px] font-medium text-[#1a1206] transition-colors duration-200 hover:bg-[#dcb679]", focus);
-const display = "font-[family-name:var(--font-bodoni)] font-normal tracking-[-0.015em]";
+const display = "font-[family-name:var(--font-rozha)] font-normal tracking-[-0.015em]";
 
 export function CorvellePage() {
   const [cabin, setCabin] = useState<Cabin>(CABINS[1]);
@@ -51,7 +51,7 @@ function Nav() {
   );
 }
 
-const line = `${display} text-[clamp(2.6rem,6.1vw,6.4rem)] leading-[0.98] text-[var(--cream)]`;
+const line = `${display} text-[clamp(2.7rem,6.6vw,7rem)] leading-[0.94] text-[var(--cream)]`;
 const small = "text-[17px] leading-relaxed text-[var(--cream)]/85 md:text-[19px]";
 
 /** Shade behind a line of text, on the side the text sits. */

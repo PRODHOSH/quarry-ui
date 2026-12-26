@@ -13,7 +13,7 @@ const mount = (ctx: FilmContext) => import("./film").then((m) => m.mountMintwell
 
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-[var(--navy)] focus-visible:ring-offset-2";
 const button = cn("inline-flex h-12 items-center justify-center rounded-full bg-[var(--navy)] px-7 text-[16px] font-bold text-white transition-colors duration-200 hover:bg-[#2a478a]", focus);
-const display = "font-[family-name:var(--font-gabarito)] font-semibold tracking-[-0.025em]";
+const display = "font-[family-name:var(--font-gabarito)] font-black tracking-[-0.03em]";
 const wrap = "mx-auto max-w-[1360px] px-5 md:px-10";
 const title = cn(display, "text-balance text-[clamp(2.5rem,5vw,4.75rem)] leading-[1]");
 
@@ -61,7 +61,7 @@ function Nav() {
   );
 }
 
-const big = `${display} text-[clamp(3rem,7vw,7.25rem)] leading-[0.94]`;
+const big = `${display} text-[clamp(3.1rem,7.4vw,7.75rem)] leading-[0.88]`;
 const lead = "max-w-[25em] text-pretty text-[18px] leading-relaxed md:text-[20px]";
 /** Words sit on the left on wide screens and at the foot of the picture on phones. */
 const beside = "isolate absolute inset-x-5 bottom-9 md:inset-x-auto md:bottom-auto md:left-10 md:top-1/2 md:w-[46%] md:-translate-y-1/2 lg:left-[max(2.5rem,calc(50vw-720px))]";

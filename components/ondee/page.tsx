@@ -13,9 +13,9 @@ const mount = (ctx: FilmContext) => import("./film").then((m) => m.mountOndee(ct
 
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
 const button = cn("inline-flex h-[52px] items-center justify-center rounded-[14px] bg-[var(--wine)] px-7 text-[16px] font-semibold text-[#fdeee7] transition-colors duration-200 hover:bg-[#7c2430]", focus);
-const display = "font-[family-name:var(--font-belleza)] font-normal";
+const display = "font-[family-name:var(--font-caprasimo)] font-normal tracking-[-0.02em]";
 const wrap = "mx-auto max-w-[1440px] px-5 md:px-10";
-const title = cn(display, "text-balance text-[clamp(2.7rem,5.6vw,5.5rem)] leading-[0.98]");
+const title = cn(display, "text-balance text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98]");
 
 export function OndeePage() {
   const [service, setService] = useState("cut");
@@ -53,7 +53,7 @@ function Nav() {
   );
 }
 
-const big = `${display} text-[clamp(3.4rem,8.6vw,9rem)] leading-[0.92]`;
+const big = `${display} text-[clamp(3.1rem,8vw,8.4rem)] leading-[0.9]`;
 const lead = "max-w-[24em] text-pretty text-[18px] font-medium leading-relaxed md:text-[21px]";
 
 /** Shade behind the words, so they read over any colour of hair. */
@@ -156,8 +156,8 @@ function Prices({ length, onLength, onPick }: { length: number; onLength: (n: nu
           {PRICES.map((p) => (
             <li key={p.id} className="border-t border-[#fdeee7]/25 last:border-b">
               <a href="#book" onClick={() => onPick(p.id)} className={cn("group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 transition-colors hover:text-[var(--rose)] md:py-7", focus)}>
-                <span className={cn(display, "text-[clamp(1.75rem,3.2vw,2.9rem)] leading-none")}>{p.name}</span>
-                <span className={cn(display, "text-[clamp(1.75rem,3.2vw,2.9rem)] leading-none tabular-nums")}>€{p.from[length]}</span>
+                <span className={cn(display, "text-[clamp(1.5rem,2.5vw,2.3rem)] leading-none")}>{p.name}</span>
+                <span className={cn(display, "text-[clamp(1.5rem,2.5vw,2.3rem)] leading-none tabular-nums")}>€{p.from[length]}</span>
                 <span className="mt-2 text-[16px] text-[#fdeee7]/75">{p.time}</span>
               </a>
             </li>
@@ -250,7 +250,7 @@ function Footer() {
           {[...LINKS, { href: "#book", label: "Book" }].map((l) => <a key={l.href} href={l.href} className={cn("py-1.5 underline-offset-[7px] hover:underline", focus)}>{l.label}</a>)}
         </nav>
       </div>
-      <p aria-hidden className={cn(display, "mt-8 select-none pb-[0.1em] text-center text-[33vw] leading-[0.95] text-[var(--rose)]")}>Ondée</p>
+      <p aria-hidden className={cn(display, "mt-8 select-none pb-[0.1em] text-center text-[29vw] leading-[1] text-[var(--rose)]")}>Ondée</p>
     </footer>
   );
 }

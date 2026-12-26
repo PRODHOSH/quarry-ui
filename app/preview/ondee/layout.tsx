@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Belleza, Mulish } from "next/font/google";
+import { Caprasimo, Mulish } from "next/font/google";
 
-const belleza = Belleza({ subsets: ["latin"], weight: "400", variable: "--font-belleza" });
+const caprasimo = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-caprasimo" });
 const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish" });
 
 export const metadata: Metadata = {
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className={`${belleza.variable} ${mulish.variable}`}>{children}</div>;
+  return <div className={`${caprasimo.variable} ${mulish.variable}`}>{children}</div>;
 }
