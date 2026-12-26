@@ -4032,6 +4032,107 @@
       }
     },
     {
+      "name": "field-day",
+      "type": "registry:block",
+      "title": "Field Day Flowers",
+      "description": "A cinematic scroll site for a florist. You fly at stem height through ten thousand swaying flowers while giant words grow out of the field, the light goes from six in the morning to noon, and then the stems fly up and land in a bouquet. Then a bunch you build stem by stem, Friday flowers, care and ordering.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/field-day/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/field-day/assets.ts"
+        },
+        {
+          "path": "lib/field-day/data.ts",
+          "type": "registry:lib",
+          "target": "lib/field-day/data.ts"
+        },
+        {
+          "path": "components/field-day/film.ts",
+          "type": "registry:component",
+          "target": "components/field-day/film.ts"
+        },
+        {
+          "path": "components/field-day/meadow.ts",
+          "type": "registry:component",
+          "target": "components/field-day/meadow.ts"
+        },
+        {
+          "path": "components/field-day/page.tsx",
+          "type": "registry:component",
+          "target": "components/field-day/page.tsx"
+        },
+        {
+          "path": "app/preview/field-day/layout.tsx",
+          "type": "registry:page",
+          "target": "app/field-day/layout.tsx"
+        },
+        {
+          "path": "app/preview/field-day/page.tsx",
+          "type": "registry:page",
+          "target": "app/field-day/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/field-day. Run your dev server, open /field-day and scroll.\n\nThe field, the giant words and the flying bouquet are in components/field-day/meadow.ts. When each word stands and how the light changes is at the top of components/field-day/film.ts. Every stem is one cell of flowers.webp, and its name and price are in lib/field-day/data.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/field-day and change the path in lib/field-day/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/field-day",
+        "route": "/field-day",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Shop"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",
