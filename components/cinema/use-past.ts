@@ -9,9 +9,11 @@ export function usePast(id: string, offset = 80) {
     const el = document.getElementById(id);
     if (!el) return;
     const check = () => setPast(el.getBoundingClientRect().top <= offset);
-    const io = new IntersectionObserver(check, { rootMargin: `0px 0px -${Math.max(0, window.innerHeight - offset)}px 0px` });
-    io.observe(el);
-    return () => io.disconnect();
+    check();
+    // A scroll listener, not an observer: jumping from the top to the bottom of the page never "meets" the element.
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => { window.removeEventListener("scroll", check); window.removeEventListener("resize", check); };
   }, [id, offset]);
   return past;
 }

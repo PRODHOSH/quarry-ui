@@ -3608,6 +3608,112 @@
       }
     },
     {
+      "name": "tizzone",
+      "type": "registry:block",
+      "title": "Tizzone Pizzeria",
+      "description": "A cinematic scroll site for an Italian restaurant. Scrolling walks you in from the street, through the dining room and into the wood-fired oven, then the fire clears onto a table where seven dishes glide past on coloured cloth. Then the menu, the oven story, opening hours and table booking.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/depth-walk.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/depth-walk.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/tizzone/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/tizzone/assets.ts"
+        },
+        {
+          "path": "lib/tizzone/data.ts",
+          "type": "registry:lib",
+          "target": "lib/tizzone/data.ts"
+        },
+        {
+          "path": "components/tizzone/film.ts",
+          "type": "registry:component",
+          "target": "components/tizzone/film.ts"
+        },
+        {
+          "path": "components/tizzone/page.tsx",
+          "type": "registry:component",
+          "target": "components/tizzone/page.tsx"
+        },
+        {
+          "path": "components/tizzone/table.ts",
+          "type": "registry:component",
+          "target": "components/tizzone/table.ts"
+        },
+        {
+          "path": "app/preview/tizzone/layout.tsx",
+          "type": "registry:page",
+          "target": "app/tizzone/layout.tsx"
+        },
+        {
+          "path": "app/preview/tizzone/page.tsx",
+          "type": "registry:page",
+          "target": "app/tizzone/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/tizzone. Run your dev server, open /tizzone and scroll.\n\nDishes, prices, cloth colours and opening hours are in lib/tizzone/data.ts, and the words are in components/tizzone/page.tsx. To add a dish to the table, cut out a photo taken from directly above and add it to PLATES. The camera path is in components/tizzone/film.ts. The booking form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/tizzone and change the path in lib/tizzone/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/tizzone",
+        "route": "/tizzone",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Restaurant"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",

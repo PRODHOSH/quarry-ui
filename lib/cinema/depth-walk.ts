@@ -55,8 +55,11 @@ const vertexShader = `
   }`;
 
 const fragmentShader = `
-  uniform sampler2D uMap; uniform vec4 uDoor; uniform float uOpen, uKind, uFade, uGlow, uAt, uHorizon; uniform vec3 uTint, uEye;
+  uniform sampler2D uMap; uniform vec4 uDoor; uniform float uOpen, uKind, uFade, uGlow, uAt, uHorizon, uFire, uTime; uniform vec3 uTint, uEye;
   varying vec2 vUv; varying vec3 vPos;
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
   void main(){
     // Anything of this room that lies behind its own open doorway would show through the hole, so drop it.
     if (uOpen > 0.02 && -vPos.z > uAt + 0.12) {
@@ -80,20 +83,34 @@ const fragmentShader = `
       }
     }
     vec4 c = texture2D(uMap, p);
+    if (uFire > 0.0) {
+      // Flames in the picture come alive: bright orange areas are pushed upwards by moving noise.
+      vec2 q = p * vec2(16.0, 9.0);
+      float n = noise(q * 1.6 - vec2(0.0, uTime * 3.4)) + noise(q * 3.7 - vec2(uTime * 0.6, uTime * 6.0)) * 0.5 - 0.75;
+      float hot = smoothstep(0.52, 0.95, c.r) * smoothstep(0.75, 0.25, c.b) * smoothstep(0.16, 0.45, c.g);
+      vec4 m = texture2D(uMap, p + vec2(n * 0.010, -abs(n) * 0.022) * hot * uFire);
+      c.rgb = mix(c.rgb, m.rgb, hot);
+      c.rgb *= 1.0 + uFire * hot * (0.55 * n + 0.18);
+      c.rgb *= 1.0 + uFire * 0.07 * (noise(vec2(uTime * 7.0, 3.0)) - 0.5);
+    }
     alpha *= c.a;
     if (alpha < 0.01) discard;
     vec3 col = c.rgb * uTint;
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col += col * smoothstep(0.55, 1.0, lum) * uGlow;
+    // A flame that is half gone should glow orange, not turn grey.
+    if (uFire > 0.0) col = mix(col, col * vec3(1.6, 0.62, 0.12), smoothstep(0.95, 0.3, alpha));
     gl_FragColor = vec4(col, alpha * uFade);
   }`;
 
-type Room = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; doorAt: number; origin: number; door?: Door; plate: Plate };
+type Room = { scene: THREE.Scene; x: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; doorAt: number; origin: number; door?: Door; plate: Plate };
 
 export type DepthWalk = {
   /** World distance from the first camera position to each plate's own viewpoint, then to the end. */
   stops: number[];
   rooms: Room[];
+  /** Hangs an object in a room, at a picture position (0 to 1) and a distance in metres. Returns the size of the whole picture there. */
+  hang: (index: number, object: THREE.Object3D, u: number, v: number, distance: number) => { width: number; height: number };
   /** Fits the lens to the window so a plate covers it, and returns the vertical field of view. */
   fit: () => void;
   /** Places the camera `z` metres down the walk. Returns the index of the room it stands in. */
@@ -143,6 +160,7 @@ export async function createDepthWalk(stage: Stage, plates: Plate[], onProgress?
   }));
 
   let origin = 0;
+  let side = 0;
   const stops: number[] = [];
   const rooms = parts.map(({ plate, map, depth, ints }): Room => {
     const door = plate.door;
@@ -161,23 +179,26 @@ export async function createDepthWalk(stage: Stage, plates: Plate[], onProgress?
         uDoor: { value: door ? new THREE.Vector4(door.rect[0], 1 - door.rect[3], door.rect[2], 1 - door.rect[1]) : new THREE.Vector4(2, 2, 3, 3) },
         uOpen: { value: 0 }, uKind: { value: door?.kind === "melt" ? 1 : 0 }, uFade: { value: 1 }, uGlow: { value: 0.18 },
         uTint: { value: new THREE.Color(1, 1, 1) }, uAt: { value: Number.isFinite(doorAt) ? doorAt : 1e6 }, uEye: { value: new THREE.Vector3() },
+        uFire: { value: 0 }, uTime: { value: 0 },
       },
     });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.frustumCulled = false;
-    mesh.position.z = -origin;
-    const room = { mesh, doorAt, origin, door, plate };
+    mesh.position.set(side, 0, -origin);
+    const scene = new THREE.Scene();
+    scene.add(mesh);
+    const room = { scene, x: side, mesh, doorAt, origin, door, plate };
     stops.push(origin);
     if (door) {
       // The next viewpoint sits where the door frame has just left the screen, which hides the join.
       const half = ((door.rect[2] - door.rect[0]) / 2) * 2 * TAN * RATIO * doorAt;
+      side += ((door.rect[0] + door.rect[2]) / 2 - 0.5) * 2 * TAN * RATIO * doorAt;
       origin += doorAt - (door.lead ?? Math.min(doorAt * 0.35, half / (TAN * RATIO)));
     }
     return room;
   });
   stops.push(origin);
 
-  const layers = rooms.map((r) => { const s = new THREE.Scene(); s.add(r.mesh); return s; });
   let at = 0;
 
   const fit = () => {
@@ -192,13 +213,24 @@ export async function createDepthWalk(stage: Stage, plates: Plate[], onProgress?
 
   return {
     stops, rooms, fit,
+    hang(index, object, u, v, distance) {
+      const room = rooms[index];
+      const height = 2 * TAN * distance;
+      const width = height * RATIO;
+      object.position.set(room.x + (u - 0.5) * width, ((room.plate.horizon ?? 0.5) - v) * height, -room.origin - distance);
+      room.scene.add(object);
+      return { width, height };
+    },
     move(z, look = {}) {
-      stage.camera.position.set(look.x ?? 0, look.y ?? 0, -z);
       stage.camera.rotation.set(look.pitch ?? 0, look.yaw ?? 0, look.roll ?? 0, "YXZ");
       at = 0;
       for (let i = 0; i < rooms.length; i++) if (z >= rooms[i].origin - 0.0001) at = i;
-      rooms[at].mesh.material.uniforms.uEye.value.set(look.x ?? 0, look.y ?? 0, rooms[at].origin - z);
       const next = rooms[at + 1];
+      // Doors are not always in the middle of the picture, so the path bends towards the next one.
+      const bend = next ? THREE.MathUtils.smoothstep(z, rooms[at].origin, next.origin) * (next.x - rooms[at].x) : 0;
+      const x = bend + (look.x ?? 0);
+      stage.camera.position.set(rooms[at].x + x, look.y ?? 0, -z);
+      rooms[at].mesh.material.uniforms.uEye.value.set(x, look.y ?? 0, rooms[at].origin - z);
       const [from, to] = rooms[at].door?.fade ?? [0.3, 0.02];
       rooms[at].mesh.material.uniforms.uFade.value = next ? THREE.MathUtils.smoothstep(next.origin - z, to, from) : 1;
       return at;
@@ -212,9 +244,9 @@ export async function createDepthWalk(stage: Stage, plates: Plate[], onProgress?
       const next = rooms[at + 1];
       const door = rooms[at].mesh.material.uniforms.uOpen.value as number;
       if (outside && at + 1 >= outside.from) renderer.render(outside.scene, camera);
-      if (next && door > 0.001) { renderer.clearDepth(); renderer.render(layers[at + 1], camera); }
+      if (next && door > 0.001) { renderer.clearDepth(); renderer.render(next.scene, camera); }
       renderer.clearDepth();
-      renderer.render(layers[at], camera);
+      renderer.render(rooms[at].scene, camera);
     },
   };
 }
