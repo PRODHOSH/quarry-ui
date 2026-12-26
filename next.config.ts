@@ -7,7 +7,9 @@ const longCache = [{ key: "Cache-Control", value: "public, max-age=86400, s-maxa
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return ["/thumbs/:path*", "/r/:path*", "/design-md/:path*", "/doodles/:path*", "/brand/:path*"].map((source) => ({ source, headers: longCache }));
+    // Installed film templates load their pictures from here until they are self hosted, so other sites may read them.
+    const films = { source: "/films/:path*", headers: [...longCache, { key: "Access-Control-Allow-Origin", value: "*" }] };
+    return [films, ...["/thumbs/:path*", "/r/:path*", "/design-md/:path*", "/doodles/:path*", "/brand/:path*"].map((source) => ({ source, headers: longCache }))];
   },
 };
 
