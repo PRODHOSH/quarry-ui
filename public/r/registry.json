@@ -3926,6 +3926,112 @@
       }
     },
     {
+      "name": "aperta",
+      "type": "registry:block",
+      "title": "Aperta Eye Clinic",
+      "description": "A cinematic scroll site for an optician or eye clinic. The camera skims over an iris with real relief, the pupil opens in the dark and you fly through it into a blurred view of the sea, where test lenses swing in one by one until everything is sharp. Then a picture that shows how others see, the exam, prices and booking.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/depth-walk.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/depth-walk.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/aperta/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/aperta/assets.ts"
+        },
+        {
+          "path": "lib/aperta/data.ts",
+          "type": "registry:lib",
+          "target": "lib/aperta/data.ts"
+        },
+        {
+          "path": "components/aperta/eye.ts",
+          "type": "registry:component",
+          "target": "components/aperta/eye.ts"
+        },
+        {
+          "path": "components/aperta/film.ts",
+          "type": "registry:component",
+          "target": "components/aperta/film.ts"
+        },
+        {
+          "path": "components/aperta/page.tsx",
+          "type": "registry:component",
+          "target": "components/aperta/page.tsx"
+        },
+        {
+          "path": "app/preview/aperta/layout.tsx",
+          "type": "registry:page",
+          "target": "app/aperta/layout.tsx"
+        },
+        {
+          "path": "app/preview/aperta/page.tsx",
+          "type": "registry:page",
+          "target": "app/aperta/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/aperta. Run your dev server, open /aperta and scroll.\n\nThe iris is one photo unrolled into a strip, so the pupil can open and close. Its relief, light and dome are in components/aperta/eye.ts, and the camera path and the three test lenses are in components/aperta/film.ts. Prices, exam steps and the vision simulator are in lib/aperta/data.ts, and the words are in components/aperta/page.tsx. The booking form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/aperta and change the path in lib/aperta/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/aperta",
+        "route": "/aperta",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Healthcare"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",
