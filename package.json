@@ -4,21 +4,21 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/make-media.mjs && shadcn build && next build",
-    "start": "next start",
+    "build": "node scripts/make-media.mjs && shadcn build && next build && node scripts/make-images.mjs && node scripts/make-edge.mjs",
+    "start": "wrangler dev",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc -p worker",
     "registry:build": "shadcn build",
     "demos": "node scripts/make-demos.mjs",
     "media": "node scripts/make-media.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "dev:api": "wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
-    "@supabase/supabase-js": "^2.118.0",
     "@thesvg/react": "^3.3.11",
-    "@vercel/analytics": "^2.0.1",
     "@xterm/xterm": "^6.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^13.5.0",
@@ -34,6 +34,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@tailwindcss/postcss": "^4",
     "@types/matter-js": "^0.20.2",
     "@types/node": "^20",
@@ -43,8 +44,10 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "shadcn": "^4.21.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   },
   "description": "Free, open source React components and app templates with real motion, distributed as a shadcn registry.",
   "license": "MIT",
@@ -52,7 +55,7 @@
     "type": "git",
     "url": "git+https://github.com/PRODHOSH/quarry-ui.git"
   },
-  "homepage": "https://quarry-ui.vercel.app",
+  "homepage": "https://quarryui.tech",
   "bugs": {
     "url": "https://github.com/PRODHOSH/quarry-ui/issues"
   },

@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <LegalDoc
       title="Privacy Policy"
-      updated="24 October 2026"
+      updated="27 December 2026"
       intro={
         <>
           <p>{SITE_NAME} is a free, open source library of components and templates. We collect as little as we can, and this page explains exactly what that is and why.</p>
@@ -28,6 +28,7 @@ export default function PrivacyPage() {
                 <li><strong>If you bookmark something:</strong> which item you saved, linked to your account.</li>
                 <li><strong>If you copy a prompt without signing in:</strong> a small counter stored in a cookie, plus a one way scrambled version of your network address so the free limit can be enforced. We cannot turn the scrambled value back into your address.</li>
                 <li><strong>If you visit any page:</strong> basic usage data through Google Analytics, such as the pages you view, your approximate location, your browser and device type.</li>
+                <li><strong>How you use a page:</strong> Microsoft Clarity records clicks, scrolling and mouse movement, so we can replay a visit and see what is confusing. What you type is hidden.</li>
               </ul>
             </>
           ),
@@ -49,10 +50,10 @@ export default function PrivacyPage() {
             <>
               <p>We use a few services to run the site. Each one processes data only to provide its service.</p>
               <ul>
-                <li><strong>Supabase</strong> stores accounts, bookmarks and the waiting list.</li>
                 <li><strong>Google and GitHub</strong> handle sign in when you choose them.</li>
-                <li><strong>Vercel</strong> hosts the site and sees standard request data such as your IP address.</li>
+                <li><strong>Cloudflare</strong> hosts the site, stores accounts, bookmarks and the waiting list, and sees standard request data such as your IP address.</li>
                 <li><strong>Google Analytics</strong> measures usage.</li>
+                <li><strong>Microsoft Clarity</strong> shows us how pages are used, through heatmaps and session replays. See the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noreferrer">Microsoft Privacy Statement</a>.</li>
               </ul>
               <p>Some demo images load from third party image services such as picsum.photos and randomuser.me, which means your browser contacts them when those images appear.</p>
               <p>We do not sell your information and we do not use it for advertising.</p>
@@ -63,7 +64,7 @@ export default function PrivacyPage() {
           title: "Cookies and local storage",
           body: (
             <>
-              <p>We use a small cookie to count free prompt copies, and your browser keeps a sign in session if you log in. Google Analytics sets its own cookies to tell visits apart.</p>
+              <p>We use a small cookie to count free prompt copies, and two more to keep you signed in if you log in. Google Analytics and Microsoft Clarity set their own cookies to tell visits apart.</p>
               <p>You can block or delete cookies in your browser settings. The site still works, though your free copy count and sign in may reset. You can also opt out of Google Analytics with <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer">Google&rsquo;s browser add on</a>.</p>
             </>
           ),

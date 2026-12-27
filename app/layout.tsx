@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { Suspense } from "react";
-import { Analytics } from "@vercel/analytics/next";
 import { AppShell } from "@/components/shell/app-shell";
 import { getNav } from "@/lib/nav";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -48,6 +47,7 @@ const generalSans = localFont({
 const geistMono = localFont({ src: "./fonts/GeistMono.woff2", weight: "100 900", variable: "--font-geist-mono" });
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-PGZKRBR77B";
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "zzoo1ysf72";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,12 +69,19 @@ gtag("js", new Date());
 gtag("config", "${GA_ID}");`}</Script>
           </>
         )}
+        {/* Waits until the page is done, and skips the previews that run inside a frame. */}
+        {CLARITY_ID && (
+          <Script id="clarity" strategy="lazyOnload">{`if (window.top === window) (function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "${CLARITY_ID}");`}</Script>
+        )}
         <Suspense fallback={null}>
           <AppShell nav={getNav()}>
             {children}
           </AppShell>
         </Suspense>
-        <Analytics />
       </body>
     </html>
   );

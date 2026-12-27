@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * free copies and then asks the visitor to sign in. Signed in people copy as many as they like.
  */
 export function PromptMenu({ item }: { item: RegistryItem }) {
-  const { openSignIn, getAccessToken } = useAuth();
+  const { openSignIn } = useAuth();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<AgentId | null>(null);
   const [busy, setBusy] = useState(false);
@@ -38,10 +38,9 @@ export function PromptMenu({ item }: { item: RegistryItem }) {
     if (busy) return;
     setBusy(true);
     try {
-      const token = await getAccessToken();
       const res = await fetch("/api/prompt", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: item.name, agent }),
       });
       if (res.status === 403) {

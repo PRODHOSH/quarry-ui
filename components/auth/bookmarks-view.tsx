@@ -34,7 +34,7 @@ function Empty({ title, text, children }: { title: string; text: string; childre
 
 /** Everything the signed in person has saved, grouped by kind. */
 export function BookmarksView({ items, designs }: { items: Item[]; designs: DesignCard[] }) {
-  const { user, loading, bookmarks, openSignIn, configured } = useAuth();
+  const { user, loading, bookmarks, openSignIn } = useAuth();
   const button = "inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-black transition-colors hover:bg-white/85";
 
   return (
@@ -47,7 +47,7 @@ export function BookmarksView({ items, designs }: { items: Item[]; designs: Desi
           ))}
         </div>
       ) : !user ? (
-        <Empty title="Sign in to see what you saved" text={configured ? "Tap the bookmark on anything you like and it waits for you here." : "Sign in is not set up yet. Add your Supabase keys to enable it."}>
+        <Empty title="Sign in to see what you saved" text="Tap the bookmark on anything you like and it waits for you here.">
           <button type="button" onClick={() => openSignIn()} className={button}>Sign in</button>
         </Empty>
       ) : bookmarks.size === 0 ? (

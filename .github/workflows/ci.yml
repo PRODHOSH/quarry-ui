@@ -64,5 +64,5 @@ jobs:
       - run: npm run build
       - name: Open every page
         run: |
-          npx next start -p 3000 > server.log 2>&1 &
+          PROMPT_SECRET=ci npx wrangler dev --port 3000 > server.log 2>&1 &
           node scripts/open-pages.mjs http://localhost:3000 || { tail -50 server.log; exit 1; }

@@ -23,7 +23,7 @@ const GitHub = () => (
 
 /** Signing in: one painting, one line about what an account is for, and two buttons. */
 export function SignInDialog() {
-  const { dialogOpen, closeSignIn, signIn, configured, reason } = useAuth();
+  const { dialogOpen, closeSignIn, signIn, reason } = useAuth();
   const ref = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState<Provider | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +80,7 @@ export function SignInDialog() {
               </button>
             ))}
           </div>
-          {(error || !configured) && <p role="alert" className="mt-4 text-[0.8125rem] leading-relaxed text-muted-foreground">{error ?? "Sign in is not set up yet. Add your Supabase keys to enable it."}</p>}
+          {error && <p role="alert" className="mt-4 text-[0.8125rem] leading-relaxed text-muted-foreground">{error}</p>}
           <p className="mt-7 text-xs leading-relaxed text-muted-foreground">
             By continuing you agree to the <Link href="/terms" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">terms</Link> and <Link href="/privacy" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>. We store your name, email and saved items.
           </p>

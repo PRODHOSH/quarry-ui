@@ -1,0 +1,13 @@
+# Keys for the Worker on your own computer. Copy this file to .dev.vars.
+# Online they are secrets: npx wrangler secret put PROMPT_SECRET
+
+# A long random string (openssl rand -hex 32). Signs the free prompt counter.
+PROMPT_SECRET=
+
+# https://console.cloud.google.com/apis/credentials
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# https://github.com/settings/developers
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
