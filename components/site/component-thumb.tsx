@@ -10,7 +10,7 @@ import { DEMOS } from "@/registry/demos";
 const MEDIA: Record<string, { still?: string; clip?: string }> = media;
 
 /** True while the element is on screen, or close to it. */
-function useSeen(margin: string) {
+export function useSeen(margin: string) {
   const [seen, setSeen] = useState(false);
   // A callback ref, because the box can be swapped for another one while the card stays.
   const ref = useCallback(

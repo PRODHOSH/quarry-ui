@@ -1,22 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DesignTile } from "@/components/design/design-tile";
+import { AskDemo } from "@/components/home/ask";
+import { Cinema } from "@/components/home/cinema";
 import { HomeHero } from "@/components/home/hero";
 import { SavedStrip } from "@/components/home/saved-strip";
-import { AGENT_ICONS } from "@/components/site/agent-icons";
 import { ComponentCard } from "@/components/site/component-card";
 import { ComponentThumb } from "@/components/site/component-thumb";
-import { CopyButton } from "@/components/site/copy-button";
 import { GroupHeading } from "@/components/site/page-header";
 import { getDesignCards } from "@/lib/design";
 import { getItem, getItems, getKinds, ownerOf } from "@/lib/registry";
-import { NAMESPACE_SETUP } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NEW = ["lock-code", "ridge-clock", "wall-calendar", "paper-shredder", "tape-measure"];
-const ASKS = ["Add the lock code from @quarry to my login page", "Find a footer with water in it from @quarry", "What does @quarry have for picking dates?"];
 const FAVOURITES = ["record-crate", "map-menu", "not-found-stone", "zip-reveal", "clothesline", "sticker-sheet"];
-const TEMPLATES: [string, string][] = [["corvelle", "Night train, scroll film"], ["ondee", "Hair salon, scroll film"], ["tizzone", "Pizzeria, scroll film"], ["aperta", "Clinic, scroll film"]];
+const REELS: [string, string][] = [["the-long-dusk", "A hotel by the sea"], ["long-pour", "A café"], ["nila-raman", "A student portfolio"], ["foldaway", "Small group trips"], ["ninebore", "A machine shop"], ["halfpast", "An event company"], ["flockdesk", "A software startup"], ["sundial-house", "New homes"]];
+/** The component that stands for each kind. */
+const FACES: Record<string, string> = { heroes: "night-watch-hero", type: "balloon-type", navigation: "string-nav", cards: "lenticular-card", scroll: "service-path", interactions: "pull-cord", forms: "letter-form", footers: "whale-footer", "not-found": "not-found-contour" };
 const WALL = ["alpine-chapel", "dark-bouquet", "blossom-lake", "steel-ribbon", "petal-light", "firefly-valley"];
 const LOADERS = ["newtons-cradle", "helix-loader", "morphing-shapes", "cardio-loader", "metronome-loader", "grid-matrix"];
 const BRANDS = ["stripe", "vercel", "linear", "notion", "claude", "airbnb", "ferrari", "figma", "supabase", "raycast", "framer", "uber"];
@@ -44,6 +44,10 @@ export function HomeDashboard() {
       <HomeHero />
       <SavedStrip items={all.map((i) => ({ name: i.name, title: i.title, kind: ownerOf(i), stage: i.meta.stage }))} />
 
+      <Row title="Templates" text="Whole websites you install, rewrite and put online" href="/templates" link={`All ${count("templates")} templates`}>
+        <Cinema reels={REELS.flatMap(([name, trade]) => { const t = getItem(name); return t ? [{ name, title: t.title, trade }] : []; })} />
+      </Row>
+
       <Row title="New and noteworthy" text="Eight new pieces for jobs every site has, like picking a date or typing a code" href="/components" link={`All ${count("components")} components`}>
         <ul className="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {pick(NEW).map((item, i) => (
@@ -55,48 +59,26 @@ export function HomeDashboard() {
       </Row>
 
       <Row title="Find what you need" text="Every component, sorted by the job it does" href="/components" link="See them all">
-        <ul className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
-          {getKinds("components").map((p) => (
-            <li key={p.id} className="border-t">
-              <Link href={`/components/${p.id}`} className="group flex items-baseline justify-between gap-3 py-3.5">
-                <span className="font-medium underline-offset-4 group-hover:underline">{p.title}</span>
-                <span className="text-sm tabular-nums text-muted-foreground">{p.items.length}</span>
-              </Link>
-            </li>
-          ))}
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 lg:grid-cols-4">
+          {getKinds("components").map((kind, i) => {
+            const face = getItem(FACES[kind.id] ?? "") ?? kind.items[0];
+            return (
+              <li key={kind.id} className={cn("group relative flex flex-col", i === 0 && "col-span-2 lg:row-span-2")}>
+                <div className="grow overflow-hidden rounded-xl border transition-colors duration-200 group-hover:border-foreground/35">
+                  <ComponentThumb name={face.name} stage={face.meta.stage} theme={face.meta.theme} className={i === 0 ? "h-full" : undefined} />
+                </div>
+                <div className="mt-2 flex min-h-7 items-baseline justify-between gap-3">
+                  <Link href={`/components/${kind.id}`} className="truncate font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-xl group-hover:underline">{kind.title}</Link>
+                  <span className="text-sm tabular-nums text-muted-foreground">{kind.items.length}</span>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </Row>
 
       <Row title="Ask for it by name" text="Connect your AI tool once and it can search, read and install everything here" href="/docs/mcp" link="Set it up">
-        <div className="grid overflow-hidden rounded-2xl border lg:grid-cols-[1.15fr_1fr]">
-          <ul className="divide-y">
-            {ASKS.map((ask) => (
-              <li key={ask} className="flex items-center justify-between gap-4 py-4 pl-5 pr-3 sm:pl-6">
-                <span className="text-pretty text-base sm:text-lg">{ask}</span>
-                <CopyButton value={ask} />
-              </li>
-            ))}
-          </ul>
-          <div className="flex min-w-0 flex-col justify-between gap-6 border-t bg-card p-5 sm:p-6 lg:border-l lg:border-t-0">
-            <div className="flex items-start justify-between gap-3">
-              <pre className="min-w-0 whitespace-pre-wrap break-words font-mono text-[13px] leading-relaxed text-card-foreground"><code>{NAMESPACE_SETUP}</code></pre>
-              <CopyButton value={NAMESPACE_SETUP} className="-mr-1 -mt-1" />
-            </div>
-            <ul className="flex items-center gap-5 text-muted-foreground">
-              {(["claude-code", "cursor", "codex", "v0"] as const).map((a) => <li key={a}>{AGENT_ICONS[a]("size-5")}</li>)}
-              <li className="text-sm">and anything that speaks MCP</li>
-            </ul>
-          </div>
-        </div>
-      </Row>
-
-      <Row title="Templates" text="Whole websites you install, rewrite and put online" href="/templates" link={`All ${count("templates")} templates`}>
-        <ul className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-          {TEMPLATES.map(([name, note]) => {
-            const t = getItem(name);
-            return t && <li key={name}><ComponentCard name={name} title={t.title} note={note} stage="fill" base="/templates" /></li>;
-          })}
-        </ul>
+        <AskDemo />
       </Row>
 
       <Row title="Backgrounds" text="Paintings, chrome and light that move behind your words" href="/backgrounds" link={`All ${count("backgrounds")} backgrounds`}>
