@@ -18,8 +18,8 @@ const LINKS: MenuLink[] = [
   { label: "Contact", href: "#" },
 ];
 const FACTS: MenuFact[] = [
-  { value: "86", label: "Components in the library" },
-  { value: "4", label: "Full app templates" },
+  { value: "12", label: "Years of making things" },
+  { value: "4", label: "People in the studio" },
 ];
 const ease = [0.22, 1, 0.36, 1] as const;
 

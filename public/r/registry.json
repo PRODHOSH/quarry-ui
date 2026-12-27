@@ -4,6 +4,456 @@
   "homepage": "https://quarry-ui.vercel.app",
   "items": [
     {
+      "name": "not-found-stone",
+      "type": "registry:component",
+      "title": "Not Found Stone",
+      "description": "A 404 carved into a slab of rock. The light follows the cursor and every click knocks a chip out of it. Dig deep enough and you reach the vein.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/not-found-stone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { NotFoundStone } from \"@/components/not-found-stone\"\n\n// app/not-found.tsx\nexport default function NotFound() {\n  return <NotFoundStone look=\"basalt\" homeHref=\"/\" />\n}",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "pool-footer",
+      "type": "registry:component",
+      "title": "Pool Footer",
+      "description": "Your name in mosaic at the bottom of a swimming pool. The water over it is simulated, so the cursor leaves a wake, and there is a ring to push around.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/pool-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PoolFooter } from \"@/components/pool-footer\"\n\n<PoolFooter\n  brand=\"Lido\"\n  text=\"Open until the last person gets out.\"\n  groups={[{ title: \"Swim\", links: [{ label: \"Lanes\", href: \"/lanes\" }] }]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "shadow-type",
+      "type": "registry:component",
+      "title": "Shadow Type",
+      "description": "A heading the same colour as the page. You read it by its shadow, thrown by a sun that stands where it does at that hour. It starts at the visitor's own time.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/shadow-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ShadowType } from \"@/components/shadow-type\"\n\n<ShadowType className=\"h-[80svh]\">Slow down, look up</ShadowType>\n\n// Hold it at one hour\n<ShadowType hour={17.5} follow={false}>Last light</ShadowType>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "balloon-type",
+      "type": "registry:component",
+      "title": "Balloon Type",
+      "description": "Any words, blown up into balloons. They fill one by one, bob, bump into each other and swing away from the cursor. Press to dent one, double click to pop it.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/balloon-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { BalloonType } from \"@/components/balloon-type\"\n\n<BalloonType colors={[\"#ff3d2e\", \"#ffb400\", \"#1f6bff\"]}>Party</BalloonType>\n\n<BalloonType material=\"latex\" as=\"h1\">Hello</BalloonType>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "stitch-type",
+      "type": "registry:component",
+      "title": "Stitch Type",
+      "description": "A heading sewn into cloth, thread by thread, in your own font. Thousands of stitches fill the letters, a second colour binds the edge, and the silk catches the light as the cursor moves.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/stitch-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { StitchType } from \"@/components/stitch-type\"\n\n<StitchType look=\"varsity\">Made by hand</StitchType>\n\n<StitchType as=\"h1\" seconds={3} colors={[\"#17244a\", \"#f3e7cc\", \"#d8432e\"]}>Since 1974</StitchType>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "magnet-type",
+      "type": "registry:component",
+      "title": "Magnet Type",
+      "description": "A word spelled in iron filings, with a magnet for a cursor. The slivers turn along the real field of the magnet, crowd round its poles and lie back down when it has gone.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/magnet-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { MagnetType } from \"@/components/magnet-type\"\n\n<MagnetType>Attraction</MagnetType>\n\n<MagnetType ink=\"#1c2b6b\" strength={1.4} as=\"h1\">Pull</MagnetType>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "sticker-sheet",
+      "type": "registry:component",
+      "title": "Sticker Sheet",
+      "description": "Vinyl stickers you can really peel. Each one curls round your finger, shows its paper back, comes away and sticks down where you let go. White borders are cut for you.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/sticker-sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { StickerSheet } from \"@/components/sticker-sheet\"\n\n<StickerSheet\n  className=\"min-h-[40rem] bg-sky-200\"\n  stickers={[\n    { src: \"/cat.webp\", alt: \"Black cat\", x: 22, y: 34, size: 240, turn: -8 },\n    { src: \"/moon.webp\", alt: \"Moon\", x: 78, y: 62, size: 220, turn: 10 },\n  ]}\n>\n  <h1>Stick with us</h1>\n</StickerSheet>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "lenticular-card",
+      "type": "registry:component",
+      "title": "Lenticular Card",
+      "description": "Two pictures under one sheet of ribbed plastic, like the postcards that change as you tilt them. The switch runs across the card rib by rib with a thin rainbow edge.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/lenticular-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LenticularCard } from \"@/components/lenticular-card\"\n\n<LenticularCard from=\"/day.webp\" to=\"/night.webp\" alt=\"A hare by day and by night\" className=\"w-80\" />",
+      "meta": {
+        "stage": "center",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "flap-board",
+      "type": "registry:component",
+      "title": "Flap Board",
+      "description": "A split flap departure board. Every letter clatters round its drum, one flap at a time, until it finds its place. Run the cursor along a row to riffle it.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/flap-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { FlapBoard } from \"@/components/flap-board\"\n\n<FlapBoard\n  className=\"font-[family-name:var(--font-anton)]\"\n  pages={[\n    [\"09:15  THE MOON     *ON TIME*\", \"09:40  LAST SUMMER  BOARDING\"],\n    [\"THANK YOU\", \"FOR WAITING\"],\n  ]}\n/>",
+      "meta": {
+        "stage": "center",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "clothesline",
+      "type": "registry:component",
+      "title": "Clothesline",
+      "description": "Photographs pegged on a line to dry. Each one is a real sheet of paper in the wind that lifts, turns and settles. Pull the line along to see the rest.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/clothesline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { Clothesline } from \"@/components/clothesline\"\n\n<Clothesline\n  className=\"h-[36rem] bg-[#c9502f]\"\n  photos={[\n    { src: \"/harbour.webp\", alt: \"Gulls over an empty harbour\" },\n    { src: \"/dog.webp\", alt: \"A dog asleep in a boat\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "record-crate",
+      "type": "registry:component",
+      "title": "Record Crate",
+      "description": "A crate of records you flip through with a finger. Sleeves fall forward one at a time, and the one you stop at pulls out with the record sliding from its side, already turning.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/record-crate.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { RecordCrate } from \"@/components/record-crate\"\n\n<RecordCrate\n  name=\"Halfmoon\"\n  records={[\n    { title: \"Overlap\", artist: \"Ninety and Nine\", note: \"1968, two sides\", cover: \"/overlap.webp\", label: \"#f2b632\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "contact-sheet",
+      "type": "registry:component",
+      "title": "Contact Sheet",
+      "description": "A photographer's contact sheet with a glass loupe over it. The loupe bends and enlarges whatever is under it, and a click circles the keepers in red wax pencil.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/contact-sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ContactSheet } from \"@/components/contact-sheet\"\n\n<ContactSheet\n  picks={[2]}\n  onPick={(picks) => console.log(picks)}\n  frames={[\n    { src: \"/dawn.webp\", alt: \"Gulls over a harbour\" },\n    { src: \"/dog.webp\", alt: \"A dog asleep in a boat\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "letter-form",
+      "type": "registry:component",
+      "title": "Letter Form",
+      "description": "A contact form that is a real letter. Send it and the paper folds in three, slides into an envelope and gets a wax seal. If sending fails, it opens again with every word still there.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/letter-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LetterForm, LetterLine } from \"@/components/letter-form\"\n\n<LetterForm greeting=\"Dear Quarry,\" onSend={async (data) => { await fetch(\"/api/contact\", { method: \"POST\", body: data }) }}>\n  <p>\n    My name is <LetterLine name=\"name\" label=\"Your name\" required />.\n  </p>\n  <LetterLine name=\"message\" label=\"Your message\" long />\n</LetterForm>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "zip-reveal",
+      "type": "registry:component",
+      "title": "Zip Reveal",
+      "description": "A quilted jacket zipped over your content. Drag the zip down and the halves fall apart, or let the scroll do it. Past the middle it runs open by itself.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/zip-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ZipReveal } from \"@/components/zip-reveal\"\n\n<ZipReveal look=\"rescue\" className=\"h-dvh\">\n  <h1>Winter is inside out</h1>\n</ZipReveal>\n\n// Open it with the scroll: give it a tall parent and make it stick.\n<div className=\"h-[220vh]\">\n  <ZipReveal scroll className=\"sticky top-0 h-dvh\">...</ZipReveal>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "string-nav",
+      "type": "registry:component",
+      "title": "String Nav",
+      "description": "A navigation bar strung like an instrument. One string runs under the links: run the cursor across it and it bends, slips off and rings. The current page is where it is held down.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/string-nav.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { StringNav } from \"@/components/string-nav\"\n\n<StringNav\n  active={0}\n  brand={<a href=\"/\">Mandola</a>}\n  links={[\n    { label: \"Guitars\", href: \"/guitars\" },\n    { label: \"Workshop\", href: \"/workshop\" },\n    { label: \"Journal\", href: \"/journal\" },\n  ]}\n  sound\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "pull-cord",
+      "type": "registry:component",
+      "title": "Pull Cord",
+      "description": "A lamp on a pull cord hanging over your content. Tug the cord: it clicks, the lamp swings, and its light swings with it. Works as a light and dark switch.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/pull-cord.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PullCord } from \"@/components/pull-cord\"\n\n<PullCord onChange={(on) => document.documentElement.classList.toggle(\"dark\", !on)}>\n  <section className=\"min-h-dvh\">...</section>\n</PullCord>",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "receipt-builder",
+      "type": "registry:component",
+      "title": "Receipt Builder",
+      "description": "A pricing section with a till. Tick what you want and each line prints as you go, changes of mind included. Pay and the receipt is torn off along the teeth and handed to you.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/receipt-builder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ReceiptBuilder } from \"@/components/receipt-builder\"\n\n<ReceiptBuilder\n  shop=\"Corner Store\"\n  lines={[\"12 Mill Lane\"]}\n  start={[\"site\"]}\n  items={[\n    { id: \"site\", name: \"One website\", note: \"Up to twenty pages\", price: 18 },\n    { id: \"shop\", name: \"A shop on it\", price: 12 },\n  ]}\n  onPay={(ids, total) => checkout(ids, total)}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "map-menu",
+      "type": "registry:component",
+      "title": "Map Menu",
+      "description": "A menu folded into your page like a road map. It lifts off, opens crease by crease and flaps down flat, with a pin for every page. Then it folds itself back up.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/map-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { MapMenu } from \"@/components/map-menu\"\n\n<MapMenu\n  picture=\"/map.webp\"\n  title=\"Isola Vera\"\n  places={[\n    { label: \"Rooms\", note: \"Eleven, all with a view\", href: \"/rooms\", x: 32, y: 60 },\n    { label: \"The table\", href: \"/food\", x: 66, y: 18 },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",
@@ -532,353 +982,6 @@
       }
     },
     {
-      "name": "feature-bento",
-      "type": "registry:block",
-      "title": "Feature Bento Grid",
-      "description": "A calm bento grid that presents product features with tinted icons and staggered reveal.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/feature-bento.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { FeatureBento } from \"@/components/feature-bento\"\n\n<FeatureBento />",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "process-steps",
-      "type": "registry:block",
-      "title": "Process Steps",
-      "description": "A step by step flow with an animated progress line that fills as you move through the stages.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/process-steps.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { ProcessSteps } from \"@/components/process-steps\"\n\n<ProcessSteps />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "scroll-timeline",
-      "type": "registry:block",
-      "title": "Scroll Timeline",
-      "description": "A vertical timeline whose line draws itself as the reader scrolls.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/scroll-timeline.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { ScrollTimeline } from \"@/components/scroll-timeline\"\n\n<ScrollTimeline />",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "rewards-list",
-      "type": "registry:block",
-      "title": "Rewards List",
-      "description": "A sticky story: the heading stays put while rewards scroll past and light up one by one.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/rewards-list.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { RewardsList } from \"@/components/rewards-list\"\n\n<RewardsList />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "impact-stats",
-      "type": "registry:block",
-      "title": "Impact Stats",
-      "description": "Four headline numbers with colour coded progress bars that animate into view.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/impact-stats.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { ImpactStats } from \"@/components/impact-stats\"\n\n<ImpactStats />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ember"
-      }
-    },
-    {
-      "name": "tilted-feature-cards",
-      "type": "registry:block",
-      "title": "Tilted Feature Cards",
-      "description": "Three overlapping, slightly rotated cards that straighten on hover.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/tilted-feature-cards.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { TiltedFeatureCards } from \"@/components/tilted-feature-cards\"\n\n<TiltedFeatureCards />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sage"
-      }
-    },
-    {
-      "name": "workflow-grid",
-      "type": "registry:block",
-      "title": "Workflow Grid",
-      "description": "Circular icon tiles that describe three ways to use a product.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/workflow-grid.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { WorkflowGrid } from \"@/components/workflow-grid\"\n\n<WorkflowGrid />",
-      "meta": {
-        "stage": "fill",
-        "theme": "terminal"
-      }
-    },
-    {
-      "name": "horizontal-scroll-cards",
-      "type": "registry:block",
-      "title": "Horizontal Scroll Cards",
-      "description": "Scroll down and a row of photo cards glides sideways, with a thin progress line underneath.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/horizontal-scroll-cards.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { HorizontalScrollCards } from \"@/components/horizontal-scroll-cards\"\n\n<HorizontalScrollCards />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "testimonial-marquee",
-      "type": "registry:block",
-      "title": "Testimonial Marquee",
-      "description": "An endlessly scrolling row of quote cards with soft edge fading.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/testimonial-marquee.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { TestimonialMarquee } from \"@/components/testimonial-marquee\"\n\n<TestimonialMarquee />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "testimonial-carousel",
-      "type": "registry:block",
-      "title": "Testimonial Carousel",
-      "description": "A single quote carousel with arrows, dots and autoplay.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/testimonial-carousel.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { TestimonialCarousel } from \"@/components/testimonial-carousel\"\n\n<TestimonialCarousel />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "faq-accordion",
-      "type": "registry:block",
-      "title": "FAQ Accordion",
-      "description": "A single open accordion with smooth height animation for frequently asked questions.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/faq-accordion.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { FaqAccordion } from \"@/components/faq-accordion\"\n\n<FaqAccordion />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "integration-snippet",
-      "type": "registry:block",
-      "title": "Integration Snippet",
-      "description": "A pitch alongside a copyable code window for SDK or install instructions.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/integration-snippet.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { IntegrationSnippet } from \"@/components/integration-snippet\"\n\n<IntegrationSnippet />",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "call-to-action",
-      "type": "registry:block",
-      "title": "Call to Action",
-      "description": "A centred closing card with a soft glow, a headline and two buttons.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/call-to-action.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { CallToAction } from \"@/components/call-to-action\"\n\n<CallToAction />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ember"
-      }
-    },
-    {
       "name": "dot-print",
       "type": "registry:component",
       "title": "Dot Print",
@@ -901,140 +1004,6 @@
         "stage": "fill",
         "theme": "flare",
         "wide": true
-      }
-    },
-    {
-      "name": "text-marquee",
-      "type": "registry:component",
-      "title": "Text Marquee",
-      "description": "A slim, infinitely scrolling strip of keywords separated by sparkles.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/text-marquee.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TextMarquee } from \"@/components/text-marquee\"\n\n<TextMarquee />",
-      "meta": {
-        "stage": "fill",
-        "theme": "signal"
-      }
-    },
-    {
-      "name": "floating-socials",
-      "type": "registry:component",
-      "title": "Floating Socials",
-      "description": "A vertical pill of social links that floats at the edge of the screen.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/floating-socials.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { FloatingSocials } from \"@/components/floating-socials\"\n\n<FloatingSocials />",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "scroll-reveal-pill",
-      "type": "registry:component",
-      "title": "Scroll Reveal Pill",
-      "description": "A status pill that slides in after the visitor scrolls, with a call to action and dismiss.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/scroll-reveal-pill.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ScrollRevealPill } from \"@/components/scroll-reveal-pill\"\n\n<ScrollRevealPill />",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "github-heatmap",
-      "type": "registry:component",
-      "title": "GitHub Heatmap",
-      "description": "A contribution graph for any GitHub user that follows your theme colours.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "react-github-calendar"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/github-heatmap.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { GithubHeatmap } from \"@/components/github-heatmap\"\n\n<GithubHeatmap username=\"your-handle\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "terminal"
-      }
-    },
-    {
-      "name": "auth-modal",
-      "type": "registry:component",
-      "title": "Auth Modal",
-      "description": "A sign in and sign up dialog with social providers and an email form.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/auth-modal.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AuthModal } from \"@/components/auth-modal\"\n\n<AuthModal open={open} onOpenChange={setOpen} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
       }
     },
     {
@@ -1350,298 +1319,6 @@
       }
     },
     {
-      "name": "before-after-slider",
-      "type": "registry:component",
-      "title": "Before and After Slider",
-      "description": "A draggable before and after image comparison with a springy handle, touch and keyboard support.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/before-after-slider.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { BeforeAfterSlider } from \"@/components/before-after-slider\"\n\n<BeforeAfterSlider beforeSrc=\"/old.jpg\" afterSrc=\"/new.jpg\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "journey-timeline",
-      "type": "registry:block",
-      "title": "Journey Timeline",
-      "description": "A vertical timeline whose line fills and markers light up as each step reaches the middle of the view.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/journey-timeline.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { JourneyTimeline } from \"@/components/journey-timeline\"\n\n<JourneyTimeline steps={[{ date: \"Day 1\", title: \"Kickoff\", description: \"We align on the goal.\" }]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
-      "name": "compare-table",
-      "type": "registry:block",
-      "title": "Compare Table",
-      "description": "Compare one subject against switchable alternatives, with a plain sentence that sums up where it wins and loses.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/compare-table.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { CompareTable } from \"@/components/compare-table\"\n\n<CompareTable subjectLabel=\"Northwind\" options={options} rows={rows} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "command-menu",
-      "type": "registry:component",
-      "title": "Command Menu",
-      "description": "A keyboard first command palette. Cmd or Ctrl plus K, filter, arrows and Enter.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/command-menu.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CommandMenu } from \"@/components/command-menu\"\n\n<CommandMenu items={items} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "terminal"
-      }
-    },
-    {
-      "name": "cookie-banner",
-      "type": "registry:component",
-      "title": "Cookie Banner",
-      "description": "A consent banner with real switches for analytics and marketing, remembered between visits.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/cookie-banner.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CookieBanner } from \"@/components/cookie-banner\"\n\n<CookieBanner onChange={(c) => console.log(c)} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "rosewater"
-      }
-    },
-    {
-      "name": "countdown-timer",
-      "type": "registry:component",
-      "title": "Countdown Timer",
-      "description": "A flip clock countdown: hinged cards, digits that tip over, the exact launch moment, and a line that fills each minute.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/countdown-timer.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CountdownTimer } from \"@/components/countdown-timer\"\n\n<CountdownTimer target=\"2026-12-31T18:00:00+05:30\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "availability-badge",
-      "type": "registry:component",
-      "title": "Availability Badge",
-      "description": "A round badge with text running around its edge and an arrow in the middle.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/availability-badge.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AvailabilityBadge } from \"@/components/availability-badge\"\n\n<AvailabilityBadge href=\"mailto:hello@example.com\" position=\"fixed\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "sunset"
-      }
-    },
-    {
-      "name": "drop-zone",
-      "type": "registry:component",
-      "title": "Drop Zone",
-      "description": "A drag and drop file area with type and size checks and a progress bar for each file.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/drop-zone.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { DropZone } from \"@/components/drop-zone\"\n\n<DropZone accept=\"image/*,.pdf\" maxSizeMB={10} />",
-      "meta": {
-        "stage": "center",
-        "theme": "blueprint"
-      }
-    },
-    {
-      "name": "morphing-navbar",
-      "type": "registry:component",
-      "title": "Morphing Navbar",
-      "description": "A navbar that floats as a pill, then settles into a full width bar as you scroll.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/morphing-navbar.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { MorphingNavbar } from \"@/components/morphing-navbar\"\n\n<MorphingNavbar brand=\"Acme\" cta=\"Register\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "expand-gallery",
-      "type": "registry:component",
-      "title": "Expand Gallery",
-      "description": "A row of tall photos. The one you hover grows and its caption slides up.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/expand-gallery.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ExpandGallery } from \"@/components/expand-gallery\"\n\n<ExpandGallery images={[{ src: \"/a.jpg\", title: \"Fjord light\" }]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "perspective-carousel",
-      "type": "registry:component",
-      "title": "Perspective Carousel",
-      "description": "A 3D coverflow with drag, arrows, keyboard and autoplay.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/perspective-carousel.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { PerspectiveCarousel } from \"@/components/perspective-carousel\"\n\n<PerspectiveCarousel slides={slides} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
-      }
-    },
-    {
       "name": "image-trail",
       "type": "registry:component",
       "title": "Image Trail",
@@ -1665,165 +1342,6 @@
       "meta": {
         "stage": "fill",
         "theme": "porcelain"
-      }
-    },
-    {
-      "name": "card-stack",
-      "type": "registry:component",
-      "title": "Card Stack",
-      "description": "A swipeable stack of photo cards. Drag left to skip, right to save.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/card-stack.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CardStack } from \"@/components/card-stack\"\n\n<CardStack cards={cards} />",
-      "meta": {
-        "stage": "center",
-        "theme": "ember"
-      }
-    },
-    {
-      "name": "dock",
-      "type": "registry:component",
-      "title": "Dock",
-      "description": "A floating dock whose icons swell as the pointer approaches, like the macOS dock.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/dock.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { Dock } from \"@/components/dock\"\n\n<Dock items={[{ label: \"Home\", icon: <Home /> }]} />",
-      "meta": {
-        "stage": "center",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "toast-stack",
-      "type": "registry:component",
-      "title": "Toast Stack",
-      "description": "Toasts that stack like a deck and fan out on hover so every message can be read.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/toast-stack.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ToastStack, useToastStack } from \"@/components/toast-stack\"\n\nconst { toasts, push, dismiss } = useToastStack()\n\n<ToastStack toasts={toasts} onDismiss={dismiss} />\n<button onClick={() => push({ title: \"Saved\", tone: \"success\" })}>Save</button>",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "animated-tabs",
-      "type": "registry:component",
-      "title": "Animated Tabs",
-      "description": "Tabs with a gliding pill and a feature panel: copy and a checklist beside a small animated illustration for each tab.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/animated-tabs.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AnimatedTabs } from \"@/components/animated-tabs\"\n\n<AnimatedTabs tabs={[{ id: \"a\", label: \"One\", content: <p>Hello</p> }]} />",
-      "meta": {
-        "stage": "center",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "scroll-text-reveal",
-      "type": "registry:component",
-      "title": "Scroll Text Reveal",
-      "description": "A paragraph whose words brighten one by one as you scroll.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/scroll-text-reveal.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ScrollTextReveal } from \"@/components/scroll-text-reveal\"\n\n<ScrollTextReveal text=\"Good material is quiet.\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "text-scramble",
-      "type": "registry:component",
-      "title": "Text Scramble",
-      "description": "Text that decodes itself through random glyphs when it enters view and on hover.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/text-scramble.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TextScramble } from \"@/components/text-scramble\"\n\n<TextScramble text=\"Decoded on arrival\" as=\"h2\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "terminal"
       }
     },
     {
@@ -2571,403 +2089,6 @@
       }
     },
     {
-      "name": "mega-footer",
-      "type": "registry:component",
-      "title": "Mega Footer",
-      "description": "A full site footer with a newsletter field, link columns and a live status line.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/mega-footer.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { MegaFooter } from \"@/components/mega-footer\"\n\n<MegaFooter brand=\"Northwind\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "wordmark-footer",
-      "type": "registry:component",
-      "title": "Wordmark Footer",
-      "description": "A calm footer that ends on an oversized wordmark lit by the pointer.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/wordmark-footer.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { WordmarkFooter } from \"@/components/wordmark-footer\"\n\n<WordmarkFooter word=\"northwind\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "studio"
-      }
-    },
-    {
-      "name": "mega-menu-navbar",
-      "type": "registry:component",
-      "title": "Mega Menu Navbar",
-      "description": "A navbar whose dropdown is one shared panel that glides between menus.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/mega-menu-navbar.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { MegaMenuNavbar } from \"@/components/mega-menu-navbar\"\n\n<MegaMenuNavbar brand=\"Northwind\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "announcement-bar",
-      "type": "registry:component",
-      "title": "Announcement Bar",
-      "description": "A dismissible top banner that rotates messages and pauses on hover.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/announcement-bar.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AnnouncementBar } from \"@/components/announcement-bar\"\n\n<AnnouncementBar messages={[{ badge: \"New\", text: \"v2 is here\" }]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ember"
-      }
-    },
-    {
-      "name": "testimonial-columns",
-      "type": "registry:component",
-      "title": "Testimonial Columns",
-      "description": "A wall of reviews in drifting vertical columns, faded at the edges.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/testimonial-columns.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TestimonialColumns } from \"@/components/testimonial-columns\"\n\n<TestimonialColumns reviews={reviews} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
-      "name": "testimonial-spotlight",
-      "type": "registry:component",
-      "title": "Testimonial Spotlight",
-      "description": "One large quote at a time, switched from an avatar row with a gliding ring.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/testimonial-spotlight.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TestimonialSpotlight } from \"@/components/testimonial-spotlight\"\n\n<TestimonialSpotlight people={people} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "studio"
-      }
-    },
-    {
-      "name": "faq-search",
-      "type": "registry:component",
-      "title": "FAQ with Search",
-      "description": "An FAQ with live search, topic filters and highlighted matches.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/faq-search.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { FaqSearch } from \"@/components/faq-search\"\n\n<FaqSearch items={items} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "blueprint"
-      }
-    },
-    {
-      "name": "spotlight-card",
-      "type": "registry:component",
-      "title": "Spotlight Cards",
-      "description": "A card grid that shares one pointer spotlight across surfaces and borders.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/spotlight-card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { SpotlightCard } from \"@/components/spotlight-card\"\n\n<SpotlightCard items={items} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "pricing-cards",
-      "type": "registry:component",
-      "title": "Pricing Cards",
-      "description": "Three plans with a billing toggle that rolls the prices.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/pricing-cards.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { PricingCards } from \"@/components/pricing-cards\"\n\n<PricingCards plans={plans} discount={0.2} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "verdant"
-      }
-    },
-    {
-      "name": "team-cards",
-      "type": "registry:component",
-      "title": "Team Cards",
-      "description": "Team portraits that lift a bio panel and social links on hover.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/team-cards.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TeamCards } from \"@/components/team-cards\"\n\n<TeamCards team={team} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunset"
-      }
-    },
-    {
-      "name": "lightbox-gallery",
-      "type": "registry:component",
-      "title": "Lightbox Gallery",
-      "description": "A masonry gallery whose photos grow into a full lightbox.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/lightbox-gallery.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { LightboxGallery } from \"@/components/lightbox-gallery\"\n\n<LightboxGallery photos={photos} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "logo-cloud",
-      "type": "registry:component",
-      "title": "Logo Cloud",
-      "description": "A trusted-by strip: a slow edge-faded row that pauses on hover.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/logo-cloud.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { LogoCloud } from \"@/components/logo-cloud\"\n\n<LogoCloud logos={logos} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "signal"
-      }
-    },
-    {
-      "name": "image-reveal",
-      "type": "registry:component",
-      "title": "Image Reveal",
-      "description": "Editorial images that wipe in with a clip-path as they enter view.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/image-reveal.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ImageReveal } from \"@/components/image-reveal\"\n\n<ImageReveal shots={shots} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "rosewater"
-      }
-    },
-    {
-      "name": "text-rotator",
-      "type": "registry:component",
-      "title": "Text Rotator",
-      "description": "A headline with one word that rotates letter by letter.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/text-rotator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TextRotator } from \"@/components/text-rotator\"\n\n<TextRotator words={[\"fast\", \"useful\"]} />",
-      "meta": {
-        "stage": "center",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "number-ticker",
-      "type": "registry:component",
-      "title": "Number Ticker",
-      "description": "A rolling odometer whose digits spin to their place.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/number-ticker.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { NumberTicker } from \"@/components/number-ticker\"\n\n<NumberTicker value={12840} />",
-      "meta": {
-        "stage": "center",
-        "theme": "terminal"
-      }
-    },
-    {
       "name": "text-highlighter",
       "type": "registry:component",
       "title": "Text Highlighter",
@@ -2991,221 +2112,6 @@
       "meta": {
         "stage": "center",
         "theme": "porcelain"
-      }
-    },
-    {
-      "name": "video-player",
-      "type": "registry:component",
-      "title": "Video Player",
-      "description": "A custom video player with scrubber, volume, fullscreen and shortcuts.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/video-player.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { VideoPlayer } from \"@/components/video-player\"\n\n<VideoPlayer src=\"/demo.mp4\" poster=\"/poster.jpg\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "obsidian"
-      }
-    },
-    {
-      "name": "video-dialog",
-      "type": "registry:component",
-      "title": "Video Dialog",
-      "description": "A hero video thumbnail that expands into an autoplaying dialog.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/video-dialog.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { VideoDialog } from \"@/components/video-dialog\"\n\n<VideoDialog src=\"/tour.mp4\" thumbnail=\"/thumb.jpg\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "ember"
-      }
-    },
-    {
-      "name": "feature-tabs",
-      "type": "registry:component",
-      "title": "Feature Tabs",
-      "description": "Auto advancing tabs with a progress line and crossfading imagery.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/feature-tabs.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { FeatureTabs } from \"@/components/feature-tabs\"\n\n<FeatureTabs tabs={tabs} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
-      "name": "theme-toggle",
-      "type": "registry:component",
-      "title": "Theme Toggle",
-      "description": "A dark and light switch with a spring thumb and spinning icon.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/theme-toggle.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ThemeToggle } from \"@/components/theme-toggle\"\n\n<ThemeToggle onCheckedChange={(dark) => setTheme(dark ? \"dark\" : \"light\")} />",
-      "meta": {
-        "stage": "center",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "code-tabs",
-      "type": "registry:component",
-      "title": "Code Tabs",
-      "description": "An install command block with package manager tabs and a copy button.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/code-tabs.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CodeTabs } from \"@/components/code-tabs\"\n\n<CodeTabs snippets={snippets} />",
-      "meta": {
-        "stage": "center",
-        "theme": "terminal"
-      }
-    },
-    {
-      "name": "animated-list",
-      "type": "registry:component",
-      "title": "Animated List",
-      "description": "A live activity feed where new items spring in and old ones fade out.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/animated-list.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AnimatedList } from \"@/components/animated-list\"\n\n<AnimatedList events={events} />",
-      "meta": {
-        "stage": "center",
-        "theme": "sage"
-      }
-    },
-    {
-      "name": "avatar-group",
-      "type": "registry:component",
-      "title": "Avatar Group",
-      "description": "Overlapping avatars that lift with a following tooltip and a +N chip.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/avatar-group.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AvatarGroup } from \"@/components/avatar-group\"\n\n<AvatarGroup people={people} max={5} />",
-      "meta": {
-        "stage": "center",
-        "theme": "sunset"
-      }
-    },
-    {
-      "name": "multi-step-form",
-      "type": "registry:component",
-      "title": "Multi Step Form",
-      "description": "A three step onboarding form with a progress rail and validation.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/multi-step-form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { MultiStepForm } from \"@/components/multi-step-form\"\n\n<MultiStepForm />",
-      "meta": {
-        "stage": "center",
-        "theme": "blueprint"
       }
     },
     {
@@ -3355,37 +2261,6 @@
       }
     },
     {
-      "name": "not-found-doodle",
-      "type": "registry:component",
-      "title": "404 Doodle",
-      "description": "A calm 404 with a floating meditating doodle, recoloured to your theme.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/not-found-doodle.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { NotFoundDoodle } from \"@/components/not-found-doodle\"\n\n<NotFoundDoodle homeHref=\"/\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain",
-        "tags": [
-          "404",
-          "error page"
-        ]
-      }
-    },
-    {
       "name": "not-found-poster",
       "type": "registry:component",
       "title": "404 Poster",
@@ -3528,60 +2403,6 @@
       }
     },
     {
-      "name": "newsletter-reader",
-      "type": "registry:component",
-      "title": "Newsletter Reader",
-      "description": "A newsletter signup with a floating reading doodle, three small facts and a form that confirms in place.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/newsletter-reader.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { NewsletterReader } from \"@/components/newsletter-reader\"\n\n<NewsletterReader onSubmit={(email) => subscribe(email)} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "sprint-roadmap",
-      "type": "registry:component",
-      "title": "Sprint Roadmap",
-      "description": "A roadmap that runs: a sprinting doodle dashes along the track and each milestone checks off as it passes.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/sprint-roadmap.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { SprintRoadmap } from \"@/components/sprint-roadmap\"\n\n<SprintRoadmap milestones={milestones} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
       "name": "card-blur-reveal",
       "type": "registry:block",
       "title": "Card Blur Reveal",
@@ -3608,486 +2429,6 @@
       }
     },
     {
-      "name": "orbit-card-stack",
-      "type": "registry:block",
-      "title": "Orbit Card Stack",
-      "description": "A scroll-driven hero section: showcase cards surround a centered heading along a wide orbital arc, spin closer around the text while scrolling, and converge into a tilted stacked deck below the heading.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/orbit-card-stack.tsx",
-          "type": "registry:block"
-        }
-      ],
-      "docs": "import { OrbitCardStack } from \"@/components/orbit-card-stack\"\n\n<OrbitCardStack />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "hero-card-flight",
-      "type": "registry:component",
-      "title": "Hero Card Flight",
-      "description": "Scroll-driven card flight: stacked cards in a hero deck smoothly fan out and fly along parabolic curves into a destination grid.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/hero-card-flight.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { HeroCardFlight } from \"@/components/hero-card-flight\"\n\n<HeroCardFlight primaryCtaHref=\"/shop\" items={items} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "hero-split",
-      "type": "registry:component",
-      "title": "Hero Split",
-      "description": "A split hero: headline, buttons and social proof beside an illustration panel with a floating stat chip.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/hero-split.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { HeroSplit } from \"@/components/hero-split\"\n\n<HeroSplit illustration={<img src=\"/art/hero.svg\" alt=\"\" />} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "hero-centered",
-      "type": "registry:component",
-      "title": "Hero Centered",
-      "description": "A centred hero with a one field signup that confirms in place and a wide illustration rising below.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/hero-centered.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { HeroCentered } from \"@/components/hero-centered\"\n\n<HeroCentered illustration={<img src=\"/art/hero.svg\" alt=\"\" />} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "feature-rows",
-      "type": "registry:component",
-      "title": "Feature Rows",
-      "description": "Alternating feature rows: copy, a checklist and a link beside an illustration, sides swapping down the page.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/feature-rows.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { FeatureRows } from \"@/components/feature-rows\"\n\n<FeatureRows rows={rows} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
-      "name": "cta-banner",
-      "type": "registry:component",
-      "title": "CTA Banner",
-      "description": "A closing call to action: message and two buttons beside a floating illustration.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/cta-banner.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CtaBanner } from \"@/components/cta-banner\"\n\n<CtaBanner illustration={<img src=\"/art/cta.svg\" alt=\"\" />} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "hero-sketch",
-      "type": "registry:component",
-      "title": "Hero Sketch",
-      "description": "A friendly hand made hero: a blob in the headline, bobbing tags and three tilted cards that straighten on hover.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/hero-sketch.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { HeroSketch } from \"@/components/hero-sketch\"\n\n<HeroSketch name=\"I am Sam Rivera,\" role=\"a product designer.\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "studio"
-      }
-    },
-    {
-      "name": "sticky-stack",
-      "type": "registry:component",
-      "title": "Sticky Stack",
-      "description": "Project cards that stack like a deck of paper as you scroll, each sliding over the last.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/sticky-stack.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { StickyStack } from \"@/components/sticky-stack\"\n\n<StickyStack items={projects} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "event-cards",
-      "type": "registry:component",
-      "title": "Event Cards",
-      "description": "Upcoming event cards with black and white posters that fill with colour, and pulsing status pills.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/event-cards.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { EventCards } from \"@/components/event-cards\"\n\n<EventCards events={events} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "parallax-gallery",
-      "type": "registry:component",
-      "title": "Parallax Gallery",
-      "description": "A photo wall in four columns that slide at different speeds as the page scrolls.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/parallax-gallery.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ParallaxGallery } from \"@/components/parallax-gallery\"\n\n<ParallaxGallery height=\"80vh\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "product-card",
-      "type": "registry:component",
-      "title": "Product Card",
-      "description": "Store product cards: second photo on hover, a wishlist heart and a quick add that confirms in place.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/product-card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ProductCard } from \"@/components/product-card\"\n\n<ProductCard products={products} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "contact-form",
-      "type": "registry:component",
-      "title": "Contact Form",
-      "description": "A contact form that validates as you go, shows a spinner while sending and swaps to a confirmation.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/contact-form.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ContactForm } from \"@/components/contact-form\"\n\n<ContactForm onSubmit={send} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "harbor"
-      }
-    },
-    {
-      "name": "cart-drawer",
-      "type": "registry:component",
-      "title": "Cart Drawer",
-      "description": "A slide over shopping cart with quantity steppers, a free shipping progress bar and an empty state.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/cart-drawer.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CartDrawer } from \"@/components/cart-drawer\"\n\n<CartDrawer open={open} onOpenChange={setOpen} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "like-button",
-      "type": "registry:component",
-      "title": "Like Button",
-      "description": "A like button whose heart pops with a spring, bursts into dots and rolls the count.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/like-button.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { LikeButton } from \"@/components/like-button\"\n\n<LikeButton count={128} />",
-      "meta": {
-        "stage": "center",
-        "theme": "studio"
-      }
-    },
-    {
-      "name": "custom-select",
-      "type": "registry:component",
-      "title": "Custom Select",
-      "description": "A fully styled select with keyboard support, type to jump and a springy list.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/custom-select.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CustomSelect } from \"@/components/custom-select\"\n\n<CustomSelect options={options} onChange={setSort} />",
-      "meta": {
-        "stage": "center",
-        "theme": "blueprint"
-      }
-    },
-    {
-      "name": "page-preloader",
-      "type": "registry:component",
-      "title": "Page Preloader",
-      "description": "A first visit intro: a counter runs to 100, then the curtain lifts away to reveal the page.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/page-preloader.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { PagePreloader } from \"@/components/page-preloader\"\n\n<PagePreloader show={show} onDone={() => setShow(false)} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "ink"
-      }
-    },
-    {
-      "name": "floating-chat",
-      "type": "registry:component",
-      "title": "Floating Chat",
-      "description": "A floating WhatsApp button with a soft pulse. Click it and a chat opens with your number and a message that is already typed. Swap the placeholder number and text for your own.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/floating-chat.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { FloatingChat } from \"@/components/floating-chat\"\n\n<FloatingChat phone=\"15550102030\" message=\"Hi! I would like to know more.\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "verdant"
-      }
-    },
-    {
-      "name": "scroll-statement",
-      "type": "registry:component",
-      "title": "Scroll Statement",
-      "description": "A pinned statement that fills word by word as you scroll, with badges that pop in and keep bobbing.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/scroll-statement.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ScrollStatement } from \"@/components/scroll-statement\"\n\n<ScrollStatement statement=\"I am Sam Rivera, a freelance developer.\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "flare"
-      }
-    },
-    {
       "name": "service-path",
       "type": "registry:component",
       "title": "Service Path",
@@ -4109,30 +2450,6 @@
         }
       ],
       "docs": "import { ServicePath } from \"@/components/service-path\"\n\n<ServicePath services={services} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "flare"
-      }
-    },
-    {
-      "name": "sticker-marquee",
-      "type": "registry:component",
-      "title": "Sticker Marquee",
-      "description": "Two rows of tilted stickers sliding in opposite directions, pausing on hover. Pure CSS.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/sticker-marquee.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { StickerMarquee } from \"@/components/sticker-marquee\"\n\n<StickerMarquee items={skills} />",
       "meta": {
         "stage": "fill",
         "theme": "flare"
@@ -5177,268 +3494,6 @@
       }
     },
     {
-      "name": "card-pile",
-      "type": "registry:component",
-      "title": "Card Pile",
-      "description": "A heading beside a deck. As you scroll, each card flies up from below and lands on the pile with its own tilt, while the section stays pinned.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/card-pile.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CardPile } from \"@/components/card-pile\"\n\n<CardPile title=\"How we work with you.\" cards={cards} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "service-showcase",
-      "type": "registry:component",
-      "title": "Service Showcase",
-      "description": "A services list with one sticky picture in the middle. As each row passes the centre the picture crossfades to match it and the other rows dim.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/service-showcase.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { ServiceShowcase } from \"@/components/service-showcase\"\n\n<ServiceShowcase rows={rows} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "line-scrub",
-      "type": "registry:component",
-      "title": "Line Scrub",
-      "description": "Three big lines that wake up one at a time as you scroll. Each starts as a dim ghost, then fills with its own colour while it rises into place.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/line-scrub.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { LineScrub } from \"@/components/line-scrub\"\n\n<LineScrub lines={[{ text: \"Quick to start.\", color: \"var(--primary)\" }]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "brace-title",
-      "type": "registry:component",
-      "title": "Brace Title",
-      "description": "A heading wrapped in curly braces that types itself out with a blinking caret once it scrolls into view. The braces are SVG strokes, so they stay crisp at any size.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/brace-title.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { BraceTitle } from \"@/components/brace-title\"\n\n<BraceTitle text=\"Our services\" />",
-      "meta": {
-        "stage": "center",
-        "theme": "reroot"
-      }
-    },
-    {
-      "name": "velocity-marquee",
-      "type": "registry:component",
-      "title": "Velocity Marquee",
-      "description": "A ticker of words that never stops. It speeds up when you scroll, flips direction when you scroll back, and pauses while the pointer rests on it.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/velocity-marquee.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { VelocityMarquee } from \"@/components/velocity-marquee\"\n\n<VelocityMarquee items={[\"Brand identity\", \"Web design\", \"Print\"]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "drag-carousel",
-      "type": "registry:component",
-      "title": "Drag Carousel",
-      "description": "A row of tall portrait cards. With a mouse you drag it and it glides on with inertia while a round chip follows the pointer. On touch it becomes a swipe carousel.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/drag-carousel.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { DragCarousel } from \"@/components/drag-carousel\"\n\n<DragCarousel cards={team} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "quote-estimator",
-      "type": "registry:component",
-      "title": "Quote Estimator",
-      "description": "A project cost estimator. Four cards of sliders and choices beside a sticky result with a ring chart, the total, and the three changes that would save the most.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/quote-estimator.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { QuoteEstimator } from \"@/components/quote-estimator\"\n\n<QuoteEstimator />",
-      "meta": {
-        "stage": "fill",
-        "theme": "reroot"
-      }
-    },
-    {
-      "name": "grid-lines",
-      "type": "registry:component",
-      "title": "Grid Lines",
-      "description": "Faint vertical guide lines that run the full height of a section, like the columns of a layout grid. Adds structure without weight.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/grid-lines.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { GridLines } from \"@/components/grid-lines\"\n\n<section className=\"relative\">\n  <GridLines columns={4} />\n</section>",
-      "meta": {
-        "stage": "center",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "stair-stats",
-      "type": "registry:component",
-      "title": "Stair Stats",
-      "description": "Big figures on a staircase of coloured bars. Each bar sits further right than the last, wipes in from the left as it scrolls into view, and counts up to its number.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "framer-motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/stair-stats.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { StairStats } from \"@/components/stair-stats\"\n\n<StairStats stats={[{ value: 14, suffix: \"+ years\", text: \"Designing since 2012.\" }]} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "sunlight"
-      }
-    },
-    {
-      "name": "mosaic-hero",
-      "type": "registry:component",
-      "title": "Mosaic Hero",
-      "description": "A hero with a tilted wall of pictures drifting behind it. Three rows slide sideways at different speeds under a soft tint, and the tint and accent word follow your theme.",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/mosaic-hero.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { MosaicHero } from \"@/components/mosaic-hero\"\n\n<MosaicHero title=\"Success is what your brand speaks.\" accent=\"brand\" tiles={photos} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "reroot"
-      }
-    },
-    {
       "name": "cloud-rise",
       "type": "registry:component",
       "title": "Cloud Rise",
@@ -5460,33 +3515,6 @@
         }
       ],
       "docs": "import { CloudRise } from \"@/components/cloud-rise\"\n\n<CloudRise image=\"/hero.jpg\" title=\"First Aid\" accent=\"for your skin\" />",
-      "meta": {
-        "stage": "fill",
-        "theme": "spot"
-      }
-    },
-    {
-      "name": "spot-illustrations",
-      "type": "registry:component",
-      "title": "Spot Illustrations",
-      "description": "Small looping scenes of a product doing its job: a visitor books a slot, a setting flips, a key is copied, a command finds a match, a meter fills. Five of them in one file.",
-      "categories": [
-        "elements"
-      ],
-      "dependencies": [
-        "framer-motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/spot-illustrations.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CalendarBooking, SettingsToggles, ApiKeyCopy, CommandSpot, UsageMeter } from \"@/components/spot-illustrations\"\n\n<CalendarBooking />",
       "meta": {
         "stage": "fill",
         "theme": "spot"

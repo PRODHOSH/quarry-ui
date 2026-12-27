@@ -20,9 +20,23 @@ const choice = (key: string, label: string, value: string, options: [string, str
 const toggle = (key: string, label: string, value: boolean): Control => ({ key, label, type: "toggle", value });
 
 export const PLAYGROUNDS: Record<string, Control[]> = {
-  "hero-card-flight": [
-    range("cardWidth", "Card width", 250, 200, 300, 10),
-  ],
+  "map-menu": [color("color", "Back of the map", "#d8432b"), color("ink", "Print", "#fff3dc")],
+  "receipt-builder": [color("body", "Printer", "#e5532d")],
+  "pull-cord": [color("shade", "Shade", "#e8472b"), color("glow", "Light", "#ffd9a0"), range("length", "Cord", 150, 80, 260, 5)],
+  "string-nav": [toggle("sound", "Sound", false), color("accent", "Held string", "#ff9d3c")],
+  "zip-reveal": [choice("look", "Jacket", "rescue", [["rescue", "Rescue"], ["glacier", "Glacier"], ["moss", "Moss"], ["ink", "Ink"]])],
+  "letter-form": [color("wax", "Wax", "#b3241c"), color("envelope", "Envelope", "#d8ab74"), color("paper", "Paper", "#fdf8ec")],
+  "contact-sheet": [range("zoom", "Zoom", 2.1, 1.4, 3.2, 0.1), color("wax", "Pencil", "#ee3524")],
+  "record-crate": [color("wood", "Wood", "#c8965a")],
+  "clothesline": [range("wind", "Wind", 1, 0, 2.5, 0.1), color("peg", "Pegs", "#c98d4b")],
+  "flap-board": [choice("look", "Colours", "night", [["night", "Night"], ["harbour", "Harbour"], ["signal", "Signal"], ["chalk", "Chalk"]]), range("speed", "Speed", 17, 6, 30, 1)],
+  "lenticular-card": [range("ribs", "Ribs", 120, 40, 200, 5)],
+  "magnet-type": [color("ink", "Filings", "#17181b"), range("strength", "Strength", 1, 0.2, 2.5, 0.1)],
+  "stitch-type": [choice("look", "Cloth", "varsity", [["varsity", "Varsity"], ["denim", "Denim"], ["linen", "Linen"], ["felt", "Felt"]]), range("edge", "Edge", 1, 0, 2.5, 0.1)],
+  "balloon-type": [choice("material", "Material", "foil", [["foil", "Foil"], ["latex", "Latex"]])],
+  "shadow-type": [range("hour", "Hour", 16.6, 0, 24, 0.1), range("height", "Height", 1, 0.3, 2.5, 0.1), range("grain", "Grain", 1, 0, 3, 0.1), toggle("follow", "Follow the cursor", true)],
+  "pool-footer": [choice("look", "Water", "lido", [["lido", "Lido"], ["mint", "Mint"], ["dusk", "Dusk"], ["ink", "Ink"]])],
+  "not-found-stone": [choice("look", "Stone", "basalt", [["basalt", "Basalt"], ["limestone", "Limestone"], ["rose", "Rose"], ["slate", "Slate"]])],
   "contour-shader": [
     color("line", "Line colour", "#c9f26b"),
     color("glow", "Second colour", "#1fa5a0"),
@@ -43,9 +57,6 @@ export const PLAYGROUNDS: Record<string, Control[]> = {
   "harvest-footer": [choice("look", "Look", "summer", [["summer", "Summer"], ["dusk", "Dusk"], ["mint", "Mint"], ["rose", "Rose"]])],
   "alpine-footer": [choice("look", "Look", "pine", [["pine", "Pine"], ["lake", "Lake"], ["rust", "Rust"], ["night", "Night"]])],
   "physics-footer": [choice("pile", "Pile", "tags", [["tags", "Tags"], ["tiles", "Tiles"]])],
-  "velocity-marquee": [range("speed", "Drift", 3, 0, 12, 0.5)],
-  "brace-title": [range("speed", "Typing speed (ms)", 60, 20, 200, 5)],
-  "grid-lines": [range("columns", "Columns", 4, 2, 8, 1)],
   "fan-hero": [range("spread", "Arc", 62, 20, 90, 1)],
   "ascii-lagoon": [
     range("speed", "Speed", 1, 0.2, 2.5, 0.1),

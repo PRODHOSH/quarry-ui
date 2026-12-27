@@ -28,7 +28,14 @@ const syne = localFont({ src: "./fonts/Syne.woff2", weight: "400 800", preload: 
 const outfit = localFont({ src: "./fonts/Outfit.woff2", weight: "100 900", preload: false, variable: "--font-outfit" });
 const playfair = localFont({ src: "./fonts/PlayfairDisplay.woff2", weight: "400 900", preload: false, variable: "--font-playfair" });
 const grotesk = localFont({ src: "./fonts/SpaceGrotesk.woff2", weight: "300 700", preload: false, variable: "--font-grotesk" });
-const presetFonts = [instrument, orbitron, sora, fraunces, jetbrains, bricolage, chakra, poppins, plex, grotesk, syne, outfit, playfair, dmSans, manrope, anton, hanken].map((f) => f.variable).join(" ");
+const bagel = localFont({ src: "./fonts/BagelFatOne.woff2", weight: "400", preload: false, variable: "--font-bagel" });
+const caprasimo = localFont({ src: "./fonts/Caprasimo.woff2", weight: "400", preload: false, variable: "--font-caprasimo" });
+const shrikhand = localFont({ src: "./fonts/Shrikhand.woff2", weight: "400", preload: false, variable: "--font-shrikhand" });
+const rozha = localFont({ src: "./fonts/RozhaOne.woff2", weight: "400", preload: false, variable: "--font-rozha" });
+const unbounded = localFont({ src: "./fonts/Unbounded.woff2", weight: "200 900", preload: false, variable: "--font-unbounded" });
+const gabarito = localFont({ src: "./fonts/Gabarito.woff2", weight: "400 900", preload: false, variable: "--font-gabarito" });
+const pen = localFont({ src: "./fonts/ReenieBeanie.woff2", weight: "400", preload: false, variable: "--font-pen" });
+const presetFonts = [pen, bagel, caprasimo, shrikhand, rozha, unbounded, gabarito, instrument, orbitron, sora, fraunces, jetbrains, bricolage, chakra, poppins, plex, grotesk, syne, outfit, playfair, dmSans, manrope, anton, hanken].map((f) => f.variable).join(" ");
 const generalSans = localFont({
   src: [
     { path: "./fonts/GeneralSans-400.woff2", weight: "400" },
