@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, SOCIAL } from "@/lib/site";
 
-const A = "py-1 transition-colors hover:text-foreground";
+const A = "tap inline-block py-1 transition-colors hover:text-foreground";
 
 /** The small print, at the end of every page instead of inside the navigation. */
 export function PageFooter() {

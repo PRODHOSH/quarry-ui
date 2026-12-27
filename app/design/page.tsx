@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DesignGrid } from "@/components/design/design-tile";
+import { JsonLd } from "@/components/site/json-ld";
 import { KindTabs } from "@/components/site/kind-tabs";
 import { GroupHeading, PageHeader } from "@/components/site/page-header";
 import { getDesignCards, getDesignGroups } from "@/lib/design";
+import { seo } from "@/lib/pages";
 
-export const metadata: Metadata = {
-  title: "Design systems",
-  description: "DESIGN.md files for well known brands. Drop one in your project and ask your AI agent to build in that design language.",
-};
+export const metadata: Metadata = seo("/design");
 
 const LEAD = <>How well known brands use colour, type and space, written down. Save one as <code className="font-mono text-[0.9em] text-foreground">DESIGN.md</code> in your project and ask your AI tool to follow it. <Link href="/docs/design-systems" className="text-foreground underline underline-offset-4">How it works</Link></>;
 
@@ -17,6 +16,7 @@ export default function DesignPage() {
 
   return (
     <>
+      <JsonLd path="/design" />
       <PageHeader title="Design systems" text={LEAD} />
       <KindTabs base="/design" all="All" kinds={groups} />
       {groups.map((g, n) => (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
 import { ItemView } from "@/components/site/item-view";
 import { KindListing, kindOfSlug, slugsOf } from "@/components/site/listing";
-import { getItem } from "@/lib/registry";
+import { seo } from "@/lib/pages";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -9,15 +10,10 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => slugsOf("backgrounds");
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const page = kindOfSlug("backgrounds", slug), item = getItem(slug);
-  const title = page?.title ?? item?.title, description = page?.text ?? item?.description;
-  return { title, description, alternates: { canonical: `/backgrounds/${slug}` } };
-}
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => seo(`/backgrounds/${(await params).slug}`);
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   const kind = kindOfSlug("backgrounds", slug);
-  return kind ? <KindListing owner="backgrounds" kind={kind} /> : <ItemView slug={slug} kind="backgrounds" />;
+  return <><JsonLd path={`/backgrounds/${slug}`} />{kind ? <KindListing owner="backgrounds" kind={kind} /> : <ItemView slug={slug} kind="backgrounds" />}</>;
 }

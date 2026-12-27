@@ -90,7 +90,7 @@ export function SitePreview({ name, title, src, scenes }: { name: string; title:
           ) : (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/video/templates/${name}.webp`} alt="" width={1280} height={720} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+              <img src={`/video/templates/${name}.webp`} alt={`${title}, the first screen`} width={1280} height={720} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
               {on && (
                 <video ref={film} src={`/video/templates/${name}.mp4`} muted loop playsInline autoPlay preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden onTimeUpdate={(e) => setNow(Math.min(scenes - 1, Math.floor((e.currentTarget.currentTime / (e.currentTarget.duration || 1)) * scenes)))} className="absolute inset-0 size-full object-cover" />
               )}
@@ -106,7 +106,7 @@ export function SitePreview({ name, title, src, scenes }: { name: string; title:
             <li key={i}>
               <button type="button" onClick={() => jump(i)} aria-label={`Scene ${i + 1}`} aria-pressed={!live && now === i} className={cn("block w-full overflow-hidden rounded-lg border-2 transition-[border-color,opacity] duration-200", !live && now === i ? "border-foreground" : "border-transparent opacity-60 hover:opacity-100")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/video/templates/${name}-${i + 1}.webp`} alt="" width={256} height={144} decoding="async" className="aspect-video w-full object-cover" />
+                <img src={`/video/templates/${name}-${i + 1}.webp`} alt={`${title}, scene ${i + 1}`} width={256} height={144} decoding="async" className="aspect-video w-full object-cover" />
               </button>
             </li>
           ))}

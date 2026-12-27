@@ -82,6 +82,11 @@ export function HomeDashboard() {
         </ul>
       </Row>
 
-   </div>
+      <Row title="No account needed" text="Quarry UI is a free library of React components, website templates, backgrounds and loaders. Browse, copy and install all of it without signing in">
+        <p className="max-w-[44rem] leading-relaxed text-muted-foreground">
+          Sign in with Google or GitHub only if you want to save items and copy prompts without a limit. We ask for your name, email address and profile picture to make your account and show you that you are signed in, and for nothing else. We never sell it or use it for ads. The <Link href="/privacy" className="text-foreground underline underline-offset-4">Privacy Policy</Link> says exactly what is stored and how to delete it.
+        </p>
+      </Row>
+    </div>
   );
 }

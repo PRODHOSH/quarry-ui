@@ -8,24 +8,20 @@ import { DesignGrid } from "@/components/design/design-tile";
 import { Markdown, headingsOf } from "@/components/design/markdown";
 import { Palette } from "@/components/design/palette";
 import { Specimen } from "@/components/design/specimen";
+import { JsonLd } from "@/components/site/json-ld";
 import { KindTabs } from "@/components/site/kind-tabs";
 import { NextKind } from "@/components/site/listing";
 import { GroupHeading, PageHeader } from "@/components/site/page-header";
 import { PageToc } from "@/components/site/page-toc";
 import { getDesign, getDesignCards, getDesignGroups, getDesignIndex, groupColors } from "@/lib/design";
+import { seo } from "@/lib/pages";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return [...getDesignGroups().map((g) => ({ slug: g.id })), ...getDesignIndex().map((d) => ({ slug: d.slug }))];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const group = getDesignGroups().find((g) => g.id === slug);
-  if (group) return { title: `${group.title} design systems`, description: `DESIGN.md briefs for ${group.brands.map((b) => b.name).join(", ")}.` };
-  const d = getDesign(slug);
-  return d ? { title: `${d.name} design system`, description: d.tagline } : {};
-}
+export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> => seo(`/design/${(await params).slug}`);
 
 export default async function DesignDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -34,6 +30,7 @@ export default async function DesignDetail({ params }: { params: Promise<{ slug:
     const group = groups[at], next = groups[(at + 1) % groups.length];
     return (
       <>
+        <JsonLd path={`/design/${slug}`} />
         <PageHeader title={group.title} text={`${group.brands.length} design systems you can hand to your AI tool.`} />
         <KindTabs base="/design" all="All" kinds={groups} here={slug} />
         <div className="mt-8 lg:mt-10"><DesignGrid cards={getDesignCards().filter((c) => c.category === group.title)} /></div>
@@ -48,7 +45,8 @@ export default async function DesignDetail({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto w-full max-w-[72rem]">
-      <PageHeader title={d.name} text={d.tagline} before={<Link href={`/design/${groups.find((g) => g.title === d.category)?.id}`} className="mb-3 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">{d.category}</Link>}>
+      <JsonLd path={`/design/${slug}`} />
+      <PageHeader title={d.name} text={d.tagline} before={<Link href={`/design/${groups.find((g) => g.title === d.category)?.id}`} className="tap mb-3 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">{d.category}</Link>}>
         <BookmarkButton kind="design" slug={d.slug} variant="pill" />
         <a href={`/design-md/${d.slug}.md`} download="DESIGN.md" className="inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors hover:bg-muted">
           <Download className="size-4" /> Download

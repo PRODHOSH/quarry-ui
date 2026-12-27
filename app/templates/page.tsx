@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
 import { SectionListing } from "@/components/site/listing";
+import { seo } from "@/lib/pages";
 
-export const metadata: Metadata = { title: "Templates", description: "Whole Next.js websites and apps you can install, restyle and ship.", alternates: { canonical: "/templates" } };
+export const metadata: Metadata = seo("/templates");
 
 export default function TemplatesPage() {
-  return <SectionListing owner="templates" />;
+  return <><JsonLd path="/templates" /><SectionListing owner="templates" /></>;
 }

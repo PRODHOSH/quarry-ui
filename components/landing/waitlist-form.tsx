@@ -71,7 +71,7 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@email.com"
-              className="min-w-0 flex-1 bg-transparent text-sm font-normal outline-none placeholder:text-muted-foreground"
+              className="h-full min-h-9 min-w-0 flex-1 bg-transparent text-sm font-normal outline-none placeholder:text-muted-foreground"
             />
             <button
               type="submit"

@@ -24,4 +24,7 @@ export const SOCIAL = {
   x: process.env.NEXT_PUBLIC_X_URL ?? "https://x.com",
 };
 
+/** Where a browser remembers that its owner turned analytics off. */
+export const ANALYTICS_OFF = "quarry-analytics-off";
+
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@prodhosh.me";

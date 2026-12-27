@@ -1,4 +1,6 @@
 import { getDesignIndex } from "@/lib/design";
+import { getDocs } from "@/lib/docs";
+import { getPages } from "@/lib/pages";
 import { getItems, ownerOf, type Owner } from "@/lib/registry";
 import { NAMESPACE, NAMESPACE_SETUP, registryUrl, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -31,16 +33,18 @@ export function llmsTxt(): string {
   const items = getItems();
   const sections = ORDER.map((o) => {
     const list = items.filter((i) => ownerOf(i) === o);
-    return `## ${LABEL[o]}\n\n${list.map((i) => `- [${i.title}](${SITE_URL}/${o}/${i.name}): ${i.description}`).join("\n")}`;
+    return `## ${LABEL[o]}\n\n${list.map((i) => `- [${i.title}](${SITE_URL}/${o}/${i.name}.md): ${i.description}`).join("\n")}`;
   });
   const design = getDesignIndex();
   return [
     `# ${SITE_NAME}`,
     `> ${SITE_TAGLINE}. ${intro}`,
     howTo,
+    `Every page of the site also exists as Markdown: add .md to its address, for example ${SITE_URL}/components/pull-cord.md. The links below go straight to those copies.`,
+    `## Documentation\n\n${getDocs().map((d) => `- [${d.title}](${SITE_URL}/docs/${d.slug}.md): ${d.lead}`).join("\n")}`,
     ...sections,
-    `## Design systems\n\nPlain text DESIGN.md files an AI tool can read to build in a brand's design language. Index: ${SITE_URL}/design\n\n${design.map((d) => `- [${d.name}](${SITE_URL}/design/${d.slug}): ${d.tagline}. File: ${SITE_URL}/design-md/${d.slug}.md`).join("\n")}`,
-    `## Optional\n\n- [Full documentation for language models](${SITE_URL}/llms-full.txt)\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Source code](https://github.com/PRODHOSH/quarry-ui)`,
+    `## Design systems\n\nPlain text DESIGN.md files an AI tool can read to build in a brand's design language. Index: ${SITE_URL}/design\n\n${design.map((d) => `- [${d.name}](${SITE_URL}/design-md/${d.slug}.md): ${d.tagline}`).join("\n")}`,
+    `## Optional\n\n- [Everything in one file, with the documentation, usage and install commands](${SITE_URL}/llms-full.txt)\n- [Sitemap](${SITE_URL}/sitemap.xml)\n- [Source code](https://github.com/PRODHOSH/quarry-ui)`,
   ].join("\n\n") + "\n";
 }
 
@@ -76,6 +80,7 @@ export function llmsFullTxt(): string {
     intro,
     howTo,
     `## Conventions\n\n- Components are single files named \`<name>.tsx\` that export a named component and accept a \`className\` prop.\n- Interface pieces use theme tokens (background, foreground, card, muted, border, primary and friends). Scenes bring their own colours.\n- WebGL pieces draw with plain WebGL2, keep their text and links as real HTML and hold still for reduced motion.\n- Some use the \`framer-motion\` package for motion and \`lucide-react\` for icons. The list of extra packages is given for each item.\n- Templates install a whole app under their own route folder, for example \`app/lms\`, and keep demo data in memory so they run straight away.`,
+    `## Documentation\n\n${getPages().filter((p) => p.map === "docs").map((p) => p.markdown!.trim().replace(/^(#+) /gm, "##$1 ")).join("\n\n")}`,
     ...body,
     `## Design systems\n\nEach is a plain text DESIGN.md that describes a brand's colours, type, spacing and components. Save it as DESIGN.md in a project and ask an AI tool to build in that language.\n\n${design.map((d) => `- ${d.name} (${d.category}): ${SITE_URL}/design-md/${d.slug}.md`).join("\n")}`,
   ].join("\n\n") + "\n";

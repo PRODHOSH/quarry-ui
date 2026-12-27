@@ -1,6 +1,7 @@
 // Writes out/_redirects and out/_headers, the two files Cloudflare reads next to the pages.
 import { readFileSync, writeFileSync } from "node:fs";
 
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://quarryui.tech").replace(/\/$/, "");
 const { items } = JSON.parse(readFileSync("registry.json", "utf8"));
 const retired = JSON.parse(readFileSync("lib/retired.json", "utf8"));
 
@@ -10,6 +11,7 @@ const redirects = [
   ...["templates", "backgrounds", "loaders"].flatMap((section) => items.filter((i) => i.categories.includes(section)).map((i) => `/components/${i.name} /${section}/${i.name} 308`)),
   ...retired.map((name) => `/components/${name} /components 308`),
   "/templates/scroll-websites /templates 308",
+  "/docs /docs/introduction 308",
 ];
 
 const forever = "Cache-Control: public, max-age=31536000, immutable";
@@ -22,6 +24,9 @@ const secure = [
   "Referrer-Policy: strict-origin-when-cross-origin",
   "Permissions-Policy: camera=(), microphone=(), geolocation=()",
   "Strict-Transport-Security: max-age=31536000",
+  "Cross-Origin-Opener-Policy: same-origin-allow-popups",
+  // Nobody can frame the site, move its base address, run plugins or point its forms elsewhere.
+  "Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",
 ];
 
 const rules = {
@@ -31,13 +36,18 @@ const rules = {
   "/_next/static/*": [forever],
   "/thumbs/*": [forever],
   ...Object.fromEntries(["films", "backgrounds", "footers", "heroes"].map((d) => [`/${d}/*`, [day, anyone]])),
-  ...Object.fromEntries(["img", "brand", "demo", "design-md"].map((d) => [`/${d}/*`, [day]])),
+  ...Object.fromEntries(["img", "brand", "demo"].map((d) => [`/${d}/*`, [day]])),
+  "/design-md/*": [day, "X-Robots-Tag: noindex", "! Link"],
   "/r/*": ["Cache-Control: public, max-age=300, stale-while-revalidate=86400", anyone],
   "/code/*": ["Content-Type: text/html; charset=utf-8", "X-Robots-Tag: noindex", "Cache-Control: public, max-age=300, stale-while-revalidate=86400"],
   "/preview/*": ["X-Robots-Tag: noindex"],
   "/thumb/*": ["X-Robots-Tag: noindex"],
-  "/opengraph-image*": ["Content-Type: image/png", day],
-  "/twitter-image*": ["Content-Type: image/png", day],
+  "/og/*": [day],
+  // The Markdown copy of a page points at the page itself, so search engines count the two as one.
+  "/*.md": ["Content-Type: text/markdown; charset=utf-8", `Link: <${SITE}/:splat>; rel="canonical"`],
+  "/index.md": ["! Link", `Link: <${SITE}/>; rel="canonical"`],
+  // The parts Next loads while you click around are not pages.
+  "/*.txt": ["X-Robots-Tag: noindex"],
 };
 
 writeFileSync("out/_redirects", redirects.join("\n") + "\n");

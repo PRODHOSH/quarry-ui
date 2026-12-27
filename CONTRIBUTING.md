@@ -43,6 +43,8 @@ Want people to change its colours and sizes on the page? Add a line for it in `r
 
 Forgot a step? `npm run check` names it and tells you how to fix it.
 
+The build makes the title, description, share picture, sitemap entry and Markdown copy of your page by itself. If you add a new kind or a new page, describe it in `lib/pages.ts`, then run `npm run build` and `npm run check:seo`. Commit `lib/lastmod.json` when it changes.
+
 ## What makes it good
 
 One question matters most: **would someone send this to a friend?** We once removed 91 components because the answer was no.

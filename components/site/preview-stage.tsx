@@ -141,7 +141,7 @@ function Field({ control: c, value, onChange }: { control: Control; value: unkno
       <label className="flex items-center justify-between gap-3">
         {label}
         <span className="flex items-center gap-3">
-          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="w-36 accent-[var(--primary)]" />
+          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="h-6 w-36 accent-[var(--primary)]" />
           <span className="w-10 text-right font-mono text-xs tabular-nums">{Number(value)}</span>
         </span>
       </label>

@@ -33,7 +33,7 @@ export function InstallCommand({ name, v0 = true }: { name: string; v0?: boolean
         <Link href="/docs/mcp" className="underline underline-offset-4 transition-colors hover:text-foreground">Set it up once</Link>
       </p>
       {v0 && (
-        <a href={openInV0(name)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
+        <a href={openInV0(name)} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
           Open in v0 <ArrowUpRight className="size-4" />
         </a>
       )}

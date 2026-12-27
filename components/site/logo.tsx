@@ -8,7 +8,7 @@ export function Logo({ className, size = "md" }: { className?: string; size?: "m
     <Link
       href="/"
       aria-label="Quarry UI home"
-      className={cn("inline-flex shrink-0 items-center", className)}
+      className={cn("tap inline-flex shrink-0 items-center", className)}
     >
       <Image
         src="/brand/logo.png"

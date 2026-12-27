@@ -119,10 +119,10 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
             <h2 className="mb-1.5 text-xl font-medium tracking-[-0.01em] max-xl:sr-only">Details</h2>
             <dl className="divide-y text-sm max-xl:grid max-xl:gap-x-10 max-xl:divide-y-0 sm:max-xl:grid-cols-2">
               {isTemplate && <Fact name="Made for">{kindLabel(item, owner)}</Fact>}
-              {kindOf && <Fact name="Kind"><Link href={`/${owner}/${kindOf.id}`} className="underline-offset-4 hover:underline">{kindOf.title}</Link></Fact>}
+              {kindOf && <Fact name="Kind"><Link href={`/${owner}/${kindOf.id}`} className="tap underline-offset-4 hover:underline">{kindOf.title}</Link></Fact>}
               <Fact name="Files">{files.length}</Fact>
               <Fact name="Lines of code">{files.reduce((n, f) => n + f.lines, 0).toLocaleString("en")}</Fact>
-              <Fact name="Extra packages">{item.dependencies.length ? item.dependencies.map((d, i) => <span key={d}>{i > 0 && ", "}<a href={`https://www.npmjs.com/package/${d}`} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{d}</a></span>) : "None"}</Fact>
+              <Fact name="Extra packages">{item.dependencies.length ? item.dependencies.map((d, i) => <span key={d}>{i > 0 && ", "}<a href={`https://www.npmjs.com/package/${d}`} target="_blank" rel="noreferrer" className="tap underline-offset-4 hover:underline">{d}</a></span>) : "None"}</Fact>
               <Fact name="Licence">MIT, free for client work</Fact>
             </dl>
             {isTemplate && item.meta.routes && item.meta.routes.length > 1 && (
@@ -144,7 +144,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
         <section aria-labelledby="more" className="mt-20 border-t pt-8">
           <div className="mb-5 flex items-baseline justify-between gap-6">
             <h2 id="more" className="text-xl font-medium tracking-[-0.01em]">More in {kindOf.title.toLowerCase()}</h2>
-            <Link href={`/${owner}/${kindOf.id}`} className="shrink-0 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">See all {kindOf.items.length}</Link>
+            <Link href={`/${owner}/${kindOf.id}`} className="tap shrink-0 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">See all {kindOf.items.length}</Link>
           </div>
           <ul className={`grid gap-x-5 gap-y-7 sm:grid-cols-2 ${alike.length > 2 ? "xl:grid-cols-4" : ""}`}>
             {alike.map((i) => <li key={i.name} className="min-w-0"><ComponentCard name={i.name} title={i.title} note={isTemplate ? kindLabel(i, owner) : undefined} stage={i.meta.stage} theme={i.meta.theme} base={`/${owner}`} /></li>)}

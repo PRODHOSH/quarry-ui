@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
 import { SectionListing } from "@/components/site/listing";
+import { seo } from "@/lib/pages";
 
-export const metadata: Metadata = { title: "Backgrounds", description: "Living backgrounds for a hero or a whole page, each in one file you own.", alternates: { canonical: "/backgrounds" } };
+export const metadata: Metadata = seo("/backgrounds");
 
 export default function BackgroundsPage() {
-  return <SectionListing owner="backgrounds" />;
+  return <><JsonLd path="/backgrounds" /><SectionListing owner="backgrounds" /></>;
 }

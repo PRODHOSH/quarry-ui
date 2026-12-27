@@ -62,6 +62,8 @@ jobs:
           key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
           restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
+      - name: Titles, sitemaps, share pictures and Markdown copies
+        run: npm run check:seo
       - name: Open every page
         run: |
           PROMPT_SECRET=ci npx wrangler dev --port 3000 > server.log 2>&1 &

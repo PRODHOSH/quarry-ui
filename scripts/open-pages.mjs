@@ -8,9 +8,11 @@ for (let i = 0; ; i++) {
   await new Promise((r) => setTimeout(r, 500));
 }
 
-const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+const locs = async (path) => [...(await (await fetch(base + path)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const maps = await locs("/sitemap.xml");
+const pages = (await Promise.all(maps.map(locs))).flat();
 const { items } = await (await fetch(`${base}/r/registry.json`)).json();
-const paths = [...[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname), ...items.map((i) => `/r/${i.name}.json`), "/llms.txt", "/llms-full.txt"];
+const paths = [...maps, ...pages, ...pages.map((p) => (p === "/" ? "/index.md" : `${p}.md`)), ...pages.map((p) => `/og${p === "/" ? "/home" : p}.jpg`), ...items.map((i) => `/r/${i.name}.json`), "/llms.txt", "/llms-full.txt"];
 const total = paths.length;
 
 const broken = [];

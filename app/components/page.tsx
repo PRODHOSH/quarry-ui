@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
 import { SectionListing } from "@/components/site/listing";
+import { seo } from "@/lib/pages";
 
-export const metadata: Metadata = { title: "Components", description: "Heroes, footers, menus, type and 404 pages with real motion, each in one file you own.", alternates: { canonical: "/components" } };
+export const metadata: Metadata = seo("/components");
 
 export default function ComponentsPage() {
-  return <SectionListing owner="components" />;
+  return <><JsonLd path="/components" /><SectionListing owner="components" /></>;
 }
