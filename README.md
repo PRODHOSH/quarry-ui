@@ -8,86 +8,103 @@
 </p>
 
 <p align="center">
-  Free React components and full app templates, with real motion.<br>
-  Copy one into your project with a single command. It is your code from then on.
+  <b>Moving parts for React websites.</b><br>
+  A jacket that unzips into your hero. A menu that unfolds like a road map. A footer with real water in it.<br>
+  Copy one into your project with one command, and the file is yours.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
-  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-111111?style=flat-square"></a>
-  <img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-111111?style=flat-square">
+  <a href="https://quarry-ui.vercel.app"><img alt="See it live" src="https://img.shields.io/badge/see_it_live-quarry--ui.vercel.app-111111?style=flat-square"></a>
+  <a href="https://github.com/PRODHOSH/quarry-ui/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/PRODHOSH/quarry-ui?style=flat-square&color=111111"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
+  <a href="https://quarry-ui.vercel.app/docs/installation"><img alt="Works with shadcn" src="https://img.shields.io/badge/works_with-shadcn-111111?style=flat-square"></a>
+  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/pull_requests-welcome-111111?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <img alt="Quarry UI home" src=".github/assets/home.jpg" width="100%">
+  <a href="https://quarry-ui.vercel.app/components"><img alt="Nine components from the library being used" src=".github/assets/reel.webp" width="100%"></a>
 </p>
 
-## Install something
+<p align="center">
+  <a href="#try-one">Try one</a> ·
+  <a href="#what-is-inside">What is inside</a> ·
+  <a href="#templates">Templates</a> ·
+  <a href="#use-it-with-an-ai-tool">AI tools</a> ·
+  <a href="#run-the-site-yourself">Run it</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+## Try one
+
+You need a React project with Tailwind CSS 4 and [shadcn/ui](https://ui.shadcn.com). If shadcn is new to the project, run `npx shadcn@latest init` once first.
 
 ```bash
-npx shadcn@latest add https://quarry-ui.vercel.app/r/mega-footer.json
+npx shadcn@latest add https://quarry-ui.vercel.app/r/pull-cord.json
 ```
 
-That copies the file into your project. Then use it:
+That puts one file in your components folder. Wrap it around anything:
 
 ```tsx
-import { MegaFooter } from "@/components/mega-footer";
+import { PullCord } from "@/components/pull-cord";
 
 export default function Page() {
-  return <MegaFooter brand="Northwind" />;
+  return (
+    <PullCord>
+      <main className="min-h-dvh">Tug the cord and the lights come on.</main>
+    </PullCord>
+  );
 }
 ```
 
-You need a React project with Tailwind and shadcn/ui. If you have not set shadcn up yet, run `npx shadcn@latest init` once first.
+There is no package to keep up to date. If you want the lamp to be green, open the file and make it green.
 
-Read the [documentation](https://quarry-ui.vercel.app/docs/introduction) for the full guide.
+## What is inside
 
-Prefer an AI tool? Open any component on the site, press **Copy prompt**, and paste it into Claude Code, Cursor, v0 or whatever you use.
-
-## What is in it
-
-| | |
-|---|---|
-| **Components** | Sorted by purpose: living heroes, animated footers, pricing, testimonials, navbars, galleries, video, forms and more |
-| **Templates** | Whole apps you install and make your own: AI Chat, File Manager, Learning Platform, Abyss. And seven 3D scroll websites: a night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand |
-| **Backgrounds** | Living scenes for a hero or a whole page: liquid chrome, light beams, a marble coast, a painted valley with fireflies, a windy sea cliff, a lake under blossom, loops of molten glass, palm shadows on a wall, an erupting volcano, clouds pouring over a ridge, a rainy window you can wipe, the Milky Way, an ASCII aquarium and more. Each has controls and four looks |
-| **Loaders** | Small loading motions |
-| **Design systems** | DESIGN.md briefs for 78 well known brands, to hand to your AI tool |
+| | | |
+|---|---:|---|
+| [**Components**](https://quarry-ui.vercel.app/components) | 43 | [Heroes](https://quarry-ui.vercel.app/components/heroes), [type](https://quarry-ui.vercel.app/components/type), [navigation](https://quarry-ui.vercel.app/components/navigation), [cards](https://quarry-ui.vercel.app/components/cards), [footers](https://quarry-ui.vercel.app/components/footers), [404 pages](https://quarry-ui.vercel.app/components/not-found) and more |
+| [**Templates**](https://quarry-ui.vercel.app/templates) | 11 | Seven websites that play a 3D film as you scroll, and four working apps |
+| [**Backgrounds**](https://quarry-ui.vercel.app/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe, clouds pouring over a ridge |
+| [**Loaders**](https://quarry-ui.vercel.app/loaders) | 18 | Small things to watch while something loads |
+| [**Design systems**](https://quarry-ui.vercel.app/design) | 78 | How well known brands use colour, type and space, written so an AI tool can follow it |
 
 <p align="center">
-  <img alt="Components" src=".github/assets/components.jpg" width="49%">
-  <img alt="Design systems" src=".github/assets/design.jpg" width="49%">
+  <a href="https://quarry-ui.vercel.app"><img alt="The Quarry UI home page" src=".github/assets/home.jpg" width="49%"></a>
+  <a href="https://quarry-ui.vercel.app/components"><img alt="The components page" src=".github/assets/components.jpg" width="49%"></a>
 </p>
 
-### Scroll websites
+We used to have a lot more. In December 2026 we removed 91 components that you could find anywhere, and spent the time on ones you can't. Everything here has to earn its place now.
 
-Each one is a full landing page that opens with a 3D film you play by scrolling. They work on phones, respect reduced motion, and come with a menu, prices and a booking or order form.
+### Every component
+
+- **Works without the show.** No WebGL, no problem: the text and links are real, and they are there before any canvas is.
+- **Rests when nobody is looking.** Off screen it stops drawing. For people who ask for less motion, it holds still.
+- **Can be used without a mouse.** Buttons are buttons, dialogs trap focus and the zip has arrow keys.
+- **Is one file you can read.** No hidden helpers, no wrapper package.
+
+## Templates
 
 <p align="center">
-  <a href="https://quarry-ui.vercel.app/templates"><img alt="Seven scroll website templates: Corvelle, Tizzone, Mintwell, Ondée, Aperta, Field Day and Tickle" src=".github/assets/scroll-sites.jpg"></a>
+  <a href="https://quarry-ui.vercel.app/templates"><img alt="Seven scroll website templates: Corvelle, Tizzone, Mintwell, Ondée, Aperta, Field Day and Tickle" src=".github/assets/scroll-sites.jpg" width="100%"></a>
 </p>
+
+A night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand. Each is a full landing page with a menu, prices and a form, and each opens with a 3D film you play by scrolling. The four apps are an AI chat, a file manager, a learning platform and Abyss, an underwater chat.
 
 ```bash
 npx shadcn@latest add https://quarry-ui.vercel.app/r/tickle.json
 ```
 
-### Skill for AI agents
+## Use it with an AI tool
 
-Want a scroll website that isn't a template? The `3d-scroll-websites` skill teaches your AI agent how we make them: it asks a few questions, finds an idea that fits the business, makes the pictures with the image tool you have, builds the film and checks its own work.
+Open anything on the site, press **Copy prompt** and paste it into Claude Code, Cursor, v0 or whatever you use. The whole library is also listed for machines at [`/llms.txt`](https://quarry-ui.vercel.app/llms.txt).
+
+If you want a scroll website that isn't one of ours, this skill teaches your agent how we make them. It asks a few questions, finds an idea that fits the business, makes the pictures and builds the film.
 
 ```bash
 npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites
 ```
 
-Then ask for what you want, for example "build a 3D scroll website for my bakery". The files are in [skills/3d-scroll-websites](skills/3d-scroll-websites).
-
-## A few rules we keep
-
-- **Your theme, not ours.** Components only use shadcn tokens, so they match your colours and dark mode.
-- **One file each.** Open it and you can read the whole thing.
-- **Motion that explains.** Things move to show what changed, never just to show off.
-
-## Run it locally
+## Run the site yourself
 
 ```bash
 git clone https://github.com/PRODHOSH/quarry-ui.git
@@ -96,31 +113,50 @@ npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Sign in and bookmarks need a free [Supabase](https://supabase.com) project. Copy `.env.example` to `.env.local`, fill in the two keys, and run the files in `supabase/migrations` in order. The site works without it.
+Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in and saved items need a free [Supabase](https://supabase.com) project: copy `.env.example` to `.env.local`, fill in the two keys and run the files in `supabase/migrations` in order.
 
-## Add a component
+<details>
+<summary><b>How the site stays fast</b></summary>
 
-1. Create `registry/quarry/<name>.tsx` with a named export and a `className` prop.
-2. Add it to `registry.json` and give it a preview in `registry/demos.tsx`.
-3. Run `npm run registry:build`, then `node scripts/make-thumbs.mjs <name>` for its thumbnail.
+<br>
 
-The full checklist is in [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Every page is built ahead of time.** Nothing is rendered when you visit, so pages come straight from the edge.
+- **Cards play films.** Running forty WebGL scenes in one grid would melt a laptop. Each card shows a still, then a short recording while it is on screen, and drops it again when you scroll past.
+- **Files never go stale.** Stills and films have a fingerprint in their address (`npm run media`), so browsers keep them for a year and still get a new one the moment it changes.
+- **Pages load when you reach for them.** Item pages carry their full source, so a card fetches its page when you point at it, not when it scrolls by.
+- **One demo, one chunk.** A page only downloads the code of the thing it shows.
 
-## Roadmap
+</details>
 
-- [x] Components, backgrounds, loaders and eleven templates
-- [x] Copy prompts for the major AI tools
-- [ ] MCP server so agents can install components directly
-- [x] Landing page templates with 3D scrolling
-- [x] Agent skill for building 3D scroll websites
-- [ ] More templates: portfolio, blog
-- [ ] Pro collection
+<details>
+<summary><b>Where things are</b></summary>
+
+<br>
+
+| Folder | What it holds |
+|---|---|
+| `registry/quarry` | The components. This is what gets installed |
+| `registry/demos` | The previews on the site, one file each |
+| `registry.json` | The list of everything, with descriptions and usage |
+| `lib/kinds.ts` | Which kind each item belongs to, and the order of the sidebar |
+| `app` | The site, and the running templates under `app/preview` |
+| `public/thumbs`, `public/clips` | The stills and films on the cards |
+
+</details>
 
 ## Contributing
 
-Pull requests are welcome, from a typo to a whole new component. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a security issue? Please see [SECURITY.md](SECURITY.md) instead of opening a public issue.
+Found a bug, have an idea, or made something you are proud of? Come in.
 
-## Contributors
+1. **Say hello first** for anything bigger than a small fix. [Open an issue](https://github.com/PRODHOSH/quarry-ui/issues/new/choose) so nobody spends a weekend on the wrong thing.
+2. **Fork and branch.** `npm install`, then `npm run dev`.
+3. **Build it.** One file in `registry/quarry`, one preview in `registry/demos`, one entry in `registry.json`, one line in `lib/kinds.ts`.
+4. **Check it.** `npm run typecheck`, `npm run lint` and `npm run build`. Then try it on a phone, with only the keyboard, and with reduced motion turned on.
+5. **Open the pull request** with a short recording. It is the fastest way to a review.
+
+The one question we ask of a new component: would someone send it to a friend? The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go through [SECURITY.md](SECURITY.md), not a public issue.
+
+### The people behind it
 
 <table>
   <tr>
@@ -147,8 +183,11 @@ Pull requests are welcome, from a typo to a whole new component. Read [CONTRIBUT
   </tr>
 </table>
 
-Want to see your name here? Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
-
 ## License
 
-[MIT](LICENSE). Use it anywhere, no credit needed. Third party credits are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Use it at work, use it for clients, change anything, no credit needed. Fonts, briefs and packages that belong to other people are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<p align="center">
+  <br>
+  If something here made you smile, a star helps other people find it.
+</p>

@@ -32,11 +32,11 @@ SOFTWARE.
 
 Brand names and marks mentioned in those files belong to their respective owners.
 
-## Illustrations
+## Pictures in the previews
 
-The files in `public/doodles/` are from [Open Doodles](https://www.opendoodles.com) by Pablo Stanley,
-released under CC0 (public domain). They are used by the demos on the documentation site only. The
-installable components take an `illustration` prop and do not bundle any artwork.
+The pictures in `public/backgrounds/`, `public/footers/`, `public/heroes/` and `public/demo/` were made for this project
+with ChatGPT, except for the numbered photos `public/demo/p*.jpg`, which are stock photos that no preview uses any more.
+The brands, people, prices and addresses in the previews are made up.
 
 ## Scroll website pictures
 
@@ -48,5 +48,7 @@ The templates install [three.js](https://threejs.org) (MIT) and [GSAP](https://g
 
 ## Fonts
 
-The Google Fonts files in `app/fonts/` are used by the documentation site only and are released under the
+The Google Fonts files in `app/fonts/`, among them Bagel Fat One, Caprasimo, Shrikhand, Rozha One, Unbounded, Gabarito and
+Reenie Beanie, are used by the site and the previews only and are released under the
 [SIL Open Font License 1.1](https://openfontlicense.org). They are kept here so a build never has to download them.
+Components never bundle a font. They use the one your page already has.

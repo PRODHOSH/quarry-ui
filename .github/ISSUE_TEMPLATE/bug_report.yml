@@ -11,7 +11,7 @@ body:
     id: component
     attributes:
       label: Which component or template?
-      placeholder: e.g. mega-footer
+      placeholder: e.g. pull-cord
     validations:
       required: true
   - type: textarea

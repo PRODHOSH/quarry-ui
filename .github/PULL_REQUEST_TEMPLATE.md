@@ -17,10 +17,10 @@
 ## Checklist
 
 - [ ] I read [CONTRIBUTING.md](../CONTRIBUTING.md)
-- [ ] The component uses theme tokens only (no hardcoded colors)
+- [ ] Colours are theme tokens or props with good defaults
 - [ ] It accepts a `className` prop and works at phone width
-- [ ] I tried it with the keyboard and checked focus states
-- [ ] I added or updated the entry in `registry.json` and the preview in `registry/demos.tsx`
+- [ ] I tried it with the keyboard, and with reduced motion turned on
+- [ ] I added or updated the entry in `registry.json`, the kind in `lib/kinds.ts` and the preview in `registry/demos/`
 - [ ] I ran `npm run registry:build` and committed the changes in `public/r/`
 - [ ] `npm run typecheck`, `npm run lint` and `npm run build` pass
 
