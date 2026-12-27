@@ -1,5 +1,5 @@
 import { callback, forget, isProvider, login, logout, person, providers } from "./auth";
-import { json, readBody, type Env } from "./http";
+import { allowed, json, log, readBody, type Env } from "./http";
 import { prompt } from "./prompt";
 
 const KINDS = ["components", "templates", "backgrounds", "loaders", "design"];
@@ -18,8 +18,21 @@ export default {
       if (url.pathname.startsWith("/preview/")) return await madeUp(request, url, env);
       return await film(request, env);
     } catch (e) {
-      console.error(request.method, url.pathname, e instanceof Error ? e.stack : e);
+      log("request", e, { method: request.method, path: url.pathname });
       return json({ error: "Something went wrong. Please try again." }, 500);
+    }
+  },
+
+  /** Once a day: forget sessions that ran out and prompt counters nobody used for 90 days, as the privacy policy says. */
+  async scheduled(_event, env) {
+    try {
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM sessions WHERE expires_at < unixepoch()"),
+        env.DB.prepare("DELETE FROM prompt_usage WHERE updated_at < unixepoch() - 90 * 86400"),
+      ]);
+    } catch (e) {
+      log("cleanup", e);
+      throw e;
     }
   },
 } satisfies ExportedHandler<Env>;
@@ -28,6 +41,8 @@ async function api(request: Request, url: URL, env: Env) {
   const [, , a, b, c] = url.pathname.split("/"), { method } = request;
 
   if (method === "GET") {
+    if (!(await allowed(env.READS, request))) return busy();
+    if (a === "health" && !b) return health(env);
     if (a === "auth" && b === "providers") return providers(env);
     if (a === "auth" && b === "login" && isProvider(c)) return login(url, env, c);
     if (a === "auth" && b === "callback" && isProvider(c)) return callback(request, url, env, c);
@@ -37,14 +52,34 @@ async function api(request: Request, url: URL, env: Env) {
 
   // Everything below changes something, so it has to come from a page of this site.
   if (request.headers.get("Origin") !== url.origin) return json({ error: "Not allowed." }, 403);
-  const { success } = await env.WRITES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" });
-  if (!success) return json({ error: "Too many requests. Wait a minute and try again." }, 429, { "Retry-After": "60" });
+  if (!(await allowed(env.WRITES, request))) return busy();
 
+  if (method === "POST" && a === "error" && !b) return broken(request);
   if (method === "POST" && a === "prompt" && !b) return prompt(request, env);
   if (method === "POST" && a === "waitlist" && !b) return waitlist(request, env);
   if (method === "POST" && a === "auth" && b === "logout") return logout(request, env);
   if ((method === "PUT" || method === "DELETE") && a === "bookmarks" && !b) return bookmark(request, env);
   return json({ error: "Not found." }, 404);
+}
+
+const busy = () => json({ error: "Too many requests. Wait a minute and try again." }, 429, { "Retry-After": "60" });
+
+/** For uptime monitors: 200 when the Worker and the database both answer. */
+async function health(env: Env) {
+  try {
+    await env.DB.prepare("SELECT 1").first();
+    return json({ ok: true });
+  } catch (e) {
+    log("health", e);
+    return json({ ok: false }, 503);
+  }
+}
+
+/** An error in someone's browser, sent by lib/report.ts. It only goes to the log. */
+async function broken(request: Request) {
+  const body = await readBody(request), text = (k: string, max: number) => String(body?.[k] ?? "").slice(0, max);
+  if (text("line", 300)) console.error(JSON.stringify({ event: "browser", where: text("where", 10), path: text("path", 200), error: text("line", 300), stack: text("stack", 900) }));
+  return new Response(null, { status: 204 });
 }
 
 async function me(request: Request, env: Env) {

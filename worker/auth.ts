@@ -1,4 +1,4 @@
-import { base64url, cookie, hash, json, sha256, token, type Env } from "./http";
+import { base64url, cookie, hash, json, log, sha256, token, type Env } from "./http";
 
 export type Provider = "google" | "github";
 type Profile = { subject: string; email: string | null; name: string | null; avatar: string | null };
@@ -126,7 +126,7 @@ export async function callback(request: Request, url: URL, env: Env, provider: P
     ]);
     return back(url.origin, page, undefined, [`${SESSION}=${secret}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`, `${HINT}=1; Path=/; Max-Age=${age}; Secure; SameSite=Lax`]);
   } catch (e) {
-    console.error("sign in failed", provider, e instanceof Error ? e.message : e);
+    log("sign in", e, { provider });
     return back(url.origin, page, "failed");
   }
 }

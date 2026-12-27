@@ -18,7 +18,10 @@
   // Keeps films in front of the Worker and cuts them into the pieces Safari asks for.
   "cache": { "enabled": true },
   "d1_databases": [{ "binding": "DB", "database_name": "quarry-ui", "database_id": "f32a2aea-a4c4-4bd7-95e1-846125f8a460", "migrations_dir": "migrations" }],
-  "ratelimits": [{ "name": "WRITES", "namespace_id": "4711", "simple": { "limit": 40, "period": 60 } }],
-  "observability": { "enabled": true },
+  "ratelimits": [{ "name": "WRITES", "namespace_id": "4711", "simple": { "limit": 40, "period": 60 } }, { "name": "READS", "namespace_id": "4712", "simple": { "limit": 240, "period": 60 } }],
+  // Every night at 03:17 UTC. See scheduled() in worker/index.ts.
+  "triggers": { "crons": ["17 3 * * *"] },
+  // Only what the code writes itself is kept: errors, by name. Not a line per visit, which would fill up in busy hours.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "upload_source_maps": true
 }

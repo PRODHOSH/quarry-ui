@@ -1,7 +1,7 @@
 import { AGENTS, buildPrompt, type AgentId } from "../lib/prompts";
 import type { RegistryItem } from "../lib/registry-types";
 import { person } from "./auth";
-import { cookie, hmac, json, readBody, same, type Env } from "./http";
+import { cookie, hmac, json, log, readBody, same, type Env } from "./http";
 
 /** Prompts anyone can copy before they have to sign in. */
 const FREE = 2;
@@ -18,7 +18,7 @@ export async function prompt(request: Request, env: Env) {
   const name = String(body?.name ?? ""), agent = String(body?.agent ?? "");
   if (!/^[a-z0-9-]{1,64}$/.test(name) || !(agent === "default" || AGENTS.some((a) => a.id === agent))) return json({ error: "Unknown item." }, 404);
 
-  const [file, who] = await Promise.all([env.ASSETS.fetch(new URL(`/r/${name}.json`, request.url)), person(request, env)]);
+  const [file, who] = await Promise.all([env.ASSETS.fetch(new URL(`/r/${name}.json`, request.url)), person(request, env).catch((e) => (log("prompt account", e), null))]);
   if (!file.ok) return json({ error: "Unknown item." }, 404);
   const item = (await file.json()) as RegistryItem & { files?: { content?: string }[] };
   if (!item.categories) return json({ error: "Unknown item." }, 404);
@@ -44,7 +44,7 @@ async function networkAllows(request: Request, env: Env, secret: string) {
     ).bind(id, NETWORK).first();
     return row !== null;
   } catch (e) {
-    console.error("prompt counter", e instanceof Error ? e.message : e);
+    log("prompt counter", e);
     return true;
   }
 }

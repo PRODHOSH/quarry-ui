@@ -2,6 +2,7 @@ export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   WRITES: RateLimit;
+  READS: RateLimit;
   PROMPT_SECRET?: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
@@ -16,6 +17,20 @@ export const json = (body: unknown, status = 200, headers: HeadersInit = {}) => 
   h.set("X-Content-Type-Options", "nosniff");
   return new Response(JSON.stringify(body), { status, headers: h });
 };
+
+/** One line of JSON per event, so the log can be searched and counted by name. Never put anything about a person in it. */
+export const log = (event: string, error: unknown, more: Record<string, string> = {}) =>
+  console.error(JSON.stringify({ event, ...more, error: error instanceof Error ? error.message : String(error), stack: error instanceof Error ? error.stack?.slice(0, 1200) : undefined }));
+
+/** Whether this visitor may go on. If the limiter itself is away, the answer is yes. */
+export async function allowed(limiter: RateLimit, request: Request) {
+  try {
+    return (await limiter.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" })).success;
+  } catch (e) {
+    log("limiter", e);
+    return true;
+  }
+}
 
 export const cookie = (request: Request, name: string) =>
   request.headers
