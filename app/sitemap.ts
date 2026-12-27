@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getDesignIndex } from "@/lib/design";
+import { getDesignGroups, getDesignIndex } from "@/lib/design";
 import { getDocs } from "@/lib/docs";
-import { getItems, ownerOf } from "@/lib/registry";
+import { getItems, getKinds, ownerOf } from "@/lib/registry";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 /** Every public page: the sections, each component, template, background, loader and design system. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const top = [...getDocs().map((d) => `/docs/${d.slug}`), "", "/components", "/templates", "/backgrounds", "/loaders", "/design", "/waitlist", "/terms", "/privacy"].map((p) => ({
+  const top = [...getDocs().map((d) => `/docs/${d.slug}`), "", "/components", "/templates", "/backgrounds", "/loaders", "/design", "/waitlist", "/terms", "/privacy", ...(["components", "templates", "backgrounds"] as const).flatMap((o) => getKinds(o).map((k) => `/${o}/${k.id}`)), ...getDesignGroups().map((g) => `/design/${g.id}`)].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

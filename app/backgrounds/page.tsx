@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { GroupPage } from "@/components/site/group-page";
+import { SectionListing } from "@/components/site/listing";
 
-export const metadata: Metadata = { title: "Backgrounds" };
+export const metadata: Metadata = { title: "Backgrounds", description: "Living backgrounds for a hero or a whole page, each in one file you own.", alternates: { canonical: "/backgrounds" } };
 
 export default function BackgroundsPage() {
-  return <GroupPage kind="backgrounds" />;
+  return <SectionListing owner="backgrounds" />;
 }

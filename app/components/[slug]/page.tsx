@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import { ItemView } from "@/components/site/item-view";
-import { getItem, getItems, ownerOf } from "@/lib/registry";
+import { KindListing, kindOfSlug, slugsOf } from "@/components/site/listing";
+import { getItem } from "@/lib/registry";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getItems().filter((item) => ownerOf(item) === "components").map((item) => ({ slug: item.name }));
-}
+/** Kinds such as /components/footers and single items share this route. */
+export const generateStaticParams = () => slugsOf("components");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const item = getItem(slug);
-  return item ? { title: item.title, description: item.description } : {};
+  const page = kindOfSlug("components", slug), item = getItem(slug);
+  const title = page?.title ?? item?.title, description = page?.text ?? item?.description;
+  return { title, description, alternates: { canonical: `/components/${slug}` } };
 }
 
-export default async function ComponentPage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  return <ItemView slug={slug} kind="components" />;
+  const kind = kindOfSlug("components", slug);
+  return kind ? <KindListing owner="components" kind={kind} /> : <ItemView slug={slug} kind="components" />;
 }

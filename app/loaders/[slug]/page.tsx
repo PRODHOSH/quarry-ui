@@ -1,14 +1,21 @@
-import { getItems, ownerOf } from "@/lib/registry";
+import type { Metadata } from "next";
 import { ItemView } from "@/components/site/item-view";
-import { generateMetadata } from "@/app/components/[slug]/page";
+import { KindListing, kindOfSlug, slugsOf } from "@/components/site/listing";
+import { getItem } from "@/lib/registry";
 
-export { generateMetadata };
+type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getItems().filter((i) => ownerOf(i) === "loaders").map((i) => ({ slug: i.name }));
+export const generateStaticParams = () => slugsOf("loaders");
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = kindOfSlug("loaders", slug), item = getItem(slug);
+  const title = page?.title ?? item?.title, description = page?.text ?? item?.description;
+  return { title, description, alternates: { canonical: `/loaders/${slug}` } };
 }
 
-export default async function LoadersItemPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  return <ItemView slug={slug} kind="loaders" />;
+  const kind = kindOfSlug("loaders", slug);
+  return kind ? <KindListing owner="loaders" kind={kind} /> : <ItemView slug={slug} kind="loaders" />;
 }

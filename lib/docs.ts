@@ -35,7 +35,7 @@ export function getDocs(): Doc[] {
           t: "table",
           head: ["Collection", "Count", "What it is"],
           rows: [
-            ["Components", String(c.components), "Sections and elements: footers, pricing, testimonials, navbars, galleries, forms, text effects and more."],
+            ["Components", String(c.components), "Heroes, type, menus, cards, scroll stories, forms, footers and 404 pages. Each one has an idea of its own."],
             ["Templates", String(c.templates), "Whole apps that install into your Next.js project: AI Chat, File Manager, Learning Platform and Abyss, plus seven landing pages with 3D scrolling."],
             ["Backgrounds", String(c.backgrounds), "Live canvases with controls, for hero sections and full pages."],
             ["Loaders", String(c.loaders), "Small loading motions you can drop in anywhere."],
@@ -57,10 +57,10 @@ export function getDocs(): Doc[] {
         {
           t: "list",
           items: [
-            "**Your theme, not ours.** Components only use shadcn tokens, so they follow your colours and dark mode.",
+            "**It fits in.** Interface pieces read your shadcn theme. Pieces with a look of their own take their colours as props.",
             "**One file each.** Open a component and you can read the whole thing.",
-            "**Motion that explains.** Things move to show what changed, never just to show off.",
-            "**Accessible by default.** Real buttons and links, visible focus, and reduced motion respected.",
+            "**It behaves like the real thing.** Things have weight. You can grab them, let go and change your mind halfway.",
+            "**Everyone gets the words.** Text and links are real HTML, focus is visible, and motion holds still for people who ask.",
           ],
         },
       ],
@@ -86,8 +86,8 @@ export function getDocs(): Doc[] {
         { t: "code", lang: "bash", code: "npx shadcn@latest init" },
         { t: "h3", text: "Add a component" },
         { t: "p", text: "Every item has a JSON address on this site. Pass it to the CLI:" },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/mega-footer.json` },
-        { t: "p", text: "The CLI copies the file into your components folder, installs the packages it needs (usually `framer-motion` and `lucide-react`) and makes sure `lib/utils.ts` has the `cn()` helper." },
+        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/pull-cord.json` },
+        { t: "p", text: "The CLI copies the file into your components folder, installs any packages it needs and makes sure `lib/utils.ts` has the `cn()` helper." },
         { t: "h3", text: "Other package managers" },
         {
           t: "table",
@@ -112,23 +112,27 @@ export function getDocs(): Doc[] {
       title: "Quick start",
       lead: "From an empty page to a working component in about a minute.",
       blocks: [
-        { t: "p", text: "This walks through the Mega Footer. Every other component follows the same steps." },
+        { t: "p", text: "This walks through Pull Cord, a lamp cord that turns the lights of your page on and off. Every other component follows the same steps." },
         { t: "h3", text: "1. Install it" },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/mega-footer.json` },
+        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/pull-cord.json` },
         { t: "h3", text: "2. Use it" },
         {
           t: "code",
           lang: "tsx",
           title: "app/page.tsx",
-          code: `import { MegaFooter } from "@/components/mega-footer";
+          code: `import { PullCord } from "@/components/pull-cord";
 
 export default function Page() {
-  return <MegaFooter brand="Northwind" />;
+  return (
+    <PullCord>
+      <main className="min-h-dvh">Tug the cord and the lights come on.</main>
+    </PullCord>
+  );
 }`,
         },
         { t: "h3", text: "3. Make it yours" },
         { t: "p", text: "Every component has sensible defaults and accepts your own content through props. Each one also takes a `className`, merged with `cn()`, so you can adjust spacing and size without editing the file." },
-        { t: "code", lang: "tsx", code: `<MegaFooter brand="Northwind" className="border-t" />` },
+        { t: "code", lang: "tsx", code: `<PullCord className="min-h-dvh">...</PullCord>` },
         { t: "p", text: "When props are not enough, open the file in `components/` and edit it. It is your code." },
         { t: "note", title: "Each page shows its own usage", text: "Open any item on the site to see a live preview, the install command, the props and a usage snippet." },
       ],
@@ -224,8 +228,8 @@ export function Example({ title = "Hello", className }: { title?: string; classN
   return <section className={cn("rounded-2xl border bg-card p-6", className)}>{title}</section>;
 }`,
         },
-        { t: "h3", text: "Sections and elements" },
-        { t: "p", text: "Sections are page sized: heroes, feature grids, pricing, footers. Elements are smaller: buttons, inputs, badges, cards. Use the sidebar to browse either." },
+        { t: "h3", text: "Kinds" },
+        { t: "p", text: "The sidebar lists the kinds: heroes, type, navigation, cards, scroll stories and so on. Pick one and the page shows everything of that kind, moving." },
         { t: "h3", text: "Customising" },
         {
           t: "list",
@@ -236,16 +240,16 @@ export function Example({ title = "Hello", className }: { title?: string; classN
           ],
         },
         { t: "h3", text: "Scroll driven sections" },
-        { t: "p", text: "Pinned sections such as Scene Handover, Card Pile, Line Scrub and Cloud Rise follow the page scroll by default. If you place one inside a scrolling box, make the box `position: relative`, pass it as `scrollContainer` and set `stageHeight` to the height of the box." },
+        { t: "p", text: "Pinned sections such as Scene Handover and Cloud Rise follow the page scroll by default. If you place one inside a scrolling box, make the box `position: relative`, pass it as `scrollContainer` and set `stageHeight` to the height of the box." },
         { t: "code", lang: "tsx", code: `const box = useRef<HTMLDivElement>(null);
 
 <div ref={box} className="relative h-[34rem] overflow-y-auto">
-  <CardPile scrollContainer={box} stageHeight="34rem" />
+  <CloudRise scrollContainer={box} stageHeight="34rem" />
 </div>` },
         { t: "h3", text: "Motion" },
-        { t: "p", text: "Motion uses `framer-motion` or plain CSS. Many ambient effects check `prefers-reduced-motion` and fall back to a still frame. Interactive motion keeps durations short." },
+        { t: "p", text: "Motion is plain CSS, `framer-motion` or WebGL2, whichever suits the piece. Scenes stop drawing when they are off screen and hold still for `prefers-reduced-motion`." },
         { t: "h3", text: "Dependencies" },
-        { t: "p", text: "The install command adds what a component needs. Most use only `framer-motion` and `lucide-react`. A few backgrounds use no packages at all." },
+        { t: "p", text: "The install command adds what a component needs. Many need none at all. The rest mostly use `framer-motion` and `lucide-react`." },
       ],
     },
     {
@@ -533,12 +537,12 @@ export default function Hero() {
           t: "code",
           lang: "json",
           code: `{
-  "name": "mega-footer",
+  "name": "cloud-rise",
   "type": "registry:component",
-  "title": "Mega Footer",
+  "title": "Cloud Rise",
   "dependencies": ["framer-motion"],
   "registryDependencies": ["utils"],
-  "files": [{ "path": "registry/quarry/mega-footer.tsx", "type": "registry:component" }]
+  "files": [{ "path": "registry/quarry/cloud-rise.tsx", "type": "registry:component" }]
 }`,
         },
         { t: "p", text: "Multi file items, such as templates, list every file with a `target` path that says where it is written in your project." },
@@ -568,6 +572,8 @@ npm run dev`,
             ["`npm run dev`", "Start the dev server."],
             ["`npm run build`", "Build the registry JSON, then the site."],
             ["`npm run registry:build`", "Build only the registry JSON into `public/r`."],
+            ["`npm run demos`", "List the previews in `registry/demos` for the site."],
+            ["`npm run media`", "Fingerprint the stills and films on the cards, so browsers can keep them."],
             ["`npm run lint`", "Run ESLint."],
             ["`npm run typecheck`", "Run the TypeScript compiler without emitting."],
           ],
@@ -617,7 +623,8 @@ npm run dev`,
           items: [
             "Create `registry/quarry/<name>.tsx` with a named export and a `className` prop.",
             "Add an entry to `registry.json`. Copy a neighbour and change the details.",
-            "Add a preview in `registry/demos.tsx`.",
+            "Say what kind it is in `lib/kinds.ts`.",
+            "Add a preview at `registry/demos/<name>.tsx` and run `npm run demos`.",
             "Run `npm run registry:build`.",
             "Open the page, then check light and dark mode, phone width and the keyboard.",
             "Run `npm run lint` and `npm run typecheck`, then open the pull request.",
@@ -627,11 +634,12 @@ npm run dev`,
         {
           t: "list",
           items: [
-            "Theme tokens only. No hex values and no palette colours.",
-            "One self contained file that imports only `@/lib/utils`, `framer-motion` and `lucide-react`.",
+            "An idea, not an effect. Would someone send it to a friend?",
+            "One self contained file. It imports `@/lib/utils` and as few packages as it can.",
             "A named export and a `className` prop merged with `cn()`.",
             "Looks good with zero props, and the content is overridable.",
-            "Short, purposeful motion that respects reduced motion.",
+            "Colours are theme tokens or props with good defaults.",
+            "It rests when it is off screen and holds still for reduced motion.",
             "Accessible: real buttons, visible focus, labels on icon buttons.",
             "Works at phone width.",
           ],

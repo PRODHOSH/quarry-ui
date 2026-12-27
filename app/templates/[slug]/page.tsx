@@ -1,14 +1,22 @@
-import { getItems } from "@/lib/registry";
+import type { Metadata } from "next";
 import { ItemView } from "@/components/site/item-view";
-import { generateMetadata } from "@/app/components/[slug]/page";
+import { KindListing, kindOfSlug, slugsOf } from "@/components/site/listing";
+import { getItem } from "@/lib/registry";
 
-export { generateMetadata };
+type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getItems().filter((i) => i.categories[0] === "templates").map((i) => ({ slug: i.name }));
+/** Kinds such as /templates/apps and single items share this route. */
+export const generateStaticParams = () => slugsOf("templates");
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = kindOfSlug("templates", slug), item = getItem(slug);
+  const title = page?.title ?? item?.title, description = page?.text ?? item?.description;
+  return { title, description, alternates: { canonical: `/templates/${slug}` } };
 }
 
-export default async function TemplatePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  return <ItemView slug={slug} kind="templates" />;
+  const kind = kindOfSlug("templates", slug);
+  return kind ? <KindListing owner="templates" kind={kind} /> : <ItemView slug={slug} kind="templates" />;
 }

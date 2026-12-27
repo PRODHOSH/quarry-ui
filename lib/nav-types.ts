@@ -6,7 +6,8 @@ export type NavSection = {
   one: string;
   /** Label of the link to the listing page. Docs has none. */
   all?: string;
-  groups: { title: string; items: NavItem[] }[];
+  /** A group with an href has a page of its own, and the sidebar links to that page. */
+  groups: { title: string; href?: string; items: NavItem[] }[];
 };
 
 export const sectionHref = (s: NavSection) => (s.id === "docs" ? "/docs/introduction" : `/${s.id}`);

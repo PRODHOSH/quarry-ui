@@ -34,6 +34,10 @@ export function getDesignIndex(): DesignMeta[] {
   return index as DesignMeta[];
 }
 
+/** The brands of each category. Every category has a page at /design/<id>. */
+export const getDesignGroups = () =>
+  CATEGORY_ORDER.map((title) => ({ title, id: title.toLowerCase().replace(/[^a-z]+/g, "-"), brands: getDesignIndex().filter((d) => d.category === title) })).filter((g) => g.brands.length);
+
 const light = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const v = parseInt(hex.slice(i, i + 2), 16) / 255;

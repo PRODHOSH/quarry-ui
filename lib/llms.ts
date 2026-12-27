@@ -5,7 +5,7 @@ import { registryUrl, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 const LABEL: Record<Owner, string> = { components: "Components", templates: "Templates", backgrounds: "Backgrounds", loaders: "Loaders" };
 const ORDER: Owner[] = ["components", "templates", "backgrounds", "loaders"];
 
-const intro = `${SITE_NAME} is a free, open source library of React components, full app templates, backgrounds and loaders with real motion, plus DESIGN.md briefs for well known brands. Everything installs through the shadcn CLI: the source is copied into your project and is yours to change. Components style themselves only with shadcn theme tokens, so they follow your colours and dark mode.`;
+const intro = `${SITE_NAME} is a free, open source library of React components, full app templates, backgrounds and loaders with real motion, plus DESIGN.md briefs for well known brands. Everything installs through the shadcn CLI: the source is copied into your project and is yours to change. Interface pieces read your shadcn theme, so they follow your colours and dark mode. Pieces with a look of their own, such as painted scenes, take their colours as props.`;
 
 const howTo = `## How to install
 
@@ -66,7 +66,7 @@ export function llmsFullTxt(): string {
     `> ${SITE_TAGLINE}.`,
     intro,
     howTo,
-    `## Conventions\n\n- Components are single files named \`<name>.tsx\` that export a named component and accept a \`className\` prop.\n- They use only theme tokens (background, foreground, card, muted, border, primary and friends), never hard coded colours.\n- Motion uses the \`framer-motion\` package and icons use \`lucide-react\`.\n- Templates install a whole app under their own route folder, for example \`app/lms\`, and keep demo data in memory so they run straight away.`,
+    `## Conventions\n\n- Components are single files named \`<name>.tsx\` that export a named component and accept a \`className\` prop.\n- Interface pieces use theme tokens (background, foreground, card, muted, border, primary and friends). Scenes bring their own colours.\n- WebGL pieces draw with plain WebGL2, keep their text and links as real HTML and hold still for reduced motion.\n- Some use the \`framer-motion\` package for motion and \`lucide-react\` for icons. The list of extra packages is given for each item.\n- Templates install a whole app under their own route folder, for example \`app/lms\`, and keep demo data in memory so they run straight away.`,
     ...body,
     `## Design systems\n\nEach is a plain text DESIGN.md that describes a brand's colours, type, spacing and components. Save it as DESIGN.md in a project and ask an AI tool to build in that language.\n\n${design.map((d) => `- ${d.name} (${d.category}): ${SITE_URL}/design-md/${d.slug}.md`).join("\n")}`,
   ].join("\n\n") + "\n";

@@ -33,8 +33,15 @@ export function cn(...inputs: ClassValue[]) {
 const npmPackages = ({ item }: Context) =>
   [...item.dependencies, "clsx", "tailwind-merge"].join(" ");
 
-const themeNote = (item: RegistryItem) =>
-  `It is styled only with shadcn theme tokens (background, foreground, card, muted, border, primary and the chart colors), so it follows the project's existing light and dark theme. Do not hardcode colors.${
+/** Does the file bring colours of its own, such as a painted scene, or does it only read the theme? */
+const ownColours = (source: string) => /#[0-9a-f]{3,8}\b|\brgba?\(|\boklch\(|\bvec3\(/i.test(source);
+
+const themeNote = ({ item, source }: Context) =>
+  `${
+    ownColours(source)
+      ? "It has a look of its own, so its colours are part of the design. Change them through its props where it has them, and leave the project's theme alone."
+      : "It is styled only with shadcn theme tokens, so it follows the project's light and dark theme. Do not hardcode colors."
+  }${
     item.meta.stage === "fill" ? " It is fluid width and fills its parent." : ""
   }`;
 
@@ -56,7 +63,7 @@ Steps
 ${usageBlock(item)}
 
 Notes
-- ${themeNote(item)}
+- ${themeNote(ctx)}
 - Adjust it with the className prop. Do not rewrite its internals.
 - ${agentNote}
 - When finished, run a type check and tell me which files changed.`;
@@ -87,7 +94,7 @@ ${source.trim()}
 ${usageBlock(item)}
 
 Notes
-- ${themeNote(item)}
+- ${themeNote(ctx)}
 - Keep the "@/lib/utils" import working with the project's path alias.${extra ? `\n- ${extra}` : ""}`;
 };
 
@@ -178,7 +185,7 @@ Then use it:
 
 ${usageBlock(ctx.item)}
 
-${themeNote(ctx.item)}
+${themeNote(ctx)}
 If you cannot run commands, use this code instead after installing ${npmPackages(ctx)}:
 
 \`\`\`tsx

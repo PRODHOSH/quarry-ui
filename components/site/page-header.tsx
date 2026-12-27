@@ -16,7 +16,7 @@ export function PageHeader({ title, text, before, children, className }: { title
 }
 
 /** A heading above a group of things, with an optional count or link on the right. */
-export function GroupHeading({ id, title, text, aside }: { id?: string; title: string; text?: string; aside?: ReactNode }) {
+export function GroupHeading({ id, title, text, aside }: { id?: string; title: ReactNode; text?: string; aside?: ReactNode }) {
   return (
     <div className="mb-5 flex items-end justify-between gap-6">
       <div>

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { BookmarkButton } from "@/components/auth/bookmark-button";
 import { BrandLogo } from "@/components/design/brand-logo";
+import { IntentLink } from "@/components/site/intent-link";
 import type { DesignTone } from "@/lib/design";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,15 @@ export function DesignTile({ card, compact = false }: { card: DesignCard; compac
         <p className="truncate text-sm">{card.name}</p>
         {!compact && <BookmarkButton kind="design" slug={card.slug} variant="quiet" className="relative z-20 -mr-2" />}
       </div>
-      <Link href={`/design/${card.slug}`} aria-label={card.name} className="absolute inset-0 z-10 rounded-xl" />
+      <IntentLink href={`/design/${card.slug}`} aria-label={card.name} className="absolute inset-0 z-10 rounded-xl" />
     </div>
+  );
+}
+
+export function DesignGrid({ cards }: { cards: DesignCard[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      {cards.map((c) => <li key={c.slug}><DesignTile card={c} /></li>)}
+    </ul>
   );
 }

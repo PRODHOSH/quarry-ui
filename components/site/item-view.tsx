@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { PreviewStage } from "@/components/site/preview-stage";
 import { BookmarkButton } from "@/components/auth/bookmark-button";
 import { PromptMenu } from "@/components/site/prompt-menu";
-import { getFiles, getItem, getNeighbours, getPurpose, getSource, ownerOf, type Owner } from "@/lib/registry";
+import { getFiles, getItem, getNeighbours, getKindOf, getSource, ownerOf, type Owner } from "@/lib/registry";
 import { THEMES, themeCss } from "@/lib/themes";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -33,10 +33,10 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
   const isTemplate = item.categories[0] === "templates";
   const files = isTemplate ? getFiles(item) : [];
   const theme = item.meta.theme ? THEMES[item.meta.theme] : undefined;
-  const purpose = owner === "components" ? getPurpose(item.name) : undefined;
-  const place = purpose ? purpose.items.findIndex((i) => i.name === item.name) : 0;
+  const kindOf = getKindOf(item.name, owner);
+  const place = kindOf ? kindOf.items.findIndex((i) => i.name === item.name) : 0;
   // The next few of the same kind, going round to the start.
-  const alike = purpose ? Array.from({ length: Math.min(3, purpose.items.length - 1) }, (_, i) => purpose.items[(place + i + 1) % purpose.items.length]) : [];
+  const alike = kindOf ? Array.from({ length: Math.min(3, kindOf.items.length - 1) }, (_, i) => kindOf.items[(place + i + 1) % kindOf.items.length]) : [];
   const packages = [...item.dependencies, "clsx", "tailwind-merge"];
 
   const code = (text: string) => <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{text}</code>;
@@ -54,7 +54,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
       <PageHeader
         title={item.title}
         text={item.description}
-        before={purpose && <Link href={`/components#${purpose.id}`} className="mb-3 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">{purpose.title}</Link>}
+        before={kindOf && <Link href={`/${owner}/${kindOf.id}`} className="mb-3 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">{kindOf.title}</Link>}
       >
         <BookmarkButton kind={owner} slug={item.name} variant="pill" />
         <PromptMenu item={item} />
@@ -140,11 +140,11 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
         </Section>
       )}
 
-      {alike.length > 1 && purpose && (
-        <section aria-label={`More in ${purpose.title}`} className="border-t pt-8">
-          <h2 className="mb-5 text-xl font-medium tracking-tight">More in {purpose.title.toLowerCase()}</h2>
+      {alike.length > 1 && kindOf && (
+        <section aria-label={`More in ${kindOf.title}`} className="border-t pt-8">
+          <h2 className="mb-5 text-xl font-medium tracking-tight">More in {kindOf.title.toLowerCase()}</h2>
           <ul className="grid gap-x-5 gap-y-6 sm:grid-cols-3">
-            {alike.map((i) => <li key={i.name}><ComponentCard name={i.name} title={i.title} stage={i.meta.stage} theme={i.meta.theme} /></li>)}
+            {alike.map((i) => <li key={i.name}><ComponentCard name={i.name} title={i.title} stage={i.meta.stage} theme={i.meta.theme} base={`/${owner}`} /></li>)}
           </ul>
         </section>
       )}

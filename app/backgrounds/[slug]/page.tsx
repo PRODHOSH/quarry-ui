@@ -1,14 +1,22 @@
-import { getItems, ownerOf } from "@/lib/registry";
+import type { Metadata } from "next";
 import { ItemView } from "@/components/site/item-view";
-import { generateMetadata } from "@/app/components/[slug]/page";
+import { KindListing, kindOfSlug, slugsOf } from "@/components/site/listing";
+import { getItem } from "@/lib/registry";
 
-export { generateMetadata };
+type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getItems().filter((i) => ownerOf(i) === "backgrounds").map((i) => ({ slug: i.name }));
+/** Kinds such as /backgrounds/sky and single items share this route. */
+export const generateStaticParams = () => slugsOf("backgrounds");
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = kindOfSlug("backgrounds", slug), item = getItem(slug);
+  const title = page?.title ?? item?.title, description = page?.text ?? item?.description;
+  return { title, description, alternates: { canonical: `/backgrounds/${slug}` } };
 }
 
-export default async function BackgroundsItemPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  return <ItemView slug={slug} kind="backgrounds" />;
+  const kind = kindOfSlug("backgrounds", slug);
+  return kind ? <KindListing owner="backgrounds" kind={kind} /> : <ItemView slug={slug} kind="backgrounds" />;
 }
