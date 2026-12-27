@@ -19,10 +19,10 @@ const title = cn(display, "text-[clamp(2.3rem,5.4vw,5.4rem)] leading-[1.02]");
 
 export function SundialHousePage() {
   return (
-    <div data-site data-night="false" className="group/site bg-[var(--card)] font-[family-name:var(--font-albert)] text-[var(--ink)] antialiased [color-scheme:light] [--card:#f3ede1] [--clay:#b04a2a] [--ink:#1d2a24] [--moss:#dbe2d2] [--sky:#e8c6b6] [--soft:#55605a] selection:bg-[var(--clay)] selection:text-white">
+    <div data-site className="bg-[var(--card)] font-[family-name:var(--font-albert)] text-[var(--ink)] antialiased [color-scheme:light] [--card:#f3ede1] [--clay:#b04a2a] [--ink:#1d2a24] [--moss:#dbe2d2] [--soft:#55605a] selection:bg-[var(--clay)] selection:text-white">
       <Nav />
       <main>
-        <Film clear mount={mount} poster={`${ASSETS}/poster.webp`} screens={13} className="bg-[var(--sky)] text-[var(--clay)]">
+        <Film mount={mount} poster={`${ASSETS}/poster.webp`} screens={13} className="bg-[#2b2a30] text-[var(--clay)]">
           <Words />
         </Film>
         <Homes />
@@ -37,7 +37,7 @@ export function SundialHousePage() {
 function Nav() {
   const solid = usePast("homes");
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid ? "bg-[var(--card)]" : "group-data-[night=true]/site:text-[#fbeed8]")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid ? "bg-[var(--card)]" : "text-[#fff6e8]")}>
       <div className="mx-auto flex h-[76px] max-w-[1520px] items-center justify-between px-5 md:px-10">
         <a href="#top" className={cn(display, "text-[22px] leading-none", focus)}>Sundial House</a>
         <nav aria-label="Main" className="hidden items-center gap-9 text-[16px] font-medium md:flex">
@@ -55,7 +55,9 @@ const big = cn(display, "text-[clamp(2.5rem,5.6vw,6.2rem)] leading-[1]");
 /** Everything written over the film. The numbers are film time, from 0 to 1. */
 function Words() {
   return (
-    <div className="absolute inset-0 text-[var(--ink)] transition-colors duration-500 group-data-[night=true]/site:text-[#fbeed8]">
+    <div className="absolute inset-0 text-[#fff6e8]">
+      {/* A soft shade under the words, so they stay easy to read against a bright sky. */}
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_20_24/0.62),transparent_62%)] md:bg-[radial-gradient(90%_120%_at_0%_30%,rgb(16_20_24/0.6),transparent_62%)]" />
       <p data-clock aria-hidden className={cn(display, "absolute bottom-[4.6rem] right-5 text-[26px] tabular-nums leading-none md:bottom-auto md:right-10 md:top-[88px] md:text-[34px]")}>06:24</p>
 
       <div data-beat="-0.1,-0.01,0.06,0.1" className="absolute inset-x-5 top-[104px] md:inset-x-10 md:top-[112px]">
@@ -68,7 +70,8 @@ function Words() {
         <p data-rise className="mt-5 max-w-[22em] text-[18px] leading-relaxed md:text-[19px]">Kitchens face east, so the first coffee is a warm one.</p>
       </div>
 
-      <div data-beat="0.45,0.48,0.565,0.6" className="absolute inset-x-5 bottom-28 md:inset-x-10 md:bottom-11">
+      <div data-beat="0.45,0.48,0.565,0.6" className="isolate absolute inset-x-5 bottom-28 md:inset-x-10 md:bottom-11">
+        <div data-shade aria-hidden className="absolute -inset-x-5 -bottom-28 -top-16 -z-10 bg-[linear-gradient(0deg,rgb(16_20_24/0.8)_55%,transparent)] md:hidden" />
         <h2 data-lines className={cn(big, "max-w-[6em]")}>Lift the lid at&nbsp;noon</h2>
         <p data-rise className="mt-5 max-w-[21em] text-[18px] leading-relaxed md:text-[19px]">Look where the light falls. It reaches the back of the living room, five metres in.</p>
       </div>
