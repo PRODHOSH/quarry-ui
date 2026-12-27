@@ -483,6 +483,29 @@ export default function Hero() {
       ],
     },
     {
+      slug: "skills",
+      group: "Guides",
+      title: "Agent skill",
+      lead: "Teach your AI agent to build 3D scroll websites the way we do.",
+      blocks: [
+        { t: "p", text: "A skill is a folder of instructions, examples and scripts that an AI agent reads when a task needs it. This one covers the whole job: the idea, the pictures, the WebGL film, fonts, the page below it, and checking the result." },
+        { t: "h3", text: "Install" },
+        { t: "code", lang: "bash", code: "npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites" },
+        { t: "p", text: "The installer asks which agent to add it to, such as Claude Code, Cursor or Codex." },
+        { t: "h3", text: "Use it" },
+        { t: "code", lang: "text", code: "Build a 3D scroll website for a small bakery. The camera should walk in from the street and end at the counter." },
+        {
+          t: "list",
+          items: [
+            "It first asks what the site is for, how it should feel and which image tool you have.",
+            "Pictures can come from ChatGPT, Gemini, another tool or your own photos. A site can also be built without any.",
+            "The included film engine is for Next.js with Tailwind. In other projects the agent uses the same ideas with what you already have.",
+          ],
+        },
+        { t: "note", title: "A guide, not a rulebook", text: "Your brief, brand and existing code come first. The fonts, tools and techniques in the skill are suggestions." },
+      ],
+    },
+    {
       slug: "registry",
       group: "Reference",
       title: "Registry",

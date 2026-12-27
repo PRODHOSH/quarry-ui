@@ -71,6 +71,16 @@ Each one is a full landing page that opens with a 3D film you play by scrolling.
 npx shadcn@latest add https://quarry-ui.vercel.app/r/tickle.json
 ```
 
+### Skill for AI agents
+
+Want a scroll website that isn't a template? The `3d-scroll-websites` skill teaches your AI agent how we make them: it asks a few questions, finds an idea that fits the business, makes the pictures with the image tool you have, builds the film and checks its own work.
+
+```bash
+npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites
+```
+
+Then ask for what you want, for example "build a 3D scroll website for my bakery". The files are in [skills/3d-scroll-websites](skills/3d-scroll-websites).
+
 ## A few rules we keep
 
 - **Your theme, not ours.** Components only use shadcn tokens, so they match your colours and dark mode.
@@ -102,6 +112,7 @@ The full checklist is in [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Copy prompts for the major AI tools
 - [ ] MCP server so agents can install components directly
 - [x] Landing page templates with 3D scrolling
+- [x] Agent skill for building 3D scroll websites
 - [ ] More templates: portfolio, blog
 - [ ] Pro collection
 
