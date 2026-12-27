@@ -87,7 +87,7 @@
       "target": "components/mintwell/teeth.ts"
     },
     {
-      "path": "app/preview/mintwell/layout.tsx",
+      "path": "registry/layouts/mintwell.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Gabarito, Nunito_Sans } from \"next/font/google\";\n\nconst gabarito = Gabarito({ subsets: [\"latin\"], variable: \"--font-gabarito\" });\nconst nunito = Nunito_Sans({ subsets: [\"latin\"], variable: \"--font-nunito-sans\" });\n\nexport const metadata: Metadata = {\n  title: \"Mintwell Dental, teeth you can forget about\",\n  description: \"A calm neighbourhood dentist with prices on the wall, same-day crowns and clear aligners.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${gabarito.variable} ${nunito.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/mintwell/layout.tsx"

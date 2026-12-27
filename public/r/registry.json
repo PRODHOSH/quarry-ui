@@ -282,6 +282,81 @@
       }
     },
     {
+      "name": "night-watch-hero",
+      "type": "registry:component",
+      "title": "Night Watch Hero",
+      "description": "A painted cat the size of a hill sleeps around a village and opens one eye to follow you. Say good night and the windows go out house by house, the stars come out and the eye stays open.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/night-watch-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { NightWatchHero } from \"@/components/night-watch-hero\"\n\n<NightWatchHero onChange={(night) => arm(night)} />\n\nThe pictures load from quarry-ui. To host them yourself, copy public/heroes and set from=\"/heroes/\".",
+      "meta": {
+        "stage": "fill",
+        "theme": "verdant",
+        "wide": true
+      }
+    },
+    {
+      "name": "heron-hero",
+      "type": "registry:component",
+      "title": "Heron Hero",
+      "description": "A dot-printed heron stands in water that is really a price chart. When the price dips under its beak, it strikes. Pick a place and the chart follows. One file, no pictures to host.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/heron-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { HeronHero } from \"@/components/heron-hero\"\n\n<HeronHero onSubmit={(email, place) => save(email, place)} />",
+      "meta": {
+        "stage": "fill",
+        "theme": "rosewater",
+        "wide": true
+      }
+    },
+    {
+      "name": "hour-fan-hero",
+      "type": "registry:component",
+      "title": "Hour Fan Hero",
+      "description": "A 3D folding fan with a blade for every hour and a whole day painted across it. The hours everyone shares stand out, the page takes the light of the hour you point at, and the hinge books it.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/hour-fan-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { HourFanHero } from \"@/components/hour-fan-hero\"\n\n<HourFanHero\n  cities={[{ name: \"Lisbon\", offset: 0 }, { name: \"Osaka\", offset: 9 }]}\n  onBook={(hour, times) => book(hour, times)}\n/>\n\nThe painting loads from quarry-ui. To host it yourself, copy public/heroes/hour-fan.webp and set from=\"/heroes/\".",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
       "name": "lantern-footer",
       "type": "registry:component",
       "title": "Lantern Footer",
@@ -801,6 +876,31 @@
       "meta": {
         "stage": "fill",
         "theme": "ember"
+      }
+    },
+    {
+      "name": "dot-print",
+      "type": "registry:component",
+      "title": "Dot Print",
+      "description": "Prints any picture in live dots. They grow in, change from one picture to the next, and swell and part under the cursor. Four shapes, any two colours, or the picture's own.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/dot-print.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { DotPrint } from \"@/components/dot-print\"\n\n<DotPrint src=\"/portrait.jpg\" alt=\"Our founder\" className=\"aspect-square\" ink=\"#1c1033\" />\n\n// Several pictures. Change index to print the next one.\n<DotPrint src={[\"/one.jpg\", \"/two.jpg\"]} index={at} alt=\"Our products\" className=\"h-96\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
       }
     },
     {
@@ -4260,7 +4360,7 @@
           "target": "components/corvelle/scenery.ts"
         },
         {
-          "path": "app/preview/corvelle/layout.tsx",
+          "path": "registry/layouts/corvelle.tsx",
           "type": "registry:page",
           "target": "app/corvelle/layout.tsx"
         },
@@ -4366,7 +4466,7 @@
           "target": "components/tizzone/table.ts"
         },
         {
-          "path": "app/preview/tizzone/layout.tsx",
+          "path": "registry/layouts/tizzone.tsx",
           "type": "registry:page",
           "target": "app/tizzone/layout.tsx"
         },
@@ -4472,7 +4572,7 @@
           "target": "components/mintwell/teeth.ts"
         },
         {
-          "path": "app/preview/mintwell/layout.tsx",
+          "path": "registry/layouts/mintwell.tsx",
           "type": "registry:page",
           "target": "app/mintwell/layout.tsx"
         },
@@ -4578,7 +4678,7 @@
           "target": "components/ondee/page.tsx"
         },
         {
-          "path": "app/preview/ondee/layout.tsx",
+          "path": "registry/layouts/ondee.tsx",
           "type": "registry:page",
           "target": "app/ondee/layout.tsx"
         },
@@ -4684,7 +4784,7 @@
           "target": "components/aperta/page.tsx"
         },
         {
-          "path": "app/preview/aperta/layout.tsx",
+          "path": "registry/layouts/aperta.tsx",
           "type": "registry:page",
           "target": "app/aperta/layout.tsx"
         },
@@ -4785,7 +4885,7 @@
           "target": "components/field-day/page.tsx"
         },
         {
-          "path": "app/preview/field-day/layout.tsx",
+          "path": "registry/layouts/field-day.tsx",
           "type": "registry:page",
           "target": "app/field-day/layout.tsx"
         },
@@ -4891,7 +4991,7 @@
           "target": "components/tickle/soda.ts"
         },
         {
-          "path": "app/preview/tickle/layout.tsx",
+          "path": "registry/layouts/tickle.tsx",
           "type": "registry:page",
           "target": "app/tickle/layout.tsx"
         },

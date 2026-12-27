@@ -87,7 +87,7 @@
       "target": "components/ondee/page.tsx"
     },
     {
-      "path": "app/preview/ondee/layout.tsx",
+      "path": "registry/layouts/ondee.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Caprasimo, Mulish } from \"next/font/google\";\n\nconst caprasimo = Caprasimo({ subsets: [\"latin\"], weight: \"400\", variable: \"--font-caprasimo\" });\nconst mulish = Mulish({ subsets: [\"latin\"], variable: \"--font-mulish\" });\n\nexport const metadata: Metadata = {\n  title: \"Ondée, a salon for hair that moves\",\n  description: \"Cuts, colour and curls by five stylists who take their time. Prices by length, booking by the chair.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${caprasimo.variable} ${mulish.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/ondee/layout.tsx"

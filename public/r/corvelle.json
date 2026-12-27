@@ -87,7 +87,7 @@
       "target": "components/corvelle/scenery.ts"
     },
     {
-      "path": "app/preview/corvelle/layout.tsx",
+      "path": "registry/layouts/corvelle.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Jost, Rozha_One } from \"next/font/google\";\n\nconst rozha = Rozha_One({ subsets: [\"latin\"], weight: \"400\", variable: \"--font-rozha\" });\nconst jost = Jost({ subsets: [\"latin\"], variable: \"--font-jost\" });\n\nexport const metadata: Metadata = {\n  title: \"Corvelle, the night train to the sea\",\n  description: \"One sleeper train a night between Zürich and Trieste. Dinner, a real bed, and the Adriatic for breakfast.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${rozha.variable} ${jost.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/corvelle/layout.tsx"

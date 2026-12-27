@@ -87,7 +87,7 @@
       "target": "components/tickle/soda.ts"
     },
     {
-      "path": "app/preview/tickle/layout.tsx",
+      "path": "registry/layouts/tickle.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Bagel_Fat_One, Onest } from \"next/font/google\";\n\nconst bagel = Bagel_Fat_One({ subsets: [\"latin\"], weight: \"400\", variable: \"--font-bagel\" });\nconst onest = Onest({ subsets: [\"latin\"], variable: \"--font-onest\" });\n\nexport const metadata: Metadata = {\n  title: \"Tickle, soda with too many bubbles\",\n  description: \"Pressed fruit, spring water and a silly amount of bubbles. Blood orange, lime and sour cherry, by the case.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${bagel.variable} ${onest.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/tickle/layout.tsx"

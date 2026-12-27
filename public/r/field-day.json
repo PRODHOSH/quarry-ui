@@ -81,7 +81,7 @@
       "target": "components/field-day/page.tsx"
     },
     {
-      "path": "app/preview/field-day/layout.tsx",
+      "path": "registry/layouts/field-day.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Albert_Sans, Rammetto_One } from \"next/font/google\";\n\nconst rammetto = Rammetto_One({ subsets: [\"latin\"], weight: \"400\", variable: \"--font-rammetto\" });\nconst albert = Albert_Sans({ subsets: [\"latin\"], variable: \"--font-albert\" });\n\nexport const metadata: Metadata = {\n  title: \"Field Day Flowers, cut at six and yours by noon\",\n  description: \"Flowers from our own field, cut the morning you get them. Build a bunch stem by stem, or have one every Friday.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${rammetto.variable} ${albert.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/field-day/layout.tsx"

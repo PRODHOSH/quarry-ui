@@ -87,7 +87,7 @@
       "target": "components/tizzone/table.ts"
     },
     {
-      "path": "app/preview/tizzone/layout.tsx",
+      "path": "registry/layouts/tizzone.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Rethink_Sans, Shrikhand } from \"next/font/google\";\n\nconst shrikhand = Shrikhand({ subsets: [\"latin\"], weight: \"400\", variable: \"--font-shrikhand\" });\nconst rethink = Rethink_Sans({ subsets: [\"latin\"], variable: \"--font-rethink\" });\n\nexport const metadata: Metadata = {\n  title: \"Tizzone, wood-fired pizza and Sunday cooking\",\n  description: \"A neighbourhood pizzeria with one oven, seven plates worth crossing town for, and a table by the window.\",\n};\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <div className={`${shrikhand.variable} ${rethink.variable}`}>{children}</div>;\n}\n",
       "type": "registry:page",
       "target": "app/tizzone/layout.tsx"
