@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, MotionConfig, useMotionValueEvent, useScroll } from "framer-motion";
 import { Bot, Code2, Palette, Search, Smartphone, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -132,29 +132,31 @@ export function ServicePath({ services = SERVICES, eyebrow = "Services, open for
   );
 
   return (
-    <section className={cn("w-full overflow-hidden py-16", className)}>
-      {head}
-      <div ref={scene} style={{ aspectRatio: `${PW} / ${H}` }} className="relative mx-auto mt-10 hidden w-full max-w-[90rem] md:block">
-        <svg viewBox={`0 0 ${PW} ${H}`} className="absolute inset-0 size-full overflow-visible" aria-hidden>
-          <path ref={ghost} d={d} fill="none" stroke="var(--accent)" strokeWidth="30" strokeLinecap="round" />
-          <motion.path d={d} fill="none" stroke="var(--primary)" strokeWidth="30" strokeLinecap="round" style={{ pathLength: scrollYProgress }} />
-          <g ref={pen} transform="translate(-140 70)"><circle r="26" fill="var(--foreground)" /><circle r="9" fill="var(--primary)" /></g>
-        </svg>
-        {services.map((s, i) => {
-          const on = at.length > 0 && len >= at[i] - (i === 0 ? 900 : 300);
-          const x = way[i].x === 960 ? 470 : 960;
-          return (
-            <motion.div key={s.words.join()} animate={on ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.9 }} transition={{ type: "spring", stiffness: 160, damping: 18 }} style={{ left: `${(x / PW) * 100}%`, top: `${(way[i].y / H) * 100}%` }} className="absolute w-[34%] -translate-x-1/2 -translate-y-1/2">
-              <Title s={s} />
-              <Bubble s={s} tilt={i % 2 ? -3 : 3} />
-            </motion.div>
-          );
-        })}
-      </div>
+    <MotionConfig reducedMotion="user">
+      <section className={cn("w-full overflow-hidden py-16", className)}>
+        {head}
+        <div ref={scene} style={{ aspectRatio: `${PW} / ${H}` }} className="relative mx-auto mt-10 hidden w-full max-w-[90rem] md:block">
+          <svg viewBox={`0 0 ${PW} ${H}`} className="absolute inset-0 size-full overflow-visible" aria-hidden>
+            <path ref={ghost} d={d} fill="none" stroke="var(--accent)" strokeWidth="30" strokeLinecap="round" />
+            <motion.path d={d} fill="none" stroke="var(--primary)" strokeWidth="30" strokeLinecap="round" style={{ pathLength: scrollYProgress }} />
+            <g ref={pen} transform="translate(-140 70)"><circle r="26" fill="var(--foreground)" /><circle r="9" fill="var(--primary)" /></g>
+          </svg>
+          {services.map((s, i) => {
+            const on = at.length > 0 && len >= at[i] - (i === 0 ? 900 : 300);
+            const x = way[i].x === 960 ? 470 : 960;
+            return (
+              <motion.div key={s.words.join()} animate={on ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.9 }} transition={{ type: "spring", stiffness: 160, damping: 18 }} style={{ left: `${(x / PW) * 100}%`, top: `${(way[i].y / H) * 100}%` }} className="absolute w-[34%] -translate-x-1/2 -translate-y-1/2">
+                <Title s={s} />
+                <Bubble s={s} tilt={i % 2 ? -3 : 3} />
+              </motion.div>
+            );
+          })}
+        </div>
 
-      <ul className="mx-auto mt-10 grid max-w-xl gap-10 px-6 md:hidden">
-        {services.map((s, i) => <li key={s.words.join()}><Title s={s} /><Bubble s={s} tilt={i % 2 ? -2 : 2} /></li>)}
-      </ul>
-    </section>
+        <ul className="mx-auto mt-10 grid max-w-xl gap-10 px-6 md:hidden">
+          {services.map((s, i) => <li key={s.words.join()}><Title s={s} /><Bubble s={s} tilt={i % 2 ? -2 : 2} /></li>)}
+        </ul>
+      </section>
+    </MotionConfig>
   );
 }

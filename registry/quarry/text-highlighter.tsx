@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type Style = "marker" | "underline" | "circle";
@@ -56,14 +56,16 @@ function Mark({ children, style, delay }: { children: string; style: Style; dela
  */
 export function TextHighlighter({ className }: { className?: string }) {
   return (
-    <p className={cn("mx-auto max-w-xl text-balance text-center text-2xl font-medium leading-[1.9] tracking-tight sm:text-3xl", className)}>
-      Design is not decoration. It is the
-      <Mark style="marker" delay={0.1}>quiet logic</Mark>
-      that makes software feel
-      <Mark style="underline" delay={0.5}>effortless</Mark>
-      and the small details people
-      <Mark style="circle" delay={0.9}>remember</Mark>
-      long after they close the tab.
-    </p>
+    <MotionConfig reducedMotion="user">
+      <p className={cn("mx-auto max-w-xl text-balance text-center text-2xl font-medium leading-[1.9] tracking-tight sm:text-3xl", className)}>
+        Design is not decoration. It is the
+        <Mark style="marker" delay={0.1}>quiet logic</Mark>
+        that makes software feel
+        <Mark style="underline" delay={0.5}>effortless</Mark>
+        and the small details people
+        <Mark style="circle" delay={0.9}>remember</Mark>
+        long after they close the tab.
+      </p>
+    </MotionConfig>
   );
 }

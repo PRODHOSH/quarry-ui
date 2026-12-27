@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * CardBlurReveal — Scroll-Driven 3D Card Flip to Full-Screen Image Blur-Reveal
+ * CardBlurReveal: Scroll-Driven 3D Card Flip to Full-Screen Image Blur-Reveal
  *
  * In the first frame, an image is displayed at card size over an atmospheric,
  * blurred backdrop. As the user scrolls, the card flips in 3D perspective to

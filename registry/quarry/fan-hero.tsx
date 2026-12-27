@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -133,43 +133,45 @@ export function FanHero({
   const Rx = Math.min(size.w * 0.4, size.w / 2 - cw * 0.95);
 
   return (
-    <section ref={host} className={cn("relative isolate flex min-h-[34rem] w-full flex-col items-center justify-end overflow-hidden bg-background px-[clamp(1rem,3.2vw,3rem)] pb-[clamp(2rem,5vw,4.5rem)] text-center", className)}>
-      {size.w > 0 && (
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0" style={{ height: zone + pad }}>
-          {shown.map((c, i) => {
-            const th = n > 1 ? -spread + (i / (n - 1)) * spread * 2 : 0;
-            const r = (th * Math.PI) / 180;
-            const x = size.w / 2 + Rx * Math.sin(r);
-            const y = pad + ch / 2 + Ry * (1 - Math.cos(r));
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.6, y: y + 90, rotate: 0 }}
-                animate={{ opacity: 1, scale: 1, y, rotate: th * 0.9 }}
-                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.07 }}
-                className="absolute left-0 top-0"
-                style={{ x: x - cw / 2, width: cw, height: ch, marginTop: -ch / 2 }}
-              >
+    <MotionConfig reducedMotion="user">
+      <section ref={host} className={cn("relative isolate flex min-h-[34rem] w-full flex-col items-center justify-end overflow-hidden bg-background px-[clamp(1rem,3.2vw,3rem)] pb-[clamp(2rem,5vw,4.5rem)] text-center", className)}>
+        {size.w > 0 && (
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0" style={{ height: zone + pad }}>
+            {shown.map((c, i) => {
+              const th = n > 1 ? -spread + (i / (n - 1)) * spread * 2 : 0;
+              const r = (th * Math.PI) / 180;
+              const x = size.w / 2 + Rx * Math.sin(r);
+              const y = pad + ch / 2 + Ry * (1 - Math.cos(r));
+              return (
                 <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 1.6 + Math.abs(i - (n - 1) / 2) * 0.35 }}
-                  className="size-full overflow-hidden rounded-[1.1rem] shadow-[0_24px_50px_-18px_rgb(0_0_0/0.45)] ring-1 ring-foreground/10"
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.6, y: y + 90, rotate: 0 }}
+                  animate={{ opacity: 1, scale: 1, y, rotate: th * 0.9 }}
+                  transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.07 }}
+                  className="absolute left-0 top-0"
+                  style={{ x: x - cw / 2, width: cw, height: ch, marginTop: -ch / 2 }}
                 >
-                  {c.art ?? <Landscape seed={c.seed ?? i + 1} mood={c.mood ?? "dawn"} />}
+                  <motion.div
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 1.6 + Math.abs(i - (n - 1) / 2) * 0.35 }}
+                    className="size-full overflow-hidden rounded-[1.1rem] shadow-[0_24px_50px_-18px_rgb(0_0_0/0.45)] ring-1 ring-foreground/10"
+                  >
+                    {c.art ?? <Landscape seed={c.seed ?? i + 1} mood={c.mood ?? "dawn"} />}
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            );
-          })}
+              );
+            })}
+          </div>
+        )}
+        <div ref={text} className="relative z-10">
+          <h1 className="mx-auto max-w-[16ch] text-balance text-[clamp(2.1rem,1rem+4.2vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.035em] text-foreground">{title}</h1>
+          <p className="mx-auto mt-5 max-w-[46ch] text-[clamp(1rem,0.95rem+0.4vw,1.25rem)] leading-relaxed text-muted-foreground">{lead}</p>
+          <a href={cta.href} className="mt-7 inline-flex h-11 items-center gap-2.5 rounded-xl bg-foreground pl-4 pr-2 text-sm font-semibold text-background transition-transform active:scale-95">
+            {cta.label}
+            <span className="grid size-7 place-items-center rounded-lg bg-primary text-primary-foreground"><ArrowUpRight className="size-3.5" /></span>
+          </a>
         </div>
-      )}
-      <div ref={text} className="relative z-10">
-        <h1 className="mx-auto max-w-[16ch] text-balance text-[clamp(2.1rem,1rem+4.2vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.035em] text-foreground">{title}</h1>
-        <p className="mx-auto mt-5 max-w-[46ch] text-[clamp(1rem,0.95rem+0.4vw,1.25rem)] leading-relaxed text-muted-foreground">{lead}</p>
-        <a href={cta.href} className="mt-7 inline-flex h-11 items-center gap-2.5 rounded-xl bg-foreground pl-4 pr-2 text-sm font-semibold text-background transition-transform active:scale-95">
-          {cta.label}
-          <span className="grid size-7 place-items-center rounded-lg bg-primary text-primary-foreground"><ArrowUpRight className="size-3.5" /></span>
-        </a>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }
