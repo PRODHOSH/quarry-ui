@@ -7,7 +7,7 @@
     "build": "node scripts/make-media.mjs && shadcn build && next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "registry:build": "shadcn build",
     "demos": "node scripts/make-demos.mjs",
     "media": "node scripts/make-media.mjs",
