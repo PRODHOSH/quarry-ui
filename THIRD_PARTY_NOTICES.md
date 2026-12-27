@@ -45,3 +45,8 @@ and addresses in the templates are made up.
 
 The templates install [three.js](https://threejs.org) (MIT) and [GSAP](https://gsap.com/community/standard-license/)
 (free under its own standard license) as packages. Neither is copied into this repository.
+
+## Fonts
+
+The Google Fonts files in `app/fonts/` are used by the documentation site only and are released under the
+[SIL Open Font License 1.1](https://openfontlicense.org). They are kept here so a build never has to download them.

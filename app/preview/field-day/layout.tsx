@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Albert_Sans, Rammetto_One } from "next/font/google";
+import localFont from "next/font/local";
 
-const rammetto = Rammetto_One({ subsets: ["latin"], weight: "400", variable: "--font-rammetto" });
-const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
+const rammetto = localFont({ src: "../../fonts/RammettoOne.woff2", weight: "400", variable: "--font-rammetto" });
+const albert = localFont({ src: "../../fonts/AlbertSans.woff2", weight: "100 900", variable: "--font-albert" });
 
 export const metadata: Metadata = {
   title: "Field Day Flowers, cut at six and yours by noon",

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Rethink_Sans, Shrikhand } from "next/font/google";
+import localFont from "next/font/local";
 
-const shrikhand = Shrikhand({ subsets: ["latin"], weight: "400", variable: "--font-shrikhand" });
-const rethink = Rethink_Sans({ subsets: ["latin"], variable: "--font-rethink" });
+const shrikhand = localFont({ src: "../../fonts/Shrikhand.woff2", weight: "400", variable: "--font-shrikhand" });
+const rethink = localFont({ src: "../../fonts/RethinkSans.woff2", weight: "400 800", variable: "--font-rethink" });
 
 export const metadata: Metadata = {
   title: "Tizzone, wood-fired pizza and Sunday cooking",

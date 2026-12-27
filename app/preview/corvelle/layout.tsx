@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Jost, Rozha_One } from "next/font/google";
+import localFont from "next/font/local";
 
-const rozha = Rozha_One({ subsets: ["latin"], weight: "400", variable: "--font-rozha" });
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const rozha = localFont({ src: "../../fonts/RozhaOne.woff2", weight: "400", variable: "--font-rozha" });
+const jost = localFont({ src: "../../fonts/Jost.woff2", weight: "100 900", variable: "--font-jost" });
 
 export const metadata: Metadata = {
   title: "Corvelle, the night train to the sea",

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Caprasimo, Mulish } from "next/font/google";
+import localFont from "next/font/local";
 
-const caprasimo = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-caprasimo" });
-const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish" });
+const caprasimo = localFont({ src: "../../fonts/Caprasimo.woff2", weight: "400", variable: "--font-caprasimo" });
+const mulish = localFont({ src: "../../fonts/Mulish.woff2", weight: "200 1000", variable: "--font-mulish" });
 
 export const metadata: Metadata = {
   title: "Ondée, a salon for hair that moves",

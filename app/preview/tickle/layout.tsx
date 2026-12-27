@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Bagel_Fat_One, Onest } from "next/font/google";
+import localFont from "next/font/local";
 
-const bagel = Bagel_Fat_One({ subsets: ["latin"], weight: "400", variable: "--font-bagel" });
-const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
+const bagel = localFont({ src: "../../fonts/BagelFatOne.woff2", weight: "400", variable: "--font-bagel" });
+const onest = localFont({ src: "../../fonts/Onest.woff2", weight: "100 900", variable: "--font-onest" });
 
 export const metadata: Metadata = {
   title: "Tickle, soda with too many bubbles",

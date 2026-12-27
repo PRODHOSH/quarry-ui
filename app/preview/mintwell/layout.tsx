@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Gabarito, Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
-const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
-const nunito = Nunito_Sans({ subsets: ["latin"], variable: "--font-nunito-sans" });
+const gabarito = localFont({ src: "../../fonts/Gabarito.woff2", weight: "400 900", variable: "--font-gabarito" });
+const nunito = localFont({ src: "../../fonts/NunitoSans.woff2", weight: "200 1000", variable: "--font-nunito-sans" });
 
 export const metadata: Metadata = {
   title: "Mintwell Dental, teeth you can forget about",
