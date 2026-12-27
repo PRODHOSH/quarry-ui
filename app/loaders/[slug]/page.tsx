@@ -5,6 +5,7 @@ import { getItem } from "@/lib/registry";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
 export const generateStaticParams = () => slugsOf("loaders");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

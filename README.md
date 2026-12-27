@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://quarry-ui.vercel.app/components"><img alt="A lamp is pulled on, a sticker is peeled off, a jacket is unzipped, a lock springs open and a letter is shredded" src=".github/assets/reel.webp" width="100%"></a>
+  <a href="https://quarry-ui.vercel.app/components"><img alt="A hotel lights its lamps, a leaf forms on a coffee, photographs dry on a line, a jacket is unzipped, a map unfolds and a lighthouse turns" src=".github/assets/reel.webp" width="100%"></a>
 </p>
 
 <p align="center">
@@ -171,7 +171,8 @@ Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in
 - **Every page is built ahead of time.** Nothing is rendered when you visit, so pages come straight from the edge.
 - **Cards play films.** Running forty WebGL scenes in one grid would melt a laptop. Each card shows a still, then a short recording while it is on screen, and drops it again when you scroll past.
 - **Files never go stale.** Stills and films have a fingerprint in their address (`npm run media`), so browsers keep them for a year and still get a new one the moment it changes.
-- **Pages load when you reach for them.** Item pages carry their full source, so a card fetches its page when you point at it, not when it scrolls by.
+- **Pages load when you reach for them.** A card fetches its page when you point at it, not when it scrolls by.
+- **Code loads when you read it.** Every source file is coloured ahead of time and kept apart from the page, so a site with sixteen files opens as fast as a button. Templates show a short film first, and the real one starts when you ask for it.
 - **One demo, one chunk.** A page only downloads the code of the thing it shows.
 
 </details>
@@ -187,6 +188,7 @@ Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in
 | `registry/demos` | The previews on the site, one file each |
 | `registry.json` | The list of everything, with descriptions and usage |
 | `lib/kinds.ts` | Which kind each item belongs to, and the order of the sidebar |
+| `lib/rank.ts` | The recommended order and the newest pieces |
 | `app` | The site, and the running templates under `app/preview` |
 | `public/thumbs`, `public/clips` | The stills and films on the cards |
 

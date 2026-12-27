@@ -6,6 +6,7 @@ import { getItem } from "@/lib/registry";
 type Props = { params: Promise<{ slug: string }> };
 
 /** Kinds such as /backgrounds/sky and single items share this route. */
+export const dynamicParams = false;
 export const generateStaticParams = () => slugsOf("backgrounds");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

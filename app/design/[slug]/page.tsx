@@ -14,6 +14,7 @@ import { GroupHeading, PageHeader } from "@/components/site/page-header";
 import { PageToc } from "@/components/site/page-toc";
 import { getDesign, getDesignCards, getDesignGroups, getDesignIndex, groupColors } from "@/lib/design";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [...getDesignGroups().map((g) => ({ slug: g.id })), ...getDesignIndex().map((d) => ({ slug: d.slug }))];
 }

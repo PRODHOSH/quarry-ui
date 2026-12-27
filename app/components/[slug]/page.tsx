@@ -6,6 +6,7 @@ import { getItem } from "@/lib/registry";
 type Props = { params: Promise<{ slug: string }> };
 
 /** Kinds such as /components/footers and single items share this route. */
+export const dynamicParams = false;
 export const generateStaticParams = () => slugsOf("components");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

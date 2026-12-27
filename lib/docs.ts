@@ -264,7 +264,7 @@ export function Example({ title = "Hello", className }: { title?: string; classN
 }`,
         },
         { t: "h3", text: "Kinds" },
-        { t: "p", text: "The sidebar lists the kinds: heroes, type, navigation, cards, scroll stories and so on. Pick one and the page shows everything of that kind, moving." },
+        { t: "p", text: "The sidebar lists the kinds: heroes, type, navigation, cards, scroll stories and so on. Pick one and the page shows everything of that kind, moving. The bar above the cards filters by any word and changes the order." },
         { t: "h3", text: "Customising" },
         {
           t: "list",

@@ -49,12 +49,15 @@ export function getSource(item: RegistryItem): string {
   return fs.readFileSync(path.join(process.cwd(), "registry", "quarry", `${item.name}.tsx`), "utf8");
 }
 
-/** Every file of a multi file item, with the path it is stored at and the path it installs to. */
+/**
+ * Every file of a multi file item, with the path it is stored at and the path it installs to. Only for pages made at
+ * build time: the note in the path keeps the whole project, pictures and all, out of the server code.
+ */
 export function getFiles(item: RegistryItem) {
   return item.files.map((f) => ({
     path: f.path,
     target: f.target ?? f.path,
-    code: fs.readFileSync(path.join(process.cwd(), f.path), "utf8"),
+    code: fs.readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), f.path), "utf8"),
   }));
 }
 

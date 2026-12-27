@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DocView } from "@/components/docs/doc-view";
 import { getDoc, getDocs } from "@/lib/docs";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return getDocs().map((d) => ({ slug: d.slug }));
 }
