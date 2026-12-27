@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/sundial-house and change this to "/films/sundial-house".
  * Files: kitchen.webp, living.webp, poster.webp, roof.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/sundial-house";
+export const ASSETS = "https://quarryui.tech/films/sundial-house";

@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/aperta/assets.ts",
-      "content": "/**\n * Where the pictures and depth map live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/aperta and change this to \"/films/aperta\".\n * Files: iris.webp, poster.webp, view.bin, view.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/aperta\";\n",
+      "content": "/**\n * Where the pictures and depth map live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/aperta and change this to \"/films/aperta\".\n * Files: iris.webp, poster.webp, view.bin, view.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/aperta\";\n",
       "type": "registry:lib",
       "target": "lib/aperta/assets.ts"
     },

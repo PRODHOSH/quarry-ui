@@ -70,7 +70,7 @@
     },
     {
       "path": "registry/templates/sundial-house/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/sundial-house and change this to \"/films/sundial-house\".\n * Files: kitchen.webp, living.webp, poster.webp, roof.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/sundial-house\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/sundial-house and change this to \"/films/sundial-house\".\n * Files: kitchen.webp, living.webp, poster.webp, roof.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/sundial-house\";\n",
       "type": "registry:lib",
       "target": "lib/sundial-house/assets.ts"
     },

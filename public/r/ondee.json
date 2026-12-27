@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/ondee/assets.ts",
-      "content": "/**\n * Where the pictures and depth map live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/ondee and change this to \"/films/ondee\".\n * Files: bob.webp, curls.webp, poster.webp, room.bin, room.webp, waves.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/ondee\";\n",
+      "content": "/**\n * Where the pictures and depth map live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/ondee and change this to \"/films/ondee\".\n * Files: bob.webp, curls.webp, poster.webp, room.bin, room.webp, waves.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/ondee\";\n",
       "type": "registry:lib",
       "target": "lib/ondee/assets.ts"
     },

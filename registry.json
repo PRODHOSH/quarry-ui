@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "quarry-ui",
-  "homepage": "https://quarry-ui.vercel.app",
+  "homepage": "https://quarryui.tech",
   "items": [
     {
       "name": "not-found-stone",

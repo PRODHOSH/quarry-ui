@@ -52,7 +52,7 @@
     },
     {
       "path": "registry/templates/the-long-dusk/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/the-long-dusk and change this to \"/films/the-long-dusk\".\n * Files: dawn.webp, dusk.webp, house.bin, night.webp, noon.webp, pool.webp, poster.webp, room.bin, room.webp, table.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/the-long-dusk\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/the-long-dusk and change this to \"/films/the-long-dusk\".\n * Files: dawn.webp, dusk.webp, house.bin, night.webp, noon.webp, pool.webp, poster.webp, room.bin, room.webp, table.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/the-long-dusk\";\n",
       "type": "registry:lib",
       "target": "lib/the-long-dusk/assets.ts"
     },

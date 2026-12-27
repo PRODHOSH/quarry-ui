@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/tizzone/assets.ts",
-      "content": "/**\n * Where the pictures and depth maps live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/tizzone and change this to \"/films/tizzone\".\n * Files: burrata.webp, calamari.webp, gnocchi.webp, lasagne.webp, margherita.webp, oven.bin, oven.webp, room.bin, room.webp, spaghetti.webp, street.bin, street.webp, tiramisu.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/tizzone\";\n",
+      "content": "/**\n * Where the pictures and depth maps live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/tizzone and change this to \"/films/tizzone\".\n * Files: burrata.webp, calamari.webp, gnocchi.webp, lasagne.webp, margherita.webp, oven.bin, oven.webp, room.bin, room.webp, spaghetti.webp, street.bin, street.webp, tiramisu.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/tizzone\";\n",
       "type": "registry:lib",
       "target": "lib/tizzone/assets.ts"
     },

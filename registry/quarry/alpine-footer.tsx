@@ -15,7 +15,7 @@ type Link = { label: string; href: string };
 type Column = { title: string; links: Link[] };
 
 /* Where the pictures come from while you try it out. */
-const PICTURES = "https://quarry-ui.vercel.app/footers/";
+const PICTURES = "https://quarryui.tech/footers/";
 
 const SCENE = `
 uniform vec4 uFit;uniform vec2 uP;uniform float uTime,uOn;uniform sampler2D uT0,uT1;out vec4 o;

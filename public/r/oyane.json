@@ -64,7 +64,7 @@
     },
     {
       "path": "registry/templates/oyane/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/oyane and change this to \"/films/oyane\".\n * Files: coat.webp, field.webp, halter.webp, jacket.webp, poster.webp, sheet1.webp, sheet2.webp, sixty.webp, slip.webp, stairs.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/oyane\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/oyane and change this to \"/films/oyane\".\n * Files: coat.webp, field.webp, halter.webp, jacket.webp, poster.webp, sheet1.webp, sheet2.webp, sixty.webp, slip.webp, stairs.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/oyane\";\n",
       "type": "registry:lib",
       "target": "lib/oyane/assets.ts"
     },

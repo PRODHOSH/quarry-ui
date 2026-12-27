@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/flockdesk and change this to "/films/flockdesk".
  * Files: poster.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/flockdesk";
+export const ASSETS = "https://quarryui.tech/films/flockdesk";

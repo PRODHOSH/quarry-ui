@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/ninebore and change this to "/films/ninebore".
  * Files: floor.webp, parts.webp, poster.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/ninebore";
+export const ASSETS = "https://quarryui.tech/films/ninebore";

@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/corvelle/assets.ts",
-      "content": "/**\n * Where the pictures and depth maps live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/corvelle and change this to \"/films/corvelle\".\n * Files: cabin-double.webp, cabin-single.webp, cabin-suite.webp, dining.bin, dining.webp, lounge.bin, lounge.webp, observation.bin, observation.webp, peaks.webp, pines.webp, platform.bin, platform.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/corvelle\";\n",
+      "content": "/**\n * Where the pictures and depth maps live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/corvelle and change this to \"/films/corvelle\".\n * Files: cabin-double.webp, cabin-single.webp, cabin-suite.webp, dining.bin, dining.webp, lounge.bin, lounge.webp, observation.bin, observation.webp, peaks.webp, pines.webp, platform.bin, platform.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/corvelle\";\n",
       "type": "registry:lib",
       "target": "lib/corvelle/assets.ts"
     },

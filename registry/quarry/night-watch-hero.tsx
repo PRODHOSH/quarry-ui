@@ -251,7 +251,7 @@ export function NightWatchHero({
   wake = "Good morning",
   look = "dusk",
   startAtNight = false,
-  from = "https://quarry-ui.vercel.app/heroes/",
+  from = "https://quarryui.tech/heroes/",
   onChange,
   className,
 }: {

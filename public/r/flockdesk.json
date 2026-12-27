@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/flockdesk/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/flockdesk and change this to \"/films/flockdesk\".\n * Files: poster.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/flockdesk\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/flockdesk and change this to \"/films/flockdesk\".\n * Files: poster.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/flockdesk\";\n",
       "type": "registry:lib",
       "target": "lib/flockdesk/assets.ts"
     },

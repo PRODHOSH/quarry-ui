@@ -318,7 +318,7 @@ export function HourFanHero({
   day = [8, 20],
   startAt,
   look = "lacquer",
-  from = "https://quarry-ui.vercel.app/heroes/",
+  from = "https://quarryui.tech/heroes/",
   onBook,
   className,
 }: {

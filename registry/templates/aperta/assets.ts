@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/aperta and change this to "/films/aperta".
  * Files: iris.webp, poster.webp, view.bin, view.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/aperta";
+export const ASSETS = "https://quarryui.tech/films/aperta";

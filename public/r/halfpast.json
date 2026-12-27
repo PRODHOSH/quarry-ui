@@ -70,7 +70,7 @@
     },
     {
       "path": "registry/templates/halfpast/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/halfpast and change this to \"/films/halfpast\".\n * Files: lawn.webp, poster.webp, stage.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/halfpast\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/halfpast and change this to \"/films/halfpast\".\n * Files: lawn.webp, poster.webp, stage.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/halfpast\";\n",
       "type": "registry:lib",
       "target": "lib/halfpast/assets.ts"
     },

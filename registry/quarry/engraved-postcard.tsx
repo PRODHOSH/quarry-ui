@@ -13,7 +13,7 @@ const LOOKS = {
 
 type Options = { colors: string[]; speed: number; place: "ghats" | "temple" | "palace" | "monastery"; image: string; dots: number };
 
-const PICTURES = "https://quarry-ui.vercel.app/backgrounds/postcard/";
+const PICTURES = "https://quarryui.tech/backgrounds/postcard/";
 const FRAG = `
 uniform sampler2D uS; uniform vec2 uR,uM; uniform float uT,uD,uOn,uHas,uPx; uniform vec3 uC[4]; out vec4 o;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

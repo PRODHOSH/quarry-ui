@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/long-pour and change this to "/films/long-pour".
  * Files: beans.webp, pastry.webp, poster.webp, pour.webp, room.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/long-pour";
+export const ASSETS = "https://quarryui.tech/films/long-pour";

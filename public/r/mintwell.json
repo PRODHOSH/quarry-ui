@@ -58,7 +58,7 @@
     },
     {
       "path": "registry/templates/mintwell/assets.ts",
-      "content": "/**\n * Where the picture, depth map and 3D models live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/mintwell and change this to \"/films/mintwell\".\n * Files: back.bin, eye.bin, front.bin, gum.bin, molar.bin, poster.webp, room.bin, room.webp, section.webp, side.bin.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/mintwell\";\n",
+      "content": "/**\n * Where the picture, depth map and 3D models live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/mintwell and change this to \"/films/mintwell\".\n * Files: back.bin, eye.bin, front.bin, gum.bin, molar.bin, poster.webp, room.bin, room.webp, section.webp, side.bin.\n */\nexport const ASSETS = \"https://quarryui.tech/films/mintwell\";\n",
       "type": "registry:lib",
       "target": "lib/mintwell/assets.ts"
     },

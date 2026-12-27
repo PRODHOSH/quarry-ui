@@ -70,7 +70,7 @@
     },
     {
       "path": "registry/templates/foldaway/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/foldaway and change this to \"/films/foldaway\".\n * Files: desert.webp, island.webp, mountain.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/foldaway\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/foldaway and change this to \"/films/foldaway\".\n * Files: desert.webp, island.webp, mountain.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/foldaway\";\n",
       "type": "registry:lib",
       "target": "lib/foldaway/assets.ts"
     },

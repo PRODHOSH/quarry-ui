@@ -13,7 +13,7 @@ const LOOKS = {
 
 type Options = { colors: string[]; speed: number; breath: number; glow: number; from: string };
 
-const PICTURES = "https://quarry-ui.vercel.app/backgrounds/living/";
+const PICTURES = "https://quarryui.tech/backgrounds/living/";
 const VIEW = `
 uniform sampler2D uA,uK; uniform vec2 uR,uM,uP; uniform float uT,uHas,uW,uN,uOn; uniform vec3 uC[4]; out vec4 o;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

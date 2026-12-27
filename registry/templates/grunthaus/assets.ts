@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/grunthaus and change this to "/films/grunthaus".
  * Files: hands.webp, kettle.webp, poster.webp, room.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/grunthaus";
+export const ASSETS = "https://quarryui.tech/films/grunthaus";

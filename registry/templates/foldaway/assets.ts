@@ -3,4 +3,4 @@
  * Before you ship, download the folder into public/films/foldaway and change this to "/films/foldaway".
  * Files: desert.webp, island.webp, mountain.webp, poster.webp.
  */
-export const ASSETS = "https://quarry-ui.vercel.app/films/foldaway";
+export const ASSETS = "https://quarryui.tech/films/foldaway";

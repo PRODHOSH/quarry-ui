@@ -70,7 +70,7 @@
     },
     {
       "path": "registry/templates/studio-hessian/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/studio-hessian and change this to \"/films/studio-hessian\".\n * Files: boucle.webp, home1.webp, home2.webp, linen.webp, marble.webp, oak.webp, poster.webp, tile.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/studio-hessian\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/studio-hessian and change this to \"/films/studio-hessian\".\n * Files: boucle.webp, home1.webp, home2.webp, linen.webp, marble.webp, oak.webp, poster.webp, tile.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/studio-hessian\";\n",
       "type": "registry:lib",
       "target": "lib/studio-hessian/assets.ts"
     },

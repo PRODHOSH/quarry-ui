@@ -64,7 +64,7 @@
     },
     {
       "path": "registry/templates/proofwell/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/proofwell and change this to \"/films/proofwell\".\n * Files: class.webp, desk.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/proofwell\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/proofwell and change this to \"/films/proofwell\".\n * Files: class.webp, desk.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/proofwell\";\n",
       "type": "registry:lib",
       "target": "lib/proofwell/assets.ts"
     },

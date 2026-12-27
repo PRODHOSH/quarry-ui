@@ -52,7 +52,7 @@
     },
     {
       "path": "registry/templates/tickle/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/tickle and change this to \"/films/tickle\".\n * Files: fruit.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/tickle\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/tickle and change this to \"/films/tickle\".\n * Files: fruit.webp, poster.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/tickle\";\n",
       "type": "registry:lib",
       "target": "lib/tickle/assets.ts"
     },

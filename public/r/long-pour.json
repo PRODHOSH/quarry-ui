@@ -70,7 +70,7 @@
     },
     {
       "path": "registry/templates/long-pour/assets.ts",
-      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/long-pour and change this to \"/films/long-pour\".\n * Files: beans.webp, pastry.webp, poster.webp, pour.webp, room.webp.\n */\nexport const ASSETS = \"https://quarry-ui.vercel.app/films/long-pour\";\n",
+      "content": "/**\n * Where the pictures live. They load from the Quarry site, so the template works at once.\n * Before you ship, download the folder into public/films/long-pour and change this to \"/films/long-pour\".\n * Files: beans.webp, pastry.webp, poster.webp, pour.webp, room.webp.\n */\nexport const ASSETS = \"https://quarryui.tech/films/long-pour\";\n",
       "type": "registry:lib",
       "target": "lib/long-pour/assets.ts"
     },
