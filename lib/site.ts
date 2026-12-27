@@ -11,6 +11,12 @@ export const PACKAGE_MANAGERS = {
   bun: (name: string) => `bunx --bun shadcn@latest add ${registryUrl(name)}`,
 } as const;
 
+/** The short name. After setting it up once, people can install @quarry/pull-cord without the long address. */
+export const NAMESPACE = "@quarry";
+export const NAMESPACE_SETUP = `npx shadcn@latest registry add "${NAMESPACE}=${SITE_URL}/r/{name}.json"`;
+
+export const openInV0 = (name: string) => `https://v0.dev/chat/api/open?url=${encodeURIComponent(registryUrl(name))}`;
+
 export type PackageManager = keyof typeof PACKAGE_MANAGERS;
 
 export const SOCIAL = {

@@ -59,7 +59,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
         <BookmarkButton kind={owner} slug={item.name} variant="pill" />
         <PromptMenu item={item} />
       </PageHeader>
-      <InstallCommand name={item.name} />
+      <InstallCommand name={item.name} v0={!isTemplate} />
       </div>
 
       {isTemplate ? (
@@ -73,7 +73,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
           </div>
         </div>
       ) : (
-        <PreviewStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} wide={item.meta.wide} />
+        <PreviewStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} wide={item.meta.wide} usage={item.docs} />
       )}
 
       {isTemplate ? (

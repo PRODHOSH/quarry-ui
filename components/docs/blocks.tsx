@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/site/code-block";
+import { AGENT_ICONS } from "@/components/site/agent-icons";
+import { Tabs } from "@/components/docs/tabs";
 import type { Block } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +49,12 @@ export function DocBlocks({ blocks, print = false }: { blocks: Block[]; print?: 
               <pre key={i} className="break-inside-avoid overflow-hidden whitespace-pre-wrap rounded-lg border border-neutral-200 bg-neutral-50 p-4 font-mono text-[12px] leading-relaxed text-neutral-900">{b.code}</pre>
             ) : (
               <CodeBlock key={i} code={b.code} lang={b.lang} title={b.title} />
+            );
+          case "tabs":
+            return print ? (
+              <div key={i} className="space-y-5">{b.tabs.map((t) => <div key={t.label}><p className={cn("mb-2 font-medium", strong)}>{t.label}</p><DocBlocks blocks={t.blocks} print /></div>)}</div>
+            ) : (
+              <Tabs key={i} label={b.label} tabs={b.tabs.map((t) => ({ label: t.label, icon: t.icon && AGENT_ICONS[t.icon]?.("size-4"), content: <DocBlocks blocks={t.blocks} /> }))} />
             );
           case "table":
             return (

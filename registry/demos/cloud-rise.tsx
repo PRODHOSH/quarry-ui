@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, type ComponentProps } from "react";
 import { CloudRise } from "../quarry/cloud-rise";
 
 function ScrollBox({ children, start = 0 }: { children: (ref: React.RefObject<HTMLDivElement | null>) => React.ReactNode; start?: number }) {
@@ -18,6 +18,6 @@ function ScrollBox({ children, start = 0 }: { children: (ref: React.RefObject<HT
   );
 }
 
-const CloudRiseDemo = () => <ScrollBox start={0.34}>{(ref) => <CloudRise scrollContainer={ref} stageHeight="34rem" />}</ScrollBox>;
+const CloudRiseDemo = (props: Partial<ComponentProps<typeof CloudRise>>) => <ScrollBox start={0.34}>{(ref) => <CloudRise {...props} scrollContainer={ref} stageHeight="34rem" />}</ScrollBox>;
 
 export default CloudRiseDemo;

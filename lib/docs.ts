@@ -1,5 +1,5 @@
 import { getItems, ownerOf } from "@/lib/registry";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, NAMESPACE, NAMESPACE_SETUP, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** The documentation, as data. The site pages and the PDF are both drawn from this one file. */
 export type Block =
@@ -8,7 +8,8 @@ export type Block =
   | { t: "code"; code: string; lang?: string; title?: string }
   | { t: "list"; items: string[]; ordered?: boolean }
   | { t: "table"; head: string[]; rows: string[][] }
-  | { t: "note"; text: string; title?: string };
+  | { t: "note"; text: string; title?: string }
+  | { t: "tabs"; label: string; tabs: { label: string; icon?: string; blocks: Block[] }[] };
 
 export type Doc = { slug: string; group: string; title: string; lead: string; blocks: Block[] };
 
@@ -135,6 +136,40 @@ export default function Page() {
         { t: "code", lang: "tsx", code: `<PullCord className="min-h-dvh">...</PullCord>` },
         { t: "p", text: "When props are not enough, open the file in `components/` and edit it. It is your code." },
         { t: "note", title: "Each page shows its own usage", text: "Open any item on the site to see a live preview, the install command, the props and a usage snippet." },
+      ],
+    },
+    {
+      slug: "mcp",
+      group: "Getting started",
+      title: "Use it from your AI tool",
+      lead: "Set it up once, then ask for things by name. Your AI tool can search the library, read the code and install what you want.",
+      blocks: [
+        { t: "p", text: "This uses the official shadcn MCP server. MCP is how AI tools talk to other programs. There is no extra server from us to trust, no key and no account." },
+        { t: "h3", text: "1. Tell your project about Quarry" },
+        { t: "p", text: "Run this once in a project that already has shadcn/ui. It adds one line to your `components.json`." },
+        { t: "code", lang: "bash", code: NAMESPACE_SETUP },
+        { t: "h3", text: "2. Connect your tool" },
+        {
+          t: "tabs",
+          label: "AI tool",
+          tabs: [
+            { label: "Claude Code", icon: "claude-code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client claude" }, { t: "p", text: "Restart Claude Code. Type `/mcp` and you should see **shadcn** connected." }] },
+            { label: "Cursor", icon: "cursor", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client cursor" }, { t: "p", text: "Open Cursor Settings, find MCP and switch on **shadcn**." }] },
+            { label: "VS Code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client vscode" }, { t: "p", text: "Open `.vscode/mcp.json`, press **Start** next to shadcn, then use Copilot Chat in agent mode." }] },
+            { label: "Codex", icon: "codex", blocks: [{ t: "p", text: "Add this to `~/.codex/config.toml`, then restart Codex." }, { t: "code", lang: "toml", title: "config.toml", code: '[mcp_servers.shadcn]\ncommand = "npx"\nargs = ["shadcn@latest", "mcp"]' }] },
+            { label: "Anything else", blocks: [{ t: "p", text: "Most tools read a file like this one. Look for MCP in the settings." }, { t: "code", lang: "json", title: "mcp.json", code: '{\n  "mcpServers": {\n    "shadcn": {\n      "command": "npx",\n      "args": ["shadcn@latest", "mcp"]\n    }\n  }\n}' }] },
+          ],
+        },
+        { t: "h3", text: "3. Ask" },
+        { t: "code", lang: "text", code: `Add the lock code from ${NAMESPACE} to my login page and check the code with my verify function.` },
+        { t: "code", lang: "text", code: `Find a footer with water in it from ${NAMESPACE} and use my own links.` },
+        { t: "code", lang: "text", code: `What does ${NAMESPACE} have for picking dates? Show me how to use it.` },
+        { t: "h3", text: "Without an AI tool" },
+        { t: "p", text: "The short name works in the terminal too, after step 1." },
+        { t: "code", lang: "bash", code: `npx shadcn@latest add ${NAMESPACE}/pull-cord\nnpx shadcn@latest search ${NAMESPACE} -q "footer"\nnpx shadcn@latest view ${NAMESPACE}/lock-code` },
+        { t: "h3", text: "Open in v0" },
+        { t: "p", text: "Every component, background and loader page has an **Open in v0** link. It opens the piece in v0, where you can change it by chatting before you install anything." },
+        { t: "note", title: "It cannot find Quarry", text: "Check that `components.json` has a `registries` entry for `@quarry`, then restart your tool. MCP servers read that file when they start." },
       ],
     },
     {

@@ -3,14 +3,18 @@ import type { ReactNode } from "react";
 import { DesignTile } from "@/components/design/design-tile";
 import { HomeHero } from "@/components/home/hero";
 import { SavedStrip } from "@/components/home/saved-strip";
+import { AGENT_ICONS } from "@/components/site/agent-icons";
 import { ComponentCard } from "@/components/site/component-card";
 import { ComponentThumb } from "@/components/site/component-thumb";
+import { CopyButton } from "@/components/site/copy-button";
 import { GroupHeading } from "@/components/site/page-header";
 import { getDesignCards } from "@/lib/design";
 import { getItem, getItems, getKinds, ownerOf } from "@/lib/registry";
+import { NAMESPACE_SETUP } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NEW = ["lock-code", "ridge-clock", "wall-calendar", "paper-shredder", "tape-measure"];
+const ASKS = ["Add the lock code from @quarry to my login page", "Find a footer with water in it from @quarry", "What does @quarry have for picking dates?"];
 const FAVOURITES = ["record-crate", "map-menu", "not-found-stone", "zip-reveal", "clothesline", "sticker-sheet"];
 const TEMPLATES: [string, string][] = [["corvelle", "Night train, scroll film"], ["ondee", "Hair salon, scroll film"], ["tizzone", "Pizzeria, scroll film"], ["aperta", "Clinic, scroll film"]];
 const WALL = ["alpine-chapel", "dark-bouquet", "blossom-lake", "steel-ribbon", "petal-light", "firefly-valley"];
@@ -61,6 +65,29 @@ export function HomeDashboard() {
             </li>
           ))}
         </ul>
+      </Row>
+
+      <Row title="Ask for it by name" text="Connect your AI tool once and it can search, read and install everything here" href="/docs/mcp" link="Set it up">
+        <div className="grid overflow-hidden rounded-2xl border lg:grid-cols-[1.15fr_1fr]">
+          <ul className="divide-y">
+            {ASKS.map((ask) => (
+              <li key={ask} className="flex items-center justify-between gap-4 py-4 pl-5 pr-3 sm:pl-6">
+                <span className="text-pretty text-base sm:text-lg">{ask}</span>
+                <CopyButton value={ask} />
+              </li>
+            ))}
+          </ul>
+          <div className="flex min-w-0 flex-col justify-between gap-6 border-t bg-card p-5 sm:p-6 lg:border-l lg:border-t-0">
+            <div className="flex items-start justify-between gap-3">
+              <pre className="min-w-0 whitespace-pre-wrap break-words font-mono text-[13px] leading-relaxed text-card-foreground"><code>{NAMESPACE_SETUP}</code></pre>
+              <CopyButton value={NAMESPACE_SETUP} className="-mr-1 -mt-1" />
+            </div>
+            <ul className="flex items-center gap-5 text-muted-foreground">
+              {(["claude-code", "cursor", "codex", "v0"] as const).map((a) => <li key={a}>{AGENT_ICONS[a]("size-5")}</li>)}
+              <li className="text-sm">and anything that speaks MCP</li>
+            </ul>
+          </div>
+        </div>
       </Row>
 
       <Row title="Templates" text="Whole websites you install, rewrite and put online" href="/templates" link={`All ${count("templates")} templates`}>

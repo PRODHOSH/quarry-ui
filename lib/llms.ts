@@ -1,6 +1,6 @@
 import { getDesignIndex } from "@/lib/design";
 import { getItems, ownerOf, type Owner } from "@/lib/registry";
-import { registryUrl, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { NAMESPACE, NAMESPACE_SETUP, registryUrl, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const LABEL: Record<Owner, string> = { components: "Components", templates: "Templates", backgrounds: "Backgrounds", loaders: "Loaders" };
 const ORDER: Owner[] = ["components", "templates", "backgrounds", "loaders"];
@@ -15,7 +15,16 @@ Run this in a React project that uses Tailwind CSS and shadcn/ui (run \`npx shad
 npx shadcn@latest add ${SITE_URL}/r/<name>.json
 \`\`\`
 
-Replace <name> with an item name from the lists below. Every item page also has a "Copy prompt" button for AI tools.`;
+Replace <name> with an item name from the lists below.
+
+To search and install by name, or through the shadcn MCP server, add the registry once:
+
+\`\`\`bash
+${NAMESPACE_SETUP}
+npx shadcn@latest add ${NAMESPACE}/<name>
+\`\`\`
+
+MCP setup for each tool: ${SITE_URL}/docs/mcp. Every item page also has a "Copy prompt" button for AI tools.`;
 
 /** The short index, following the llms.txt convention: a title, a summary and sectioned links. */
 export function llmsTxt(): string {

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import { StickerSheet } from "../quarry/sticker-sheet";
 
 const STICKERS = [
@@ -11,9 +12,9 @@ const STICKERS = [
   { src: "/demo/stickers/moon.webp", alt: "Moon eating cheese", x: 82, y: 79, size: 205, turn: 11 },
 ];
 
-export default function Demo() {
+export default function Demo(props: Partial<ComponentProps<typeof StickerSheet>>) {
   return (
-    <StickerSheet stickers={STICKERS} className="grid min-h-[44rem] place-items-center bg-[#a8cbe0] text-[#12263a]">
+    <StickerSheet {...props} stickers={STICKERS} className="grid min-h-[44rem] place-items-center bg-[#a8cbe0] text-[#12263a]">
       <h2 className="px-[5cqw] text-center font-[family-name:var(--font-caprasimo)] text-[clamp(3rem,13cqw,12rem)] leading-[.92] tracking-[-0.02em]">
         Stick with us
       </h2>

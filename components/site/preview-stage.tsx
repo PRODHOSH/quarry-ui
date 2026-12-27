@@ -6,13 +6,15 @@ import { DEMOS } from "@/registry/demos";
 import { PLAYGROUNDS, type Control } from "@/registry/playgrounds";
 import { cn } from "@/lib/utils";
 import { themeStyle, type ThemeId } from "@/lib/themes";
+import { withSettings } from "@/lib/usage";
+import { CopyButton } from "@/components/site/copy-button";
 import { useSiteTheme, type Scheme } from "@/components/site/use-site-theme";
 
 /**
  * The one preview surface used by every component page.
  * Same height and same framing for every item, so nothing jumps around between pages.
  */
-export function PreviewStage({ name, stage, theme, tall = false, wide = false }: { name: string; stage: "center" | "fill"; theme?: ThemeId; tall?: boolean; wide?: boolean }) {
+export function PreviewStage({ name, stage, theme, tall = false, wide = false, usage }: { name: string; stage: "center" | "fill"; theme?: ThemeId; tall?: boolean; wide?: boolean; usage?: string }) {
   const siteTheme = useSiteTheme();
   const [override, setOverride] = useState<Scheme | null>(null);
   const [run, setRun] = useState(0);
@@ -21,6 +23,9 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false }:
   const controls = PLAYGROUNDS[name];
   const defaults = Object.fromEntries((controls ?? []).map((c) => [c.key, c.value]));
   const [values, setValues] = useState<Record<string, unknown>>(defaults);
+  const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => v !== defaults[k]));
+  const touched = Object.keys(changed).length > 0;
+  const yours = usage && touched ? withSettings(usage, changed) : "";
   const set = (key: string, v: unknown) => setValues((cur) => ({ ...cur, [key]: v }));
 
   return (
@@ -81,8 +86,8 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false }:
       {controls && (
         <div className="border-t bg-card/60 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-sm font-medium">Try your own values</p>
-            <button type="button" onClick={() => setValues(defaults)} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+            <p className="text-sm font-medium">Make it yours</p>
+            <button type="button" disabled={!touched} onClick={() => setValues(defaults)} className="disabled:invisible text-xs text-muted-foreground transition-colors hover:text-foreground">
               Reset
             </button>
           </div>
@@ -91,6 +96,15 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false }:
               <Field key={c.key} control={c} value={values[c.key]} onChange={(v) => set(c.key, v)} />
             ))}
           </div>
+          {yours && (
+            <div className="mt-5 overflow-hidden rounded-xl border bg-background">
+              <div className="flex items-center justify-between border-b py-1.5 pl-4 pr-2">
+                <span className="text-xs text-muted-foreground">Your version</span>
+                <CopyButton value={yours} label="Copy code" />
+              </div>
+              <pre className="overflow-x-auto px-4 py-3 font-mono text-[13px] leading-relaxed scrollbar-none"><code>{yours}</code></pre>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -117,6 +131,13 @@ function Field({ control: c, value, onChange }: { control: Control; value: unkno
           <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="w-36 accent-[var(--primary)]" />
           <span className="w-10 text-right font-mono text-xs tabular-nums">{Number(value)}</span>
         </span>
+      </label>
+    );
+  if (c.type === "text")
+    return (
+      <label className="flex items-center justify-between gap-3">
+        {label}
+        <input type="text" value={String(value)} maxLength={c.max ?? 60} spellCheck={false} onChange={(e) => onChange(e.target.value)} className="h-8 w-48 min-w-0 rounded-md border bg-transparent px-2.5 text-sm" />
       </label>
     );
   if (c.type === "toggle")

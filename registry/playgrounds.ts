@@ -6,6 +6,7 @@ export type Control =
   | { key: string; label: string; type: "color"; value: string }
   | { key: string; label: string; type: "range"; value: number; min: number; max: number; step: number }
   | { key: string; label: string; type: "choice"; value: string; options: { value: string; label: string }[] }
+  | { key: string; label: string; type: "text"; value: string; max?: number }
   | { key: string; label: string; type: "toggle"; value: boolean };
 
 const color = (key: string, label: string, value: string): Control => ({ key, label, type: "color", value });
@@ -17,9 +18,36 @@ const choice = (key: string, label: string, value: string, options: [string, str
   value,
   options: options.map(([v, l]) => ({ value: v, label: l })),
 });
+const text = (key: string, label: string, value: string, max?: number): Control => ({ key, label, type: "text", value, max });
 const toggle = (key: string, label: string, value: boolean): Control => ({ key, label, type: "toggle", value });
 
+const ring = (many: string, label: string, time: number) => [range("size", "Size", 52, 20, 120, 2), range(many, label, 12, 6, 24, 1), range("duration", "Seconds a turn", time, 0.3, 2.5, 0.1)];
+
 export const PLAYGROUNDS: Record<string, Control[]> = {
+  "lock-code": [color("metal", "Metal", "#c9973f"), text("engraving", "Engraving", "ALDER & SON", 18), range("length", "Digits", 6, 4, 6, 1)],
+  "wall-calendar": [color("pen", "Pen", "#d3261f"), color("marker", "Marker", "#ffd83d"), choice("mode", "Pick", "range", [["range", "A stay"], ["single", "One day"]])],
+  "ridge-clock": [toggle("hour12", "12 hour clock", false)],
+  "paper-shredder": [color("machine", "Machine", "#26282b"), range("strip", "Strip width", 17, 10, 40, 1), range("speed", "Speed", 330, 120, 800, 10)],
+  "tape-measure": [color("shell", "Case", "#d8402a"), color("blade", "Blade", "#f8cf32")],
+  "shy-button": [color("colour", "Button", "#3f9b4f"), color("ink", "Label", "#ffffff"), range("nerve", "Dodges", 2, 0, 6, 1)],
+  "device-shift": [color("finish", "Metal", "#2b2c30"), range("hold", "Seconds on each", 3.4, 1.5, 8, 0.1)],
+  "kolam-mark": [choice("shape", "Outline", "square", [["square", "Square"], ["diamond", "Diamond"]]), range("size", "Dots across", 7, 3, 9, 1), range("weight", "Line", 1, 0.5, 1.8, 0.1), color("line", "Flour", "#fdf6e6")],
+  "sticker-sheet": [range("border", "White edge", 0.032, 0, 0.07, 0.002)],
+  "image-trail": [range("distance", "Gap", 90, 30, 220, 5), range("size", "Picture size", 150, 70, 260, 5)],
+  "not-found-poster": [text("ghost", "Behind", "WHOA!", 12), text("hint", "Small line", "Nothing lives at this address."), text("cta", "Button", "Take me home", 24)],
+  "not-found-dots": [text("title", "Title", "We looked everywhere"), text("cta", "Button", "Back to home", 24)],
+  "not-found-ascii": [text("kicker", "Top line", "404 / OFF THE MAP", 30), text("title", "Title", "That address is empty"), text("cta", "Button", "Take me back", 24)],
+  "not-found-contour": [text("title", "Title", "No trail leads here"), text("cta", "Button", "Back to base", 24)],
+  "cert-stack": [range("interval", "Milliseconds on each", 4800, 1500, 9000, 100)],
+  "overlay-menu": [text("brand", "Brand", "Northwind", 20), text("eyebrow", "Small line", "Start here", 30)],
+  "cloud-rise": [text("title", "Title", "First Aid", 20), text("accent", "Second line", "for your skin", 26)],
+  "service-path": [text("eyebrow", "Small line", "Services, open for freelance", 40)],
+  "dot-ring": ring("dots", "Dots", 0.8),
+  "tick-ring": ring("ticks", "Ticks", 0.8),
+  "square-ring": ring("squares", "Squares", 0.9),
+  "segment-ring": [range("size", "Size", 52, 20, 120, 2), range("segments", "Pieces", 8, 3, 14, 1), range("duration", "Seconds a turn", 0.8, 0.3, 2.5, 0.1)],
+  "arc-spinner": [range("size", "Size", 52, 20, 120, 2), range("thickness", "Thickness", 5, 2, 14, 1), range("duration", "Seconds a turn", 0.7, 0.3, 2.5, 0.1)],
+  "fade-squares": [range("count", "Squares", 6, 3, 12, 1), range("size", "Size", 18, 8, 40, 1), range("duration", "Seconds a turn", 0.9, 0.3, 2.5, 0.1)],
   "map-menu": [color("color", "Back of the map", "#d8432b"), color("ink", "Print", "#fff3dc")],
   "receipt-builder": [color("body", "Printer", "#e5532d")],
   "pull-cord": [color("shade", "Shade", "#e8472b"), color("glow", "Light", "#ffd9a0"), range("length", "Cord", 150, 80, 260, 5)],
