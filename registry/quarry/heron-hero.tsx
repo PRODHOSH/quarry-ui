@@ -322,7 +322,7 @@ export function HeronHero({
     setSent(email);
     onSubmit?.(email, place.name);
   };
-  const ring = "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ink)";
+  const ring = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ink)";
 
   return (
     <section

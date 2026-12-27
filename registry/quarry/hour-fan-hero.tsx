@@ -371,7 +371,7 @@ export function HourFanHero({
   const going = cities.filter((_, i) => on[i]);
   const asleep = going.filter((c) => there(hour, c) < day[0] || there(hour, c) > day[1]).map((c) => c.name);
   const names = asleep.length > 1 ? `${asleep.slice(0, -1).join(", ")} and ${asleep.at(-1)}` : asleep[0];
-  const ring = "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+  const ring = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
   return (
     <section
@@ -413,7 +413,7 @@ export function HourFanHero({
             setBooked(plan.map((p) => `${p.time} ${p.name}`).join(", "));
             onBook?.(hour, plan);
           }}
-          className="pointer-events-auto mx-auto grid size-[6.75rem] cursor-pointer place-content-center rounded-full bg-[#191327] text-center text-[#fbf3e6] shadow-[0_0_0_4px_#d9a94a,0_0_0_5px_#6b4a16,0_1rem_2rem_rgb(0_0_0/.35)] outline-none transition-[background-color,scale] hover:bg-(--mark) focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-current active:scale-[0.97] @3xl:order-2 @3xl:size-[7.5rem]"
+          className="pointer-events-auto mx-auto grid size-[6.75rem] cursor-pointer place-content-center rounded-full bg-[#191327] text-center text-[#fbf3e6] shadow-[0_0_0_4px_#d9a94a,0_0_0_5px_#6b4a16,0_1rem_2rem_rgb(0_0_0/.35)] transition-[background-color,scale] hover:bg-(--mark) focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-current active:scale-[0.97] @3xl:order-2 @3xl:size-[7.5rem]"
         >
           <span className="text-[0.9375rem] font-medium leading-none">Book</span>
           <span className="mt-1.5 text-2xl font-semibold leading-none tabular-nums tracking-tight">{clock(hour)}</span>

@@ -295,7 +295,7 @@ export function NightWatchHero({
     });
   }, [from]);
 
-  const ring = "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--lamp)";
+  const ring = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--lamp)";
 
   return (
     <section

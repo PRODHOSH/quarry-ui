@@ -327,7 +327,7 @@ export function PoolFooter({
     if (el && c) return keep(c, () => pool(el, c, () => live.current, brand));
   }, [brand]);
 
-  const link = "rounded-sm outline-none decoration-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  const link = "rounded-sm decoration-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
   return (
     <footer

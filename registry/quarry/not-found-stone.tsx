@@ -439,7 +439,7 @@ export function NotFoundStone({
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-normal">
           {children}
-          <a href={homeHref} className="inline-flex h-12 items-center rounded-full bg-(--ink) px-6 font-medium text-(--stone) outline-none transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ink) active:scale-[.97]">{homeLabel}</a>
+          <a href={homeHref} className="inline-flex h-12 items-center rounded-full bg-(--ink) px-6 font-medium text-(--stone) transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ink) active:scale-[.97]">{homeLabel}</a>
         </div>
       </div>
     </section>
