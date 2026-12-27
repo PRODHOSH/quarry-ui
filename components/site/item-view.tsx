@@ -72,7 +72,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
           </div>
         </div>
       ) : (
-        <PreviewStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} tall={false} />
+        <PreviewStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} wide={item.meta.wide} />
       )}
 
       {theme && !isTemplate && (

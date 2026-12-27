@@ -14,6 +14,13 @@ import { DotRipple } from "./quarry/dot-ripple";
 import { AsciiAquarium } from "./quarry/ascii-aquarium";
 import { AsciiLagoon } from "./quarry/ascii-lagoon";
 import { OverlayMenu } from "./quarry/overlay-menu";
+import { LanternFooter } from "./quarry/lantern-footer";
+import { LighthouseFooter } from "./quarry/lighthouse-footer";
+import { WhaleFooter } from "./quarry/whale-footer";
+import { MapleFooter } from "./quarry/maple-footer";
+import { CloudFooter } from "./quarry/cloud-footer";
+import { HarvestFooter } from "./quarry/harvest-footer";
+import { AlpineFooter } from "./quarry/alpine-footer";
 import { PhysicsFooter } from "./quarry/physics-footer";
 import { ContourShader } from "./quarry/contour-shader";
 import { FanHero } from "./quarry/fan-hero";
@@ -372,6 +379,11 @@ const living = (C: ComponentType<Record<string, unknown>>) =>
   function LivingPicture(props: Record<string, unknown>) {
     return <C {...props} from="/backgrounds/living/" />;
   };
+/** The footers with a scene, using the copy of the pictures this site serves. */
+const footer = (C: ComponentType<Record<string, unknown>>) =>
+  function FooterDemo(props: Record<string, unknown>) {
+    return <C {...props} from="/footers/" />;
+  };
 const LocalPostcard = (props: Record<string, unknown>) => <EngravedPostcard {...props} image={`/backgrounds/postcard/${props.place ?? "ghats"}.webp`} />;
 
 /** The Reroot and Sunlights style demos. Scroll driven ones get their own scrolling box. */
@@ -553,6 +565,13 @@ export const DEMOS: Record<string, ComponentType> = {
   "text-scramble": dynamic(() => import("./quarry/text-scramble").then((m) => m.TextScramble)),
   "dot-ripple": bg(DotRipple as ComponentType<Record<string, unknown>>, "Click anywhere", "Push, pull, ripple"),
   "overlay-menu": OverlayMenuDemo,
+  "lantern-footer": footer(LanternFooter as ComponentType<Record<string, unknown>>),
+  "lighthouse-footer": footer(LighthouseFooter as ComponentType<Record<string, unknown>>),
+  "whale-footer": footer(WhaleFooter as ComponentType<Record<string, unknown>>),
+  "maple-footer": footer(MapleFooter as ComponentType<Record<string, unknown>>),
+  "cloud-footer": footer(CloudFooter as ComponentType<Record<string, unknown>>),
+  "harvest-footer": footer(HarvestFooter as ComponentType<Record<string, unknown>>),
+  "alpine-footer": footer(AlpineFooter as ComponentType<Record<string, unknown>>),
   "physics-footer": PhysicsFooterDemo as ComponentType,
   "contour-shader": ContourShaderDemo as ComponentType,
   "fan-hero": FanHeroDemo as ComponentType,

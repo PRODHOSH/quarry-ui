@@ -10,7 +10,7 @@ export type RegistryItem = {
   registryDependencies: string[];
   files: { path: string; type: string; target?: string }[];
   docs: string;
-  meta: { stage: "center" | "fill"; theme?: import("@/lib/themes").ThemeId; preview?: string; tags?: string[]; route?: string; routes?: string[] };
+  meta: { stage: "center" | "fill"; theme?: import("@/lib/themes").ThemeId; preview?: string; tags?: string[]; wide?: boolean; route?: string; routes?: string[] };
 };
 
 export const GROUPS: { id: GroupId; title: string; description: string }[] = [

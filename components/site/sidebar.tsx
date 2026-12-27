@@ -18,6 +18,7 @@ import { Binary as IBinary, FileQuestion as IFileQuestion, Ghost as IGhost, Moun
 
 import { BadgeDollarSign as IBadgeDollarSign, Bell as IBell, Building2 as IBuilding2, CaseSensitive as ICaseSensitive, CirclePlay as ICirclePlay, Clapperboard as IClapperboard, Columns3 as IColumns3, Flashlight as IFlashlight, Hash as IHash, Highlighter as IHighlighter, Images as IImages, ListOrdered as IListOrdered, ListPlus as IListPlus, Menu as IMenu, MessageSquareQuote as IMessageSquareQuote, PanelBottom as IPanelBottom, PanelsTopLeft as IPanelsTopLeft, RefreshCcw as IRefreshCcw, ScanEye as IScanEye, SearchCheck as ISearchCheck, SunMoon as ISunMoon, Terminal as ITerminal, Users as IUsers, UsersRound as IUsersRound } from "lucide-react";
 
+import { Lamp as FLamp, Anchor as FAnchor, Fish as FFish, Leaf as FLeaf, Plane as FPlane, Wheat as FWheat, CableCar as FCableCar } from "lucide-react";
 import { Waypoints as BWaypoints, Flashlight as BFlashlight, Landmark as BLandmark, Spline as BSpline, Church as BChurch, Flower as BFlower, Layers3 as BLayers3, Rose as BRose, Cylinder as BCylinder, CircleDot as BCircleDot } from "lucide-react";
 import { Droplets as BDroplets, Layers2 as BLayers2, Sailboat as BSailboat, Flower2 as BFlower2, House as BHouse, TreePalm as BTreePalm, Wind as BWind, Flame as BFlame, Mountain as BMountain, Waves as BWaves, Wheat as BWheat, CloudRain as BCloudRain, Gem as BGem, Stamp as BStamp, Bird as BBird, Theater as BTheater, Shell as BShell, CloudLightning as BCloudLightning } from "lucide-react";
 
@@ -180,6 +181,13 @@ export const ICONS: Record<string, LucideIcon> = {
   "ascii-aquarium": QFish,
   "ascii-lagoon": QTreePalm,
   "overlay-menu": WPanelTop,
+  "lantern-footer": FLamp,
+  "lighthouse-footer": FAnchor,
+  "whale-footer": FFish,
+  "maple-footer": FLeaf,
+  "cloud-footer": FPlane,
+  "harvest-footer": FWheat,
+  "alpine-footer": FCableCar,
   "physics-footer": WMagnet,
   "contour-shader": WSpline,
   "fan-hero": WFan,

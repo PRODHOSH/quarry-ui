@@ -12,5 +12,5 @@ export default async function Page({ params }: { params: Promise<{ name: string 
   const { name } = await params;
   const item = getItem(name);
   if (!item) notFound();
-  return <ThumbStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} />;
+  return <ThumbStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} wide={item.meta.wide} />;
 }

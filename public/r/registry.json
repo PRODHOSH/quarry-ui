@@ -282,6 +282,181 @@
       }
     },
     {
+      "name": "lantern-footer",
+      "type": "registry:component",
+      "title": "Lantern Footer",
+      "description": "A paper lantern on a plaster wall. Push it and it swings. Press it and it switches on: the day fades and the text turns warm. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/lantern-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LanternFooter } from \"@/components/lantern-footer\"\n\n<LanternFooter brand=\"Evenfall\" line=\"Lamps for the end of the day.\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "scholar",
+        "wide": true
+      }
+    },
+    {
+      "name": "lighthouse-footer",
+      "type": "registry:component",
+      "title": "Lighthouse Footer",
+      "description": "Printed in two inks. The lamp sweeps the sea and follows your cursor while a mail ship crosses. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/lighthouse-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LighthouseFooter } from \"@/components/lighthouse-footer\"\n\n<LighthouseFooter brand=\"Farwater\" onSubscribe={async (email) => save(email)} />",
+      "meta": {
+        "stage": "fill",
+        "theme": "studio",
+        "wide": true
+      }
+    },
+    {
+      "name": "whale-footer",
+      "type": "registry:component",
+      "title": "Whale Footer",
+      "description": "Someone on a hill flying a whale on a string, in an oil painted evening. It turns to meet your cursor. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/whale-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { WhaleFooter } from \"@/components/whale-footer\"\n\n<WhaleFooter brand=\"Bigsmall\" line=\"Hold on to the big ideas.\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "flare",
+        "wide": true
+      }
+    },
+    {
+      "name": "maple-footer",
+      "type": "registry:component",
+      "title": "Maple Footer",
+      "description": "An ink wash lake under a maple. Leaves fall across the page, mist moves and a fishing boat slides by. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/maple-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { MapleFooter } from \"@/components/maple-footer\"\n\n<MapleFooter brand=\"Akiyo\" look=\"autumn\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "studio",
+        "wide": true
+      }
+    },
+    {
+      "name": "cloud-footer",
+      "type": "registry:component",
+      "title": "Cloud Footer",
+      "description": "A sea of painted clouds that swell and slide, with a small seaplane flying out from behind them. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/cloud-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { CloudFooter } from \"@/components/cloud-footer\"\n\n<CloudFooter brand=\"Nimbra\" onSubscribe={async (email) => save(email)} />",
+      "meta": {
+        "stage": "fill",
+        "theme": "harbor",
+        "wide": true
+      }
+    },
+    {
+      "name": "harvest-footer",
+      "type": "registry:component",
+      "title": "Harvest Footer",
+      "description": "Farmland in four inks, like an old riso poster. Balloons rise, clouds pass, and the inks slip as you move. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/harvest-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { HarvestFooter } from \"@/components/harvest-footer\"\n\n<HarvestFooter brand=\"Plottwell\" look=\"summer\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "rosewater",
+        "wide": true
+      }
+    },
+    {
+      "name": "alpine-footer",
+      "type": "registry:component",
+      "title": "Alpine Footer",
+      "description": "A mountain valley engraved in one ink. Cable cars pass each other over the forest and mist slides through. Four looks, or your own colours.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/alpine-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { AlpineFooter } from \"@/components/alpine-footer\"\n\n<AlpineFooter brand=\"Oberhalm\" look=\"pine\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "studio",
+        "wide": true
+      }
+    },
+    {
       "name": "feature-bento",
       "type": "registry:block",
       "title": "Feature Bento Grid",
