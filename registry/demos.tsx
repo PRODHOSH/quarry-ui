@@ -361,7 +361,7 @@ const scenic = (C: ComponentType<Record<string, unknown>>, title: string, line: 
     const ink = dark.includes((props.look as string) ?? first);
     return (
       <C {...props} className="h-[36rem]">
-        <div className={cn("flex h-full min-h-[inherit] flex-col px-[7%]", PLACE[place], ink ? "text-[#17161c]" : "text-white")}>
+        <div className={cn("flex h-full min-h-[inherit] flex-col px-[7%]", PLACE[place], ink ? "text-[#17161c]" : "text-white", !ink && (place === "top" || place === "left") && "max-sm:justify-start max-sm:bg-gradient-to-b max-sm:from-black/65 max-sm:to-transparent max-sm:to-60% max-sm:pt-12")}>
           <div className={cn("w-fit", place === "card" && "rounded-3xl bg-white p-7 text-[#17161c] sm:p-9")}>
             <h3 className="max-w-[11ch] text-balance text-4xl font-medium leading-[1.02] tracking-tight sm:text-6xl">{title}</h3>
             <p className="mt-4 max-w-[32ch] text-base sm:text-lg">{line}</p>
