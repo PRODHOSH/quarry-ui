@@ -1,106 +1,96 @@
-# Contributing to Quarry UI
+# Contributing
 
-Thanks for wanting to help. Quarry UI is small enough that one good pull request makes a real difference, and we are happy to help you get yours over the line.
+Thank you for being here. This guide gets you from a fork to a merged pull request, and it is short on purpose.
 
-Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+You don't have to be an expert. If you get stuck, open a draft and ask. We would rather help you finish than never see it.
 
-## Ways to help
+## Pick something
 
-- **Report a bug.** Something looks off, breaks in dark mode, or fails to install? [Open a bug report](https://github.com/PRODHOSH/quarry-ui/issues/new?template=bug_report.yml).
-- **Suggest a component.** Tell us what you reach for and cannot find. [Open a component request](https://github.com/PRODHOSH/quarry-ui/issues/new?template=component_request.yml).
-- **Improve one we have.** Better motion, better accessibility, tidier code. All welcome.
-- **Build a new component.** The steps are below.
-- **Fix the docs.** Typos, unclear wording, missing steps.
+| You want to | Start here |
+|---|---|
+| Report something broken | [Tell us what you saw](https://github.com/PRODHOSH/quarry-ui/issues/new?template=bug_report.yml) |
+| Suggest a piece | [Describe it like you would to a friend](https://github.com/PRODHOSH/quarry-ui/issues/new?template=component_request.yml) |
+| Fix a typo, a bug or some clumsy wording | Just open a pull request |
+| Build a new piece | Open an issue first, so nobody spends a weekend on the wrong thing |
+| Ask a question | [Ask it](https://github.com/PRODHOSH/quarry-ui/issues/new?template=question.yml) |
 
-For anything bigger than a small fix, please open an issue first so we can agree on the direction before you spend a weekend on it.
+## Set up
 
-## Getting set up
-
-You need Node.js 20 or newer and npm.
+You need Node.js 22 or newer. Fork the repository, then:
 
 ```bash
-git clone https://github.com/<your-username>/quarry-ui.git
+git clone https://github.com/<you>/quarry-ui.git
 cd quarry-ui
 npm install
 npm run dev
 ```
 
-The site runs at [http://localhost:3000](http://localhost:3000). Fork the repo first if you plan to open a pull request, then create a branch:
+The site opens at [localhost:3000](http://localhost:3000). There are no keys to set up.
+
+## Build a new piece
+
+Say you are making a paper lantern.
+
+1. **Write it** in `registry/quarry/paper-lantern.tsx`, with a named export: `PaperLantern`.
+2. **Show it** in `registry/demos/paper-lantern.tsx`, with a default export. A headline or a scene around it belongs here, not in the piece itself. Then run `npm run demos`.
+3. **List it** in `registry.json`. Copy the entry of a neighbour and change the words. `meta.stage` is `center` for small things and `fill` for full width ones.
+4. **Place it** in `lib/kinds.ts`, which puts it in the sidebar and the search.
+5. **Give it a picture** at `public/thumbs/paper-lantern.webp`, 900 by 563. If you can, add a short silent film of someone using it at `public/clips/paper-lantern.mp4`, 800 by 500. Then run `npm run media`. Can't record one? Say so and we will.
+6. **Make the install file** with `npm run registry:build`, and commit `public/r`.
+7. **Look at it** at `/components/paper-lantern`.
+
+Want people to change its colours and sizes on the page? Add a line for it in `registry/playgrounds.ts`.
+
+Forgot a step? `npm run check` names it and tells you how to fix it.
+
+## What makes it good
+
+One question matters most: **would someone send this to a friend?** We once removed 91 components because the answer was no.
+
+**The idea**
+- It is about something: a lamp, a letter, a coat. A glow or a gradient on its own is not an idea.
+- It has a job on a real website, like a menu, a price list or an empty page.
+- It behaves like the real thing. It has weight, and you can grab it, let go and change your mind halfway.
+
+**The code**
+- One file. From the project it may import only `@/lib/utils`. Packages are fine when it truly needs them.
+- It takes a `className` and merges it with `cn()`.
+- Colours are theme tokens or props, so nobody has to edit the file to use it.
+- It makes no network calls. Data comes in as props.
+
+**The person using it**
+- The words are real text, there before any canvas loads.
+- Everything the pointer can do, the keyboard can do. Focus is easy to see.
+- It holds still when `prefers-reduced-motion` is on, and stops drawing when it is off screen.
+- It works at 320 pixels wide.
+
+**What belongs to others**
+- Use pictures and fonts you made, generated or may share. Credit goes in `THIRD_PARTY_NOTICES.md`. No real logos and no one else's photos.
+
+## Before you send it
 
 ```bash
-git checkout -b add-paper-lantern
-```
-
-## Adding a component
-
-1. **Write the file** at `registry/quarry/<name>.tsx`. Use kebab case for the filename and PascalCase for the export.
-2. **Register it** in `registry.json`. Copy a neighbouring entry and change the name, title, description, dependencies, usage snippet (`docs`) and `meta`.
-   - `meta.stage` is `center` for small things that sit in the middle of the preview, or `fill` for full width sections.
-   - `meta.wide` is `true` when the piece should be shown at desktop width.
-3. **Say what kind it is** in `lib/kinds.ts`. That puts it in the sidebar, the search and on the right page. If you forget, it lands under "More".
-4. **Add the preview** as `registry/demos/<name>.tsx` with a default export, then run `npm run demos`. If the piece needs a scene around it, such as a headline or a scroll area, build that here and keep the component clean.
-5. **Give it a picture.** Save a 900 by 563 still as `public/thumbs/<name>.webp`. A short muted film of someone using it, 800 by 500 and under about 500 KB, goes in `public/clips/<name>.mp4`. Then run `npm run media`. If you can't record one, say so in the pull request and we will.
-6. **Build the registry** so the install file is made:
-
-   ```bash
-   npm run registry:build
-   ```
-
-7. **Look at it.** Open `/components/<name>`, try it at phone width, with only the keyboard, and with reduced motion turned on.
-8. **Run the checks** (see below), then open your pull request.
-
-## What a good component looks like
-
-The first question is the hard one: **would someone send this to a friend?** We removed 91 components in one go because the answer was no. A tidy testimonial slider is useful, but there are hundreds of them. A sticker you can peel off the page is not something people see every day.
-
-After that, we look at these:
-
-- **An idea, not an effect.** It should be about something: a lamp, a letter, a coat. Gradients, glows and floating blobs on their own are not an idea.
-- **It behaves like the real thing.** Things have weight. They can be grabbed, let go of and interrupted halfway. Springs for what people drag, short eased moves (150 to 400 ms) for the interface.
-- **One self contained file.** It can import `@/lib/utils`, and packages such as `framer-motion` and `lucide-react` when it truly needs them. Nothing else from the repo.
-- **A named export and a `className` prop** merged with `cn()`, so people can adjust it without editing the file.
-- **Colours are props or tokens.** Interface pieces use the shadcn tokens (`bg-background`, `text-foreground`, `border`). Pieces with a look of their own take their colours as props with good defaults.
-- **The words are real.** Headings, links and buttons are in the page from the start, so search engines, screen readers and browsers without WebGL get everything.
-- **Accessible.** Real buttons and links, visible focus, labels on icon buttons, and a keyboard way to do whatever the pointer does.
-- **Kind to the machine.** Stop drawing when it is off screen. Hold still for `prefers-reduced-motion`. Aim for 60 frames a second on an ordinary laptop.
-- **Works at phone width.** Try it at 320 and 390 pixels.
-- **Pictures you may share.** Your own, generated ones, or public domain. Never someone else's photos or logos. Credit goes in `THIRD_PARTY_NOTICES.md`.
-- **No network calls and no secrets** in the component itself.
-
-## Code style
-
-- TypeScript, strict. No `any` unless there is no other way.
-- Match the files around yours. Two space indent, double quotes, semicolons.
-- Comments explain *why*, not *what*. A short doc comment above the component that says what it does is welcome.
-- React Compiler lint rules are on. Do not call `setState` directly inside an effect, and do not create components inside render.
-
-## Before you open a pull request
-
-Run all three and make sure they pass:
-
-```bash
+npm run check
 npm run typecheck
 npm run lint
-npm run build
 ```
 
-If you changed the registry, commit the regenerated files in `public/r/` and `lib/media.json` too.
+Then try it at phone width, with only the keyboard, and with reduced motion on. No tool can do that part for you.
 
-## Pull request tips
+## What happens next
 
-- Keep each pull request to one change. A new component and an unrelated refactor should be two pull requests.
-- Add a screenshot or a short screen recording for anything visual. It speeds up review a lot.
-- Say what you tested: browsers, light and dark mode, phone width, keyboard.
-- Be patient and kind. Reviews can take a few days, and feedback is about the code, never about you.
+1. **A first look, in a minute or so.** A small bot reads your description and file list. If something is missing, it leaves one comment that says what, and updates it as you go.
+2. **The checks.** GitHub runs the three commands above, builds the whole site and opens every page. If one fails, open it: the summary says what to fix.
+3. **A person.** We usually reply within a few days. Comments are about the work, never about you.
+4. **It goes live.** The site updates itself after every merge to `main`.
 
-## Commit messages
+First time contributing on GitHub? The checks wait until we press a button. That is normal and not something you did.
 
-Short and in the imperative: `add faq search`, `fix dock hover on touch`, `docs: clarify template install`. No need for anything fancier.
+## Small things that help a lot
 
-## Licensing
+- One change per pull request.
+- A ten second recording says more than ten sentences.
+- Plain commit messages: `add paper lantern`, `fix cord on touch screens`.
+- Two spaces, double quotes, semicolons. Comments say why, not what.
 
-By contributing you agree that your work is released under the [MIT License](LICENSE), the same as the rest of the project.
-
-## Questions
-
-Not sure about something? Open a [discussion](https://github.com/PRODHOSH/quarry-ui/discussions) or ask in your pull request draft. There are no silly questions here.
+By contributing you agree to share your work under the [MIT License](LICENSE), and to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
