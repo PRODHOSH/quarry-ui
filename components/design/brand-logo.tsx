@@ -10,8 +10,6 @@ import Lmistral from "@thesvg/react/mistral";
 import Lollama from "@thesvg/react/ollama";
 import Lopencode from "@thesvg/react/opencode";
 import Lreplicate from "@thesvg/react/replicate";
-import Lrunwayml from "@thesvg/react/runway";
-import Ltogether from "@thesvg/react/together-ai";
 import Lx from "@thesvg/react/x";
 import Lcursor from "@thesvg/react/cursor";
 import Lexpo from "@thesvg/react/expo";
@@ -83,8 +81,6 @@ const LOGOS: Record<string, Logo> = {
   "ollama": Lollama as Logo,
   "opencode": Lopencode as Logo,
   "replicate": Lreplicate as Logo,
-  "runwayml": Lrunwayml as Logo,
-  "together": Ltogether as Logo,
   "x": Lx as Logo,
   "cursor": Lcursor as Logo,
   "expo": Lexpo as Logo,
@@ -146,15 +142,18 @@ const LOGOS: Record<string, Logo> = {
   "tesla": Ltesla as Logo,
 };
 
+/** Logos that are a word. They need width, so in a small square the first letter stands in. */
+const WORDS = new Set(["oracle", "cal", "coinbase", "aljazeera", "al-jazeera", "ferrari", "ibm", "uber"]);
+
 /**
- * A small monochrome brand mark for a design system. Brands without a mark in the icon set get a
- * neutral letter tile, so every row in the sidebar lines up.
+ * A brand mark in one colour. Brands without a mark in the icon set get a letter tile.
+ * `large` gives the mark room to be as wide as it needs.
  */
-export function BrandLogo({ slug, name, className }: { slug: string; name: string; className?: string }) {
+export function BrandLogo({ slug, name, large = false, className }: { slug: string; name: string; large?: boolean | "start"; className?: string }) {
   const Icon = LOGOS[slug];
-  if (Icon) return <Icon variant="mono" aria-hidden className={cn("size-4 shrink-0", className)} />;
+  if (Icon && (large || !WORDS.has(slug))) return <Icon variant="mono" aria-hidden preserveAspectRatio={large === "start" ? "xMinYMid meet" : undefined} className={cn("shrink-0", large ? "h-9 w-24" : "size-4", className)} />;
   return (
-    <span aria-hidden className={cn("grid size-4 shrink-0 place-items-center rounded-[4px] border text-[9px] font-semibold leading-none", className)}>
+    <span aria-hidden className={cn("grid shrink-0 place-items-center border font-medium leading-none", large ? "size-9 rounded-lg text-base" : "size-4 rounded-[4px] text-[9px]", className)}>
       {name[0]?.toUpperCase()}
     </span>
   );

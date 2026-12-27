@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Loader2, X } from "lucide-react";
-import { Logo } from "@/components/site/logo";
 import { useAuth, type Provider } from "@/components/auth/auth-provider";
+import { cn } from "@/lib/utils";
 
 const Google = () => (
   <svg viewBox="0 0 48 48" className="size-5" aria-hidden>
@@ -21,22 +21,19 @@ const GitHub = () => (
   </svg>
 );
 
-/** The sign in popup: the Quarry logo, a short line, and Google or GitHub. */
+/** Signing in: one painting, one line about what an account is for, and two buttons. */
 export function SignInDialog() {
   const { dialogOpen, closeSignIn, signIn, configured, reason } = useAuth();
+  const ref = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState<Provider | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!dialogOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeSignIn();
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [dialogOpen, closeSignIn]);
+    const d = ref.current;
+    if (!d) return;
+    if (dialogOpen && !d.open) d.showModal();
+    if (!dialogOpen && d.open) d.close();
+  }, [dialogOpen]);
 
   const go = async (p: Provider) => {
     setBusy(p);
@@ -54,58 +51,44 @@ export function SignInDialog() {
   ];
 
   return (
-    <AnimatePresence>
-      {dialogOpen && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} onClick={closeSignIn} className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4 backdrop-blur-sm">
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Sign in to Quarry UI"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm overflow-hidden rounded-3xl border bg-card p-8 shadow-2xl"
-          >
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/30 to-transparent" />
-            <button type="button" onClick={closeSignIn} aria-label="Close" className="absolute right-4 top-4 grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-              <X className="size-4" />
-            </button>
-
-            <div className="flex flex-col items-center text-center">
-              <Logo size="lg" className="[&_img]:h-8" />
-              <h2 className="mt-7 text-2xl font-semibold tracking-tight">{reason ? "Sign in to continue" : "Welcome back"}</h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">{reason ?? "Sign in to save components and keep your bookmarks in one place."}</p>
-            </div>
-
-            <div className="mt-7 space-y-3">
-              {providers.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  disabled={busy !== null}
-                  onClick={() => go(p.id)}
-                  className="flex h-12 w-full items-center justify-center gap-3 rounded-full border bg-background text-sm font-medium transition-all hover:border-foreground/30 hover:bg-muted active:scale-[0.98] disabled:opacity-60"
-                >
-                  {busy === p.id ? <Loader2 className="size-5 animate-spin" /> : p.icon}
-                  {p.label}
-                </button>
-              ))}
-            </div>
-
-            {(error || !configured) && (
-              <p role="alert" className="mt-4 rounded-xl border bg-muted/50 px-3.5 py-2.5 text-center text-xs leading-relaxed text-muted-foreground">
-                {error ?? "Sign in is not set up yet. Add your Supabase keys to enable it."}
-              </p>
-            )}
-
-            <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-              By continuing you agree to our <Link href="/terms" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">Terms</Link> and <Link href="/privacy" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">Privacy Policy</Link>. We only store your name, email and bookmarks.
-            </p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <dialog
+      ref={ref}
+      aria-labelledby="sign-in-title"
+      onClose={closeSignIn}
+      onClick={(e) => e.target === e.currentTarget && closeSignIn()}
+      className="pop m-auto w-[min(52rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border bg-popover p-0 text-popover-foreground shadow-2xl shadow-black/60"
+    >
+      <div className="grid md:grid-cols-2">
+        <div className="relative h-36 md:h-auto md:min-h-[30rem]">
+          <Image src="/backgrounds/living/bouquet.webp" alt="" fill sizes="(min-width: 768px) 416px, 100vw" className="object-cover" />
+        </div>
+        <div className="relative flex flex-col justify-center px-6 py-8 sm:px-10 md:py-12">
+          <Image src="/brand/logo.png" alt="Quarry UI" width={1738} height={389} sizes="140px" className="h-[22px] w-auto self-start" />
+          <h2 id="sign-in-title" className="mt-8 text-balance text-2xl font-medium leading-tight tracking-[-0.02em]">{reason ? "Sign in to keep going" : "Keep the pieces you like"}</h2>
+          <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{reason ?? "Save components, templates and backgrounds, find them on any device, and copy as many AI prompts as you need."}</p>
+          <div className="mt-7 grid gap-2.5">
+            {providers.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                disabled={busy !== null}
+                onClick={() => go(p.id)}
+                className={cn("flex h-11 items-center justify-center gap-3 rounded-full text-sm font-medium transition-colors disabled:opacity-60", i === 0 ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border hover:bg-muted")}
+              >
+                {busy === p.id ? <Loader2 className="size-5 animate-spin" /> : p.icon}
+                {p.label}
+              </button>
+            ))}
+          </div>
+          {(error || !configured) && <p role="alert" className="mt-4 text-[0.8125rem] leading-relaxed text-muted-foreground">{error ?? "Sign in is not set up yet. Add your Supabase keys to enable it."}</p>}
+          <p className="mt-7 text-xs leading-relaxed text-muted-foreground">
+            By continuing you agree to the <Link href="/terms" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">terms</Link> and <Link href="/privacy" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>. We store your name, email and saved items.
+          </p>
+          <button type="button" onClick={closeSignIn} aria-label="Close" className="absolute right-3 top-3 grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:-top-33 max-md:bg-black/50 max-md:text-white">
+            <X className="size-4" />
+          </button>
+        </div>
+      </div>
+    </dialog>
   );
 }

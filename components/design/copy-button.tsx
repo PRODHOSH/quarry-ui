@@ -22,7 +22,7 @@ export function CopyDesign({ slug, className }: { slug: string; className?: stri
     <button
       type="button"
       onClick={copy}
-      className={cn("inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-transform active:scale-95", className)}
+      className={cn("inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform active:scale-95", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={String(done)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.14 }} className="flex items-center gap-2">
@@ -30,26 +30,6 @@ export function CopyDesign({ slug, className }: { slug: string; className?: stri
           {done ? "Copied" : "Copy DESIGN.md"}
         </motion.span>
       </AnimatePresence>
-    </button>
-  );
-}
-
-/** A small hex chip that copies its value. */
-export function CopyHex({ hex, children, className, style }: { hex: string; children?: React.ReactNode; className?: string; style?: React.CSSProperties }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={async () => {
-        try { await navigator.clipboard.writeText(hex); } catch {}
-        setDone(true);
-        setTimeout(() => setDone(false), 1100);
-      }}
-      title={done ? "Copied" : `Copy ${hex}`}
-      className={className}
-      style={style}
-    >
-      {done ? <span className="rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-white">Copied</span> : children}
     </button>
   );
 }

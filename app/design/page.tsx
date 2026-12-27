@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { DesignGallery } from "@/components/design/gallery";
+import Link from "next/link";
+import { DesignTile } from "@/components/design/design-tile";
+import { GroupHeading, PageHeader } from "@/components/site/page-header";
 import { CATEGORY_ORDER, getDesignCards } from "@/lib/design";
 
 export const metadata: Metadata = {
@@ -9,20 +11,22 @@ export const metadata: Metadata = {
 
 export default function DesignPage() {
   const cards = getDesignCards();
-  const categories = CATEGORY_ORDER.filter((c) => cards.some((x) => x.category === c));
+  const groups = CATEGORY_ORDER.map((title) => ({ title, id: title.toLowerCase().replace(/[^a-z]+/g, "-"), cards: cards.filter((c) => c.category === title) })).filter((g) => g.cards.length);
 
   return (
-    <div className="mx-auto w-full max-w-6xl">
-      <header className="max-w-2xl">
-        <p className="text-sm font-medium text-muted-foreground">DESIGN.md</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Design systems your agent can read</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          Plain text design briefs for {cards.length} well known brands: colours, type, spacing, components and the reasoning behind them. Save one as <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em]">DESIGN.md</code> in your project, then ask your AI tool to build a page in that language.
-        </p>
-      </header>
-      <div className="mt-10">
-        <DesignGallery cards={cards} categories={categories} />
-      </div>
-    </div>
+    <>
+      <PageHeader
+        title="Design systems"
+        text={<>How {cards.length} well known brands use colour, type and space, written down. Save one as <code className="font-mono text-[0.9em] text-foreground">DESIGN.md</code> in your project and ask your AI tool to follow it. <Link href="/docs/design-systems" className="text-foreground underline underline-offset-4">How it works</Link></>}
+      />
+      {groups.map((g) => (
+        <section key={g.id} aria-labelledby={g.id} className="mt-12">
+          <GroupHeading id={g.id} title={g.title} aside={g.cards.length} />
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            {g.cards.map((c) => <li key={c.slug}><DesignTile card={c} /></li>)}
+          </ul>
+        </section>
+      ))}
+    </>
   );
 }

@@ -40,7 +40,7 @@ export default function Page() {
 
 You need a React project with Tailwind and shadcn/ui. If you have not set shadcn up yet, run `npx shadcn@latest init` once first.
 
-Read the [documentation](https://quarry-ui.vercel.app/docs/introduction) for the full guide, or grab the [PDF](https://quarry-ui.vercel.app/quarry-ui-documentation.pdf).
+Read the [documentation](https://quarry-ui.vercel.app/docs/introduction) for the full guide.
 
 Prefer an AI tool? Open any component on the site, press **Copy prompt**, and paste it into Claude Code, Cursor, v0 or whatever you use.
 
@@ -48,7 +48,7 @@ Prefer an AI tool? Open any component on the site, press **Copy prompt**, and pa
 
 | | |
 |---|---|
-| **Components** | Sections and elements: footers, pricing, testimonials, navbars, galleries, video, forms and more |
+| **Components** | Sections and elements: seven animated footers, pricing, testimonials, navbars, galleries, video, forms and more |
 | **Templates** | Whole apps you install and make your own: AI Chat, File Manager, Learning Platform, Abyss. And seven 3D scroll websites: a night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand |
 | **Backgrounds** | Living scenes for a hero or a whole page: liquid chrome, light beams, a marble coast, a painted valley with fireflies, a windy sea cliff, a lake under blossom, loops of molten glass, palm shadows on a wall, an erupting volcano, clouds pouring over a ridge, a rainy window you can wipe, the Milky Way, an ASCII aquarium and more. Each has controls and four looks |
 | **Loaders** | Small loading motions |

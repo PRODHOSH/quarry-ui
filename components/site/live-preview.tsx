@@ -24,7 +24,7 @@ export function LivePreview({ src, title, interactive = false }: { src: string; 
   }, []);
 
   return (
-    <div ref={box} className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-card shadow-2xl">
+    <div ref={box} className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-card">
       <div aria-hidden className={`absolute inset-0 z-10 animate-pulse bg-muted/70 transition-opacity duration-500 ${loaded ? "opacity-0" : "opacity-100"}`} />
       {on && (
         <iframe

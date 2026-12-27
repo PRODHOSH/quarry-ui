@@ -25,9 +25,8 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { AppShell } from "@/components/site/app-shell";
-import { getDesignIndex } from "@/lib/design";
-import { getGroups } from "@/lib/registry";
+import { AppShell } from "@/components/shell/app-shell";
+import { getNav } from "@/lib/nav";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -73,13 +72,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const all = getGroups();
-  const plain = (id: string) => (all.find((g) => g.id === id)?.items ?? []).map(({ name, title }) => ({ name, title }));
-  const groups = all
-    .filter((g) => g.id === "sections" || g.id === "elements")
-    .map((g) => ({ id: g.id, title: g.title, items: g.items.map(({ name, title }) => ({ name, title })) }));
-  const templates = (all.find((g) => g.id === "templates")?.items ?? []).map((i) => ({ name: i.name, title: i.title, tags: i.meta.tags ?? [] }));
-
   return (
     <html lang="en" suppressHydrationWarning className={`dark ${figtree.variable} ${presetFonts} ${spaceMono.variable} ${generalSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
@@ -93,7 +85,7 @@ gtag("config", "${GA_ID}");`}</Script>
           </>
         )}
         <Suspense fallback={null}>
-          <AppShell groups={groups} templates={templates} backgrounds={plain("backgrounds")} loaders={plain("loaders")} designs={getDesignIndex()}>
+          <AppShell nav={getNav()}>
             {children}
           </AppShell>
         </Suspense>

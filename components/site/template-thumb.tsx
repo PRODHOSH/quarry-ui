@@ -12,7 +12,7 @@ export function TemplateThumb({ name, title, className }: { name: string; title:
     if (el?.complete && el.naturalWidth > 0) el.decode().then(() => setShown(true)).catch(() => setShown(true));
   }, []);
   return (
-    <div className={cn("relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-muted/40", className)}>
+    <div className={cn("relative aspect-[16/10] w-full overflow-hidden rounded-xl border bg-muted/40", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={img}

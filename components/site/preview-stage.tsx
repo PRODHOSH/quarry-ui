@@ -81,7 +81,7 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false }:
       {controls && (
         <div className="border-t bg-card/60 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Configure</p>
+            <p className="text-sm font-medium">Try your own values</p>
             <button type="button" onClick={() => setValues(defaults)} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Reset
             </button>

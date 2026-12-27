@@ -321,3 +321,61 @@
   filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.9) contrast(1.05);
   mix-blend-mode: screen;
 }
+
+/* Site windows: they fade and rise a few pixels. Nothing moves when reduced motion is on. */
+.pop,
+.menu-pop,
+.sheet {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out),
+    overlay 0.18s allow-discrete,
+    display 0.18s allow-discrete;
+}
+.menu-pop {
+  transform: translateY(-4px);
+}
+.pop[open],
+.sheet[open],
+.menu-pop:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .pop[open],
+  .sheet[open] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .menu-pop:popover-open {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.pop::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+html:has(.pop[open], .sheet[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .menu-pop,
+  .sheet {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Home hero: the live scene fades in over its still picture. */
+.scene-in {
+  animation: scene-in 0.8s 1s var(--ease-out) both;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
