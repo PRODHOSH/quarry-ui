@@ -2,47 +2,52 @@
   <a href="https://quarry-ui.vercel.app">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-light.png">
-      <img alt="Quarry UI" src=".github/assets/logo-dark.png" width="320">
+      <img alt="Quarry UI" src=".github/assets/logo-dark.png" width="300">
     </picture>
   </a>
 </p>
 
+<h3 align="center">Websites you can touch</h3>
+
 <p align="center">
-  <b>Moving parts for React websites.</b><br>
-  A jacket that unzips into your hero. A menu that unfolds like a road map. A footer with real water in it.<br>
-  Copy one into your project with one command, and the file is yours.
+  React components that act like real things. You pull them, peel them, unzip them and shred them.<br>
+  One command puts the code in your project, and it is yours.
 </p>
 
 <p align="center">
-  <a href="https://quarry-ui.vercel.app"><img alt="See it live" src="https://img.shields.io/badge/see_it_live-quarry--ui.vercel.app-111111?style=flat-square"></a>
+  <a href="https://quarry-ui.vercel.app"><b>See them all</b></a> ·
+  <a href="https://quarry-ui.vercel.app/docs/installation">Docs</a> ·
+  <a href="https://quarry-ui.vercel.app/docs/mcp">Use it from your AI tool</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<p align="center">
+  <a href="https://quarry-ui.vercel.app/components"><img alt="A lamp is pulled on, a sticker is peeled off, a jacket is unzipped, a lock springs open and a letter is shredded" src=".github/assets/reel.webp" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/PRODHOSH/quarry-ui/actions/workflows/ci.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/PRODHOSH/quarry-ui/ci.yml?branch=main&style=flat-square&label=checks&labelColor=111111"></a>
   <a href="https://github.com/PRODHOSH/quarry-ui/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/PRODHOSH/quarry-ui?style=flat-square&color=111111"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
-  <a href="https://quarry-ui.vercel.app/docs/installation"><img alt="Works with shadcn" src="https://img.shields.io/badge/works_with-shadcn-111111?style=flat-square"></a>
-  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/pull_requests-welcome-111111?style=flat-square"></a>
 </p>
 
-<p align="center">
-  <a href="https://quarry-ui.vercel.app/components"><img alt="Nine components from the library being used" src=".github/assets/reel.webp" width="100%"></a>
-</p>
+## Start
 
-<p align="center">
-  <a href="#try-one">Try one</a> ·
-  <a href="#what-is-inside">What is inside</a> ·
-  <a href="#templates">Templates</a> ·
-  <a href="#use-it-with-an-ai-tool">AI tools</a> ·
-  <a href="#run-the-site-yourself">Run it</a> ·
-  <a href="#contributing">Contributing</a>
-</p>
+You need React, Tailwind CSS 4 and [shadcn/ui](https://ui.shadcn.com). New to shadcn? Run `npx shadcn@latest init` first.
 
-## Try one
-
-You need a React project with Tailwind CSS 4 and [shadcn/ui](https://ui.shadcn.com). If shadcn is new to the project, run `npx shadcn@latest init` once first.
+Tell your project about Quarry, once:
 
 ```bash
-npx shadcn@latest add https://quarry-ui.vercel.app/r/pull-cord.json
+npx shadcn@latest registry add "@quarry=https://quarry-ui.vercel.app/r/{name}.json"
 ```
 
-That puts one file in your components folder. Wrap it around anything:
+Then take what you like:
+
+```bash
+npx shadcn@latest add @quarry/pull-cord
+```
+
+You get one file. Wrap it around anything:
 
 ```tsx
 import { PullCord } from "@/components/pull-cord";
@@ -56,49 +61,92 @@ export default function Page() {
 }
 ```
 
-There is no package to keep up to date. If you want the lamp to be green, open the file and make it green.
+There is no package to keep up to date. Want a green lamp? Open the file and make it green, or pick the colour on [its page](https://quarry-ui.vercel.app/components/pull-cord) and copy the code.
+
+## Try these first
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/pull-cord"><img src="public/thumbs/pull-cord.webp" alt="A lamp that switches your theme" width="100%"></a><br>
+      <b>Pull it</b><br><sub>A lamp that switches your theme</sub><br><sub><code>@quarry/pull-cord</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/sticker-sheet"><img src="public/thumbs/sticker-sheet.webp" alt="Stickers you can move around" width="100%"></a><br>
+      <b>Peel it</b><br><sub>Stickers you can move around</sub><br><sub><code>@quarry/sticker-sheet</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/zip-reveal"><img src="public/thumbs/zip-reveal.webp" alt="A jacket over your hero" width="100%"></a><br>
+      <b>Unzip it</b><br><sub>A jacket over your hero</sub><br><sub><code>@quarry/zip-reveal</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/lock-code"><img src="public/thumbs/lock-code.webp" alt="A field for one-time codes" width="100%"></a><br>
+      <b>Unlock it</b><br><sub>A field for one-time codes</sub><br><sub><code>@quarry/lock-code</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/tape-measure"><img src="public/thumbs/tape-measure.webp" alt="A slider for anything with a size" width="100%"></a><br>
+      <b>Stretch it</b><br><sub>A slider for anything with a size</sub><br><sub><code>@quarry/tape-measure</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/paper-shredder"><img src="public/thumbs/paper-shredder.webp" alt="The end of a deleted item" width="100%"></a><br>
+      <b>Shred it</b><br><sub>The end of a deleted item</sub><br><sub><code>@quarry/paper-shredder</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/wall-calendar"><img src="public/thumbs/wall-calendar.webp" alt="A date picker on the wall" width="100%"></a><br>
+      <b>Circle it</b><br><sub>A date picker on the wall</sub><br><sub><code>@quarry/wall-calendar</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/map-menu"><img src="public/thumbs/map-menu.webp" alt="A menu like a road map" width="100%"></a><br>
+      <b>Unfold it</b><br><sub>A menu like a road map</sub><br><sub><code>@quarry/map-menu</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://quarry-ui.vercel.app/components/pool-footer"><img src="public/thumbs/pool-footer.webp" alt="A footer with real water" width="100%"></a><br>
+      <b>Splash it</b><br><sub>A footer with real water</sub><br><sub><code>@quarry/pool-footer</code></sub>
+    </td>
+  </tr>
+</table>
 
 ## What is inside
 
 | | | |
 |---|---:|---|
-| [**Components**](https://quarry-ui.vercel.app/components) | 51 | [Heroes](https://quarry-ui.vercel.app/components/heroes), [type](https://quarry-ui.vercel.app/components/type), [navigation](https://quarry-ui.vercel.app/components/navigation), [cards](https://quarry-ui.vercel.app/components/cards), [footers](https://quarry-ui.vercel.app/components/footers), [404 pages](https://quarry-ui.vercel.app/components/not-found) and more |
+| [**Components**](https://quarry-ui.vercel.app/components) | 51 | Heroes, type, menus, cards, scroll stories, forms, footers and 404 pages |
 | [**Templates**](https://quarry-ui.vercel.app/templates) | 11 | Seven websites that play a 3D film as you scroll, and four working apps |
-| [**Backgrounds**](https://quarry-ui.vercel.app/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe, clouds pouring over a ridge |
+| [**Backgrounds**](https://quarry-ui.vercel.app/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe |
 | [**Loaders**](https://quarry-ui.vercel.app/loaders) | 18 | Small things to watch while something loads |
-| [**Design systems**](https://quarry-ui.vercel.app/design) | 78 | How well known brands use colour, type and space, written so an AI tool can follow it |
+| [**Design systems**](https://quarry-ui.vercel.app/design) | 78 | How well known brands use colour, type and space, written for AI tools to follow |
 
-<p align="center">
-  <a href="https://quarry-ui.vercel.app"><img alt="The Quarry UI home page" src=".github/assets/home.jpg" width="49%"></a>
-  <a href="https://quarry-ui.vercel.app/components"><img alt="The components page" src=".github/assets/components.jpg" width="49%"></a>
-</p>
+We used to have more. In December 2026 we removed 91 components you could find anywhere and spent the time on ones you can't.
 
-We used to have a lot more. In December 2026 we removed 91 components that you could find anywhere, and spent the time on ones you can't. Everything here has to earn its place now.
+**Every component** has real text and links before any canvas loads, stops drawing when it is off screen, holds still for people who ask for less motion, works from the keyboard, and is one file you can read from top to bottom.
 
-### Every component
-
-- **Works without the show.** No WebGL, no problem: the text and links are real, and they are there before any canvas is.
-- **Rests when nobody is looking.** Off screen it stops drawing. For people who ask for less motion, it holds still.
-- **Can be used without a mouse.** Buttons are buttons, dialogs trap focus and the zip has arrow keys.
-- **Is one file you can read.** No hidden helpers, no wrapper package.
-
-## Templates
+## Whole websites
 
 <p align="center">
   <a href="https://quarry-ui.vercel.app/templates"><img alt="Seven scroll website templates: Corvelle, Tizzone, Mintwell, Ondée, Aperta, Field Day and Tickle" src=".github/assets/scroll-sites.jpg" width="100%"></a>
 </p>
 
-A night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand. Each is a full landing page with a menu, prices and a form, and each opens with a 3D film you play by scrolling. The four apps are an AI chat, a file manager, a learning platform and Abyss, an underwater chat.
+A night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand. Each has a menu, prices and a form, and opens with a 3D film you play by scrolling. The four apps are an AI chat, a file manager, a learning platform and Abyss, an underwater chat.
 
 ```bash
-npx shadcn@latest add https://quarry-ui.vercel.app/r/tickle.json
+npx shadcn@latest add @quarry/tickle
 ```
 
-## Use it with an AI tool
+## Ask your AI tool
 
-Open anything on the site, press **Copy prompt** and paste it into Claude Code, Cursor, v0 or whatever you use. The whole library is also listed for machines at [`/llms.txt`](https://quarry-ui.vercel.app/llms.txt).
+After the first step above, connect the official shadcn MCP server and ask for things by name. It works in Claude Code, Cursor, VS Code, Codex and others. The steps for each are [on one page](https://quarry-ui.vercel.app/docs/mcp).
 
-If you want a scroll website that isn't one of ours, this skill teaches your agent how we make them. It asks a few questions, finds an idea that fits the business, makes the pictures and builds the film.
+> Add the lock code from `@quarry` to my login page.
+
+> Find a footer with water in it from `@quarry` and use my own links.
+
+Rather not set anything up? Press **Copy prompt** or **Open in v0** on any page. The whole library is also listed for machines at [`/llms.txt`](https://quarry-ui.vercel.app/llms.txt).
+
+If you want a scroll website that isn't one of ours, this skill teaches your agent how we make them:
 
 ```bash
 npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites
@@ -113,7 +161,7 @@ npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in and saved items need a free [Supabase](https://supabase.com) project: copy `.env.example` to `.env.local`, fill in the two keys and run the files in `supabase/migrations` in order.
+Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in and saved items need a free [Supabase](https://supabase.com) project, and [the guide](https://quarry-ui.vercel.app/docs/self-hosting) walks you through it.
 
 <details>
 <summary><b>How the site stays fast</b></summary>
@@ -146,15 +194,11 @@ Open [localhost:3000](http://localhost:3000). It runs without any setup. Sign in
 
 ## Contributing
 
-Found a bug, have an idea, or made something you are proud of? Come in.
+Bugs, ideas and new pieces are all welcome, and so are first pull requests.
 
-1. **Say hello first** for anything bigger than a small fix. [Open an issue](https://github.com/PRODHOSH/quarry-ui/issues/new/choose) so nobody spends a weekend on the wrong thing.
-2. **Fork and branch.** `npm install`, then `npm run dev`.
-3. **Build it.** One file in `registry/quarry`, one preview in `registry/demos`, one entry in `registry.json`, one line in `lib/kinds.ts`.
-4. **Check it.** `npm run typecheck`, `npm run lint` and `npm run build`. Then try it on a phone, with only the keyboard, and with reduced motion turned on.
-5. **Open the pull request** with a short recording. It is the fastest way to a review.
-
-The one question we ask of a new component: would someone send it to a friend? The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go through [SECURITY.md](SECURITY.md), not a public issue.
+- **Something broken, or an idea?** [Tell us](https://github.com/PRODHOSH/quarry-ui/issues/new/choose). The forms take a minute.
+- **Want to build?** [CONTRIBUTING.md](CONTRIBUTING.md) takes you from a fork to a finished piece. `npm run check` tells you what is missing and how to fix it.
+- **Found a security problem?** Please [tell us in private](SECURITY.md).
 
 ### The people behind it
 
