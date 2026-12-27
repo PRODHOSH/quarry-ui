@@ -1,6 +1,6 @@
 import { getDesignIndex } from "@/lib/design";
 import { DOC_GROUPS, getDocs } from "@/lib/docs";
-import { getGroups } from "@/lib/registry";
+import { getGroups, getPurposes } from "@/lib/registry";
 import type { NavSection } from "@/lib/nav-types";
 
 /** Everything the top bar, the sidebar and the search need, built once on the server. */
@@ -12,7 +12,7 @@ export function getNav(): NavSection[] {
   const docs = getDocs();
 
   return [
-    { id: "components", title: "Components", one: "Component", all: "All components", groups: [{ title: "Sections", items: items("sections", "components") }, { title: "Elements", items: items("elements", "components") }] },
+    { id: "components", title: "Components", one: "Component", all: "All components", groups: getPurposes().map((p) => ({ title: p.title, items: p.items.map((i) => ({ title: i.title, href: `/components/${i.name}`, thumb: i.name })) })) },
     { id: "templates", title: "Templates", one: "Template", all: "All templates", groups: [{ title: "", items: items("templates", "templates") }] },
     { id: "backgrounds", title: "Backgrounds", one: "Background", all: "All backgrounds", groups: [{ title: "", items: items("backgrounds", "backgrounds") }] },
     { id: "loaders", title: "Loaders", one: "Loader", all: "All loaders", groups: [{ title: "", items: items("loaders", "loaders") }] },

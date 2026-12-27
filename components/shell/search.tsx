@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 const SearchContext = createContext<{ openSearch: () => void }>({ openSearch: () => {} });
 export const useSearch = () => useContext(SearchContext);
 
-type Hit = NavItem & { kind: string };
+type Hit = NavItem & { kind: string; words: string };
 /** Shown before anything is typed. */
-const START = ["/backgrounds/liquid-chrome", "/components/lantern-footer", "/templates/corvelle", "/backgrounds/alpine-chapel", "/components/whale-footer", "/design/linear", "/docs/installation"];
+const START = ["/components/night-watch-hero", "/components/hour-fan-hero", "/backgrounds/liquid-chrome", "/components/lantern-footer", "/templates/corvelle", "/design/linear", "/docs/installation"];
 
 /** One search for the whole site. Opens with the button in the top bar, with ⌘K or Ctrl K, or with a slash. */
 export function SearchProvider({ nav, children }: { nav: NavSection[]; children: ReactNode }) {
@@ -22,14 +22,14 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
 
-  const all = useMemo<Hit[]>(() => nav.flatMap((s) => s.groups.flatMap((g) => g.items.map((i) => ({ ...i, kind: s.one })))), [nav]);
+  const all = useMemo<Hit[]>(() => nav.flatMap((s) => s.groups.flatMap((g) => g.items.map((i) => ({ ...i, kind: s.id === "components" ? g.title : s.one, words: `${i.title} ${s.one} ${s.title} ${g.title}`.toLowerCase() })))), [nav]);
   const hits = useMemo(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return START.map((h) => all.find((i) => i.href === h)).filter((i): i is Hit => !!i);
     return all
       .map((i) => {
-        const title = i.title.toLowerCase(), text = `${title} ${i.kind.toLowerCase()}`;
-        if (!words.every((w) => text.includes(w))) return null;
+        const title = i.title.toLowerCase();
+        if (!words.every((w) => i.words.includes(w))) return null;
         return { i, rank: title.startsWith(words[0]) ? 0 : title.includes(words[0]) ? 1 : 2 };
       })
       .filter((x) => x !== null)

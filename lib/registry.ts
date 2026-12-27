@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import registry from "@/registry.json";
+import { byPurpose } from "@/lib/purposes";
 import { GROUPS, type GroupId, type RegistryItem } from "@/lib/registry-types";
 
 const items = registry.items as RegistryItem[];
@@ -20,9 +21,16 @@ export function getGroups() {
   }));
 }
 
+/** Every section and element, sorted by what it is for. */
+export const getPurposes = () => byPurpose(items.filter((i) => ownerOf(i) === "components"));
+
+/** The purpose a component belongs to, with its neighbours of the same kind. */
+export const getPurpose = (name: string) => getPurposes().find((p) => p.items.some((i) => i.name === name));
+
 /** Items in the order they appear in the sidebar, used for previous / next links. */
 export function getOrderedItems(): RegistryItem[] {
-  return getGroups().flatMap((group) => group.items);
+  const rest = getGroups().filter((g) => g.id !== "sections" && g.id !== "elements");
+  return [...getPurposes(), ...rest].flatMap((group) => group.items);
 }
 
 export type Owner = "components" | "templates" | "backgrounds" | "loaders";

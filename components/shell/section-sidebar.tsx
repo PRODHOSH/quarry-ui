@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/design/brand-logo";
 import type { NavSection } from "@/lib/nav-types";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ export function SectionLinks({ section, onPick }: { section: NavSection; onPick?
   const q = query.trim().toLowerCase();
   const total = section.groups.reduce((n, g) => n + g.items.length, 0);
   const groups = section.groups.map((g) => ({ ...g, items: g.items.filter((i) => !q || i.title.toLowerCase().includes(q)) })).filter((g) => g.items.length);
+  const folds = total > 20 && section.groups.length > 1;
   const link = (active: boolean) =>
     cn("flex items-center gap-2.5 rounded-md px-3 py-1.5 text-sm transition-colors max-lg:py-2", active ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:text-foreground");
 
@@ -35,9 +37,8 @@ export function SectionLinks({ section, onPick }: { section: NavSection; onPick?
           <span className="text-xs tabular-nums text-muted-foreground">{total}</span>
         </Link>
       )}
-      {groups.map((g, i) => (
-        <div key={g.title || i} className={cn(g.title ? "mt-6 first:mt-0" : "mt-1")}>
-          {g.title && <h2 className="mb-1.5 px-3 text-[0.8125rem] font-medium">{g.title}</h2>}
+      {groups.map((g, i) => {
+        const links = (
           <ul>
             {g.items.map((item) => (
               <li key={item.href}>
@@ -48,8 +49,22 @@ export function SectionLinks({ section, onPick }: { section: NavSection; onPick?
               </li>
             ))}
           </ul>
-        </div>
-      ))}
+        );
+        if (!g.title) return <div key={i} className="mt-1">{links}</div>;
+        if (!folds) return <div key={g.title} className="mt-6 first:mt-0"><h2 className="mb-1.5 px-3 text-[0.8125rem] font-medium">{g.title}</h2>{links}</div>;
+        const here = g.items.some((item) => item.href === pathname);
+        // Long lists fold. The group you are in is open, and so is every match while you filter.
+        return (
+          <details key={`${g.title}${here}${!!q}`} open={here || !!q} className="group/fold mt-0.5">
+            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent/60 max-lg:py-2 [&::-webkit-details-marker]:hidden">
+              <span className="flex-1">{g.title}</span>
+              <span className="text-xs font-normal tabular-nums text-muted-foreground group-open/fold:hidden">{g.items.length}</span>
+              <ChevronDown aria-hidden className="size-3.5 text-muted-foreground transition-transform group-open/fold:rotate-180" />
+            </summary>
+            <div className="mb-3 ml-3 mt-0.5 border-l pl-1">{links}</div>
+          </details>
+        );
+      })}
       {groups.length === 0 && <p className="px-3 text-sm text-muted-foreground">Nothing matches “{query}”.</p>}
     </>
   );

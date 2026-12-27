@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ComponentCard } from "@/components/site/component-card";
 import { CodeBlock } from "@/components/site/code-block";
 import { InstallCommand } from "@/components/site/install-command";
 import { LivePreview } from "@/components/site/live-preview";
@@ -8,7 +9,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { PreviewStage } from "@/components/site/preview-stage";
 import { BookmarkButton } from "@/components/auth/bookmark-button";
 import { PromptMenu } from "@/components/site/prompt-menu";
-import { getFiles, getItem, getNeighbours, getSource, ownerOf, type Owner } from "@/lib/registry";
+import { getFiles, getItem, getNeighbours, getPurpose, getSource, ownerOf, type Owner } from "@/lib/registry";
 import { THEMES, themeCss } from "@/lib/themes";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -32,14 +33,34 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
   const isTemplate = item.categories[0] === "templates";
   const files = isTemplate ? getFiles(item) : [];
   const theme = item.meta.theme ? THEMES[item.meta.theme] : undefined;
+  const purpose = owner === "components" ? getPurpose(item.name) : undefined;
+  const place = purpose ? purpose.items.findIndex((i) => i.name === item.name) : 0;
+  // The next few of the same kind, going round to the start.
+  const alike = purpose ? Array.from({ length: Math.min(3, purpose.items.length - 1) }, (_, i) => purpose.items[(place + i + 1) % purpose.items.length]) : [];
   const packages = [...item.dependencies, "clsx", "tailwind-merge"];
+
+  const code = (text: string) => <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{text}</code>;
+  const adds = (
+    <p className="text-sm text-muted-foreground">
+      The command adds {code(isTemplate ? item.name : `${item.name}.tsx`)} to your project and installs{" "}
+      {packages.map((pkg, i) => <span key={pkg}>{code(pkg)}{i < packages.length - 2 ? ", " : i === packages.length - 2 ? " and " : ""}</span>)}.
+      {isTemplate ? " Prefer to copy by hand? Every file is below." : " Prefer to copy by hand? The full source is below."}
+    </p>
+  );
 
   return (
     <article className="mx-auto max-w-[72rem] space-y-12">
-      <PageHeader title={item.title} text={item.description}>
+      <div className="space-y-6">
+      <PageHeader
+        title={item.title}
+        text={item.description}
+        before={purpose && <Link href={`/components#${purpose.id}`} className="mb-3 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">{purpose.title}</Link>}
+      >
         <BookmarkButton kind={owner} slug={item.name} variant="pill" />
         <PromptMenu item={item} />
       </PageHeader>
+      <InstallCommand name={item.name} />
+      </div>
 
       {isTemplate ? (
         <div className="space-y-3">
@@ -55,21 +76,6 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
         <PreviewStage name={item.name} stage={item.meta.stage} theme={item.meta.theme} wide={item.meta.wide} />
       )}
 
-      <Section title="Installation">
-        <InstallCommand name={item.name} />
-        <p className="text-sm text-muted-foreground">
-          Adds <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{item.name}.tsx</code> to
-          your components folder and installs{" "}
-          {packages.map((pkg, i) => (
-            <span key={pkg}>
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{pkg}</code>
-              {i < packages.length - 2 ? ", " : i === packages.length - 2 ? " and " : ""}
-            </span>
-          ))}
-          . Prefer to copy by hand? The full source is below.
-        </p>
-      </Section>
-
       {isTemplate ? (
         <>
           <Section title="Routes">
@@ -84,6 +90,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
           </Section>
           <Section title="What you get">
             <p className="whitespace-pre-line text-sm text-muted-foreground">{item.docs}</p>
+            {adds}
           </Section>
           <Section title={`Files (${files.length})`}>
             <div className="space-y-2">
@@ -105,6 +112,7 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
         <>
           <Section title="Usage">
             <CodeBlock code={item.docs} title="example.tsx" />
+            {adds}
           </Section>
 
           <Section title="Source">
@@ -130,6 +138,15 @@ export async function ItemView({ slug, kind }: { slug: string; kind: Owner }) {
           </div>
           <CodeBlock code={themeCss(theme.id)} lang="css" title="globals.css" />
         </Section>
+      )}
+
+      {alike.length > 1 && purpose && (
+        <section aria-label={`More in ${purpose.title}`} className="border-t pt-8">
+          <h2 className="mb-5 text-xl font-medium tracking-tight">More in {purpose.title.toLowerCase()}</h2>
+          <ul className="grid gap-x-5 gap-y-6 sm:grid-cols-3">
+            {alike.map((i) => <li key={i.name}><ComponentCard name={i.name} title={i.title} stage={i.meta.stage} theme={i.meta.theme} /></li>)}
+          </ul>
+        </section>
       )}
 
       <nav aria-label={`More ${owner}`} className="flex justify-between gap-6 border-t pt-6 text-sm">

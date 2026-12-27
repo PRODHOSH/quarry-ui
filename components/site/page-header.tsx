@@ -20,7 +20,7 @@ export function GroupHeading({ id, title, text, aside }: { id?: string; title: s
   return (
     <div className="mb-5 flex items-end justify-between gap-6">
       <div>
-        <h2 id={id} className="scroll-mt-24 text-xl font-medium tracking-[-0.01em]">{title}</h2>
+        <h2 id={id} className="scroll-mt-32 text-xl font-medium tracking-[-0.01em]">{title}</h2>
         {text && <p className="mt-1 text-sm text-muted-foreground">{text}</p>}
       </div>
       {aside && <div className="shrink-0 text-sm tabular-nums text-muted-foreground">{aside}</div>}
