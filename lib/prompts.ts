@@ -93,7 +93,15 @@ Notes
 
 const templatePrompt = ({ item }: Context) => {
   const files = item.files.map((f) => `- ${f.target ?? f.path}`).join("\n");
-  return `Add the "${item.title}" app template from Quarry UI to this Next.js project.
+  const film = item.meta.tags?.includes("Scroll film");
+  const theme = film ? "The template brings its own colours and fonts, so leave the theme alone. Start" : "Make sure the theme has the tokens the template uses (destructive and chart-1 to chart-5 besides the usual ones). Then start";
+  const state = film
+    ? `To host the pictures yourself, download every file listed in lib/${item.name}/assets.ts from the address there into public/films/${item.name}, then set ASSETS to "/films/${item.name}".\n- If you edit the film, keep its reduced motion and no-WebGL fallbacks.`
+    : "Everything runs on local state. Replace the state in the store file under lib/ with calls to your own API.\n- Do not rename the route folder, the template builds its links from it.";
+  // The first paragraph of the docs repeats the steps. For a website, the rest says where everything lives.
+  const notes = film ? item.docs.split("\n\n").slice(1).join("\n- ") : item.docs.split("\n").slice(-1)[0];
+  const packages = `${item.dependencies.join(", ")}${film ? " (and @types/three for development)" : ""}`;
+  return `Add the "${item.title}" ${film ? "website" : "app"} template from Quarry UI to this Next.js project.
 
 ${item.description}
 
@@ -101,17 +109,16 @@ Steps
 1. Confirm this is a Next.js project using the App Router, Tailwind CSS and shadcn/ui. If there is no components.json, run \`npx shadcn@latest init\` first.
 2. Install the template with the shadcn CLI:
    npx shadcn@latest add ${registryUrl(item.name)}
-   It installs ${item.files.length} files and the packages ${item.dependencies.join(", ")}. If the CLI cannot run, fetch ${registryUrl(item.name)} and create each file at its "target" path with the content in the JSON.
+   It installs ${item.files.length} files and the packages ${packages}. If the CLI cannot run, fetch ${registryUrl(item.name)} and create each file at its "target" path with the content in the JSON.
 3. These files are created:
 
 ${files}
 
-4. Make sure the theme has the tokens the template uses (destructive and chart-1 to chart-5 besides the usual ones). Then start the dev server and open ${item.meta.route ?? ""}.
+4. ${theme} the dev server and open ${item.meta.route ?? ""}.
 
 Notes
-- ${item.docs.split("\n").slice(-1)[0]}
-- Everything runs on local state. Replace the state in the store file under lib/ with calls to your own API.
-- Do not rename the route folder, the template builds its links from it.
+- ${notes}
+- ${state}
 - When finished, run a type check and tell me which files were added.`;
 };
 

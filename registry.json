@@ -4035,7 +4035,7 @@
       "name": "field-day",
       "type": "registry:block",
       "title": "Field Day Flowers",
-      "description": "A cinematic scroll site for a florist. You fly at stem height through ten thousand swaying flowers while giant words grow out of the field, the light goes from six in the morning to noon, and then the stems fly up and land in a bouquet. Then a bunch you build stem by stem, Friday flowers, care and ordering.",
+      "description": "A cinematic scroll site for a florist. You fly at stem height through thousands of swaying flowers while giant words grow out of the field, the light goes from six in the morning to noon, and then the stems fly up and land in a bouquet. Then a bunch you build stem by stem, Friday flowers, care and ordering.",
       "categories": [
         "templates"
       ],
@@ -4116,7 +4116,7 @@
           "target": "app/field-day/page.tsx"
         }
       ],
-      "docs": "Installs a full site at app/field-day. Run your dev server, open /field-day and scroll.\n\nThe field, the giant words and the flying bouquet are in components/field-day/meadow.ts. When each word stands and how the light changes is at the top of components/field-day/film.ts. Every stem is one cell of flowers.webp, and its name and price are in lib/field-day/data.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/field-day and change the path in lib/field-day/assets.ts.",
+      "docs": "Installs a full site at app/field-day. Run your dev server, open /field-day and scroll.\n\nThe field, the giant words and the flying bouquet are in components/field-day/meadow.ts. The words, when each one stands and how the light changes are at the top of components/field-day/film.ts. Every stem is one cell of flowers.webp, and its name and price are in lib/field-day/data.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/field-day and change the path in lib/field-day/assets.ts.",
       "meta": {
         "stage": "fill",
         "preview": "/preview/field-day",
@@ -4222,7 +4222,7 @@
           "target": "app/tickle/page.tsx"
         }
       ],
-      "docs": "Installs a full site at app/tickle. Run your dev server, open /tickle and scroll.\n\nThe can and its printed label are drawn in components/tickle/can.ts, so a new flavour only needs colours and a name in lib/tickle/data.ts. The drink, bubbles and fruit are in components/tickle/soda.ts, and the timing is in components/tickle/film.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/tickle and change the path in lib/tickle/assets.ts.",
+      "docs": "Installs a full site at app/tickle. Run your dev server, open /tickle and scroll.\n\nTo change a flavour, edit its name and colours in lib/tickle/data.ts, which also prints the can, then its giant word in WORDS at the top of components/tickle/film.ts. The fruit is one row of fruit.webp per flavour. The can is in components/tickle/can.ts, the drink and bubbles are in components/tickle/soda.ts, and the timing is in components/tickle/film.ts. The order form only shows a message, so connect it to your own shop.\n\nPictures load from the Quarry site until you copy them into public/films/tickle and change the path in lib/tickle/assets.ts.",
       "meta": {
         "stage": "fill",
         "preview": "/preview/tickle",

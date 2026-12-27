@@ -60,11 +60,11 @@ function Nav() {
   );
 }
 
-/** The big words stand in the field itself, so here they are only for screen readers. */
+/** The big words stand in the field itself, so here they are for screen readers, and for browsers that cannot show the film. */
 function Words() {
   return (
     <div className="absolute inset-0 text-[var(--leaf)]">
-      <h1 id="top" className="sr-only">Good things grow here</h1>
+      <h1 id="top" className={cn(display, "sr-only text-[clamp(3.4rem,11vw,11rem)] leading-[0.92] text-[var(--berry)] group-data-[film=failed]/film:not-sr-only group-data-[film=failed]/film:absolute group-data-[film=failed]/film:inset-x-5 group-data-[film=failed]/film:top-[18%] group-data-[film=failed]/film:text-center")}>Good things grow here</h1>
       <p className="sr-only">Cut at six, yours by noon. Flowers from our own field, on your table the same day.</p>
       <div data-beat="0.80,0.88" className="absolute inset-0">
         <div className="absolute inset-x-5 bottom-8 md:inset-x-10 md:bottom-auto md:top-1/2 md:-translate-y-1/2">

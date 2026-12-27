@@ -56,7 +56,8 @@ export function Film({ mount, poster, posterClassName, screens = 9, className, c
 
   return (
     <section ref={track} className={cn("relative", className)} style={{ height: state === "failed" ? "100svh" : `${screens * 100}svh` }}>
-      <div ref={screen} className="sticky top-0 h-svh w-full overflow-hidden">
+      {/* Until the film runs, only the opening words show. Their beat starts below zero, all the others wait. */}
+      <div ref={screen} data-film={state} className={cn("group/film sticky top-0 h-svh w-full overflow-hidden", state !== "ready" && "[&_[data-beat]:not([data-beat^='-'])]:invisible")}>
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={poster} alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover", posterClassName)} />
