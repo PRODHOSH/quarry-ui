@@ -19,14 +19,15 @@ const never = () => () => {};
 /** The same wobble for the same day, so the pen marks do not jump about. */
 const wobble = (day: string, n: number) => {
   const s = Math.sin(at(day) / DAY * 12.9898 + n * 78.233) * 43758.5453;
-  return s - Math.floor(s) - 0.5;
+  // Rounded, because servers and browsers disagree on the last few digits of a sine.
+  return Math.round((s - Math.floor(s) - 0.5) * 1e4) / 1e4;
 };
 
 /** A quick circle drawn by hand: it starts loose, goes round once and overshoots. */
 function ring(day: string) {
   const w = (n: number) => wobble(day, n), points = Array.from({ length: 15 }, (_, i) => {
     const a = -2.2 + (i / 14) * 7.1 + w(1) * 0.5, r = 1 + i * 0.008 + w(i + 2) * 0.07;
-    return [50 + Math.cos(a) * 41 * r, 50 + Math.sin(a) * 37 * r];
+    return [50 + Math.cos(a) * 41 * r, 50 + Math.sin(a) * 37 * r].map((v) => Math.round(v * 100) / 100);
   });
   return points.slice(1, -1).reduce((d, p, i) => {
     const q = points[i + 2];
