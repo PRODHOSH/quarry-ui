@@ -62,7 +62,7 @@ There is no package to keep up to date. If you want the lamp to be green, open t
 
 | | | |
 |---|---:|---|
-| [**Components**](https://quarry-ui.vercel.app/components) | 43 | [Heroes](https://quarry-ui.vercel.app/components/heroes), [type](https://quarry-ui.vercel.app/components/type), [navigation](https://quarry-ui.vercel.app/components/navigation), [cards](https://quarry-ui.vercel.app/components/cards), [footers](https://quarry-ui.vercel.app/components/footers), [404 pages](https://quarry-ui.vercel.app/components/not-found) and more |
+| [**Components**](https://quarry-ui.vercel.app/components) | 51 | [Heroes](https://quarry-ui.vercel.app/components/heroes), [type](https://quarry-ui.vercel.app/components/type), [navigation](https://quarry-ui.vercel.app/components/navigation), [cards](https://quarry-ui.vercel.app/components/cards), [footers](https://quarry-ui.vercel.app/components/footers), [404 pages](https://quarry-ui.vercel.app/components/not-found) and more |
 | [**Templates**](https://quarry-ui.vercel.app/templates) | 11 | Seven websites that play a 3D film as you scroll, and four working apps |
 | [**Backgrounds**](https://quarry-ui.vercel.app/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe, clouds pouring over a ridge |
 | [**Loaders**](https://quarry-ui.vercel.app/loaders) | 18 | Small things to watch while something loads |

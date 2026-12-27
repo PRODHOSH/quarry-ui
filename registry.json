@@ -454,6 +454,202 @@
       }
     },
     {
+      "name": "kolam-mark",
+      "type": "registry:component",
+      "title": "Kolam Mark",
+      "description": "An avatar for people without a photo. Every name is drawn as a kolam, one line weaving round a grid of dots, and the same name always gives the same one.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/kolam-mark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { KolamMark } from \"@/components/kolam-mark\"\n\n<KolamMark name=\"Meera Krishnan\" />\n\n<KolamMark name={team.id} size={7} draw=\"appear\" className=\"w-40 rounded-2xl\" />",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight"
+      }
+    },
+    {
+      "name": "shy-button",
+      "type": "registry:component",
+      "title": "Shy Button",
+      "description": "A submit button that watches your form. It looks at the field you missed and sidesteps the mouse twice, then takes you there. When everything is filled in it holds still and smiles.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/shy-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ShyButton } from \"@/components/shy-button\"\n\n<form action={join}>\n  <label>Your email <input name=\"email\" type=\"email\" required /></label>\n  <ShyButton>Join</ShyButton>\n</form>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight"
+      }
+    },
+    {
+      "name": "device-shift",
+      "type": "registry:component",
+      "title": "Device Shift",
+      "description": "One device that turns from a phone into a tablet into a laptop with your real page running inside, so people can watch it rearrange itself.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/device-shift.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { DeviceShift } from \"@/components/device-shift\"\n\n<DeviceShift src=\"https://yoursite.com\" title=\"My site\" />\n\n// or your own page, where @3xl: follows the device\n<DeviceShift>\n  <div className=\"grid h-full @3xl:grid-cols-2\">…</div>\n</DeviceShift>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "tape-measure",
+      "type": "registry:component",
+      "title": "Tape Measure",
+      "description": "A number slider you pull out of its case. The blade locks where you let go, droops if you pull too far, and whips back in when you press the button.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/tape-measure.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { TapeMeasure } from \"@/components/tape-measure\"\n\n<TapeMeasure\n  label=\"Width of the shelf\"\n  name=\"width\"\n  max={200}\n  major={10}\n  defaultValue={120}\n  format={(cm) => `${cm} cm`}\n  onChange={setWidth}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "lock-code",
+      "type": "registry:component",
+      "title": "Lock Code",
+      "description": "A field for one-time codes that is a brass combination lock. The wheels roll as people type or paste, the right code springs it open and a wrong one makes it rattle.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/lock-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LockCode } from \"@/components/lock-code\"\n\n<LockCode\n  length={6}\n  label=\"Code from your email\"\n  onComplete={async (code) => {\n    const { ok } = await verify(code)\n    return ok\n  }}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight"
+      }
+    },
+    {
+      "name": "paper-shredder",
+      "type": "registry:component",
+      "title": "Paper Shredder",
+      "description": "Wrap any card and delete it properly. A small shredder clamps on, pulls the real thing through and drops it in strips, then the list closes up.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/paper-shredder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PaperShredder } from \"@/components/paper-shredder\"\n\n<PaperShredder gone={deleting === note.id} onGone={() => remove(note.id)}>\n  <NoteCard {...note} />\n</PaperShredder>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight"
+      }
+    },
+    {
+      "name": "wall-calendar",
+      "type": "registry:component",
+      "title": "Wall Calendar",
+      "description": "A date picker that hangs on the wall. Months flip up over the rings, your days are circled in pen and a marker runs through the nights between.",
+      "categories": [
+        "elements"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/wall-calendar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { WallCalendar } from \"@/components/wall-calendar\"\n\n<WallCalendar\n  min=\"2027-01-04\"\n  pictures={[\"/january.jpg\", \"/february.jpg\"]}\n  isOff={(day) => booked.includes(day)}\n  onChange={({ from, to }) => setStay({ from, to })}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "ridge-clock",
+      "type": "registry:component",
+      "title": "Ridge Clock",
+      "description": "A clock behind a mountain. The peak is the colon, and the sky is lit for the hour it really is. Drag across it to run through the day, or give it a date and it counts down.",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/ridge-clock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { RidgeClock } from \"@/components/ridge-clock\"\n\n<RidgeClock zone=\"Asia/Tokyo\" className=\"h-[80svh]\" />\n\n// a countdown\n<RidgeClock until=\"2027-04-02T09:00:00Z\" className=\"h-svh\">\n  <h1 className=\"p-8 text-xl\">Opening on the second of April</h1>\n</RidgeClock>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",

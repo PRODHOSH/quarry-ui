@@ -10,8 +10,8 @@ import { getDesignCards } from "@/lib/design";
 import { getItem, getItems, getKinds, ownerOf } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
-const NEW = ["map-menu", "zip-reveal", "sticker-sheet", "pull-cord", "letter-form"];
-const FAVOURITES = ["record-crate", "balloon-type", "not-found-stone", "night-watch-hero", "clothesline", "receipt-builder"];
+const NEW = ["lock-code", "ridge-clock", "wall-calendar", "paper-shredder", "tape-measure"];
+const FAVOURITES = ["record-crate", "map-menu", "not-found-stone", "zip-reveal", "clothesline", "sticker-sheet"];
 const TEMPLATES: [string, string][] = [["corvelle", "Night train, scroll film"], ["ondee", "Hair salon, scroll film"], ["tizzone", "Pizzeria, scroll film"], ["aperta", "Clinic, scroll film"]];
 const WALL = ["alpine-chapel", "dark-bouquet", "blossom-lake", "steel-ribbon", "petal-light", "firefly-valley"];
 const LOADERS = ["newtons-cradle", "helix-loader", "morphing-shapes", "cardio-loader", "metronome-loader", "grid-matrix"];
@@ -40,7 +40,7 @@ export function HomeDashboard() {
       <HomeHero />
       <SavedStrip items={all.map((i) => ({ name: i.name, title: i.title, kind: ownerOf(i), stage: i.meta.stage }))} />
 
-      <Row title="New and noteworthy" text="Eighteen new pieces. Each one behaves like the real thing" href="/components" link={`All ${count("components")} components`}>
+      <Row title="New and noteworthy" text="Eight new pieces for jobs every site has, like picking a date or typing a code" href="/components" link={`All ${count("components")} components`}>
         <ul className="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {pick(NEW).map((item, i) => (
             <li key={item.name} className={cn(i === 0 && "sm:col-span-2 sm:row-span-2")}>
