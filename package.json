@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/make-media.mjs && shadcn build && next build && node scripts/make-images.mjs && node scripts/make-edge.mjs",
+    "build": "node scripts/make-media.mjs && shadcn build && next build && node scripts/make-images.mjs && node scripts/make-seo.mjs && node scripts/make-og.mjs && node scripts/make-edge.mjs",
     "start": "wrangler dev",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && tsc -p worker",
@@ -13,7 +13,9 @@
     "media": "node scripts/make-media.mjs",
     "check": "node scripts/check.mjs",
     "dev:api": "wrangler dev --port 8787",
-    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+    "deploy": "npm run build && npm run check:seo && wrangler d1 migrations apply DB --remote && wrangler deploy && npm run indexnow",
+    "check:seo": "node scripts/check-seo.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
@@ -25,7 +27,7 @@
     "gsap": "^3.15.1",
     "lucide-react": "^1.49.0",
     "matter-js": "^0.20.0",
-    "next": "16.3.8",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-github-calendar": "^5.0.9",
@@ -42,7 +44,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.188.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.5.3",
     "shadcn": "^4.21.4",
     "sharp": "^0.35.6",
     "tailwindcss": "^4",
