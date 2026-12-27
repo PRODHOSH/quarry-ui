@@ -1,60 +1,45 @@
-name: Bug report
-description: Something is broken, looks wrong, or will not install
-title: "[Bug]: "
+name: Something is broken
+description: It looks wrong, acts strangely or will not install
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: |
-        Thanks for taking the time. A clear report gets fixed faster. If this is a security problem, please do not post it here. See [SECURITY.md](https://github.com/PRODHOSH/quarry-ui/blob/main/SECURITY.md).
+      value: Sorry about that, and thanks for telling us. The first two answers are usually all we need.
   - type: input
-    id: component
+    id: where
     attributes:
-      label: Which component or template?
-      placeholder: e.g. pull-cord
+      label: Where is it?
+      description: The name of the piece, or a link to the page.
+      placeholder: pull-cord
     validations:
       required: true
   - type: textarea
-    id: what-happened
+    id: what
     attributes:
-      label: What happened?
-      description: Tell us what you saw and what you expected to see instead.
-    validations:
-      required: true
-  - type: textarea
-    id: repro
-    attributes:
-      label: How can we reproduce it?
-      description: Steps, a link to the page on the site, or a small repo or CodeSandbox.
+      label: What happened, and what did you expect?
+      description: A screenshot or a recording says a lot. You can drag one in here.
       placeholder: |
-        1. Go to /components/...
-        2. Click ...
-        3. See ...
+        I pulled the cord twice quickly and the light stayed off.
+        I expected it to come back on.
     validations:
       required: true
   - type: dropdown
-    id: where
+    id: place
     attributes:
-      label: Where did it happen?
+      label: Where did you see it?
       options:
-        - On the Quarry UI website
-        - After installing into my own project
-        - Both
+        - On the Quarry website
+        - In my own project
+        - In both
     validations:
       required: true
   - type: input
-    id: browser
+    id: setup
     attributes:
-      label: Browser and OS
-      placeholder: e.g. Chrome 130 on macOS 15
-  - type: input
-    id: versions
-    attributes:
-      label: Framework versions
-      description: Only if it happened in your own project.
-      placeholder: e.g. Next.js 16, React 19, Tailwind 4, framer-motion 12
+      label: Browser and device
+      placeholder: Safari on an iPhone 15
   - type: textarea
-    id: extra
+    id: more
     attributes:
-      label: Screenshots, recordings or console errors
-      description: Drag and drop files here.
+      label: Anything else?
+      description: Errors from the console, or your versions of Next.js, React and Tailwind if it happened in your project.

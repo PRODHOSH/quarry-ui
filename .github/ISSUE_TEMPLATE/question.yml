@@ -1,0 +1,14 @@
+name: A question
+description: How do I, why does it, can I
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: The [troubleshooting page](https://quarry-ui.vercel.app/docs/faq) answers the usual ones. If yours isn't there, ask away. No question is too small.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+      description: If it is about your code, paste the part that matters.
+    validations:
+      required: true

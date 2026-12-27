@@ -1,28 +1,22 @@
-name: Feature request
-description: An idea for the site, the CLI flow, the prompts or the project
-title: "[Feature]: "
+name: Make something better
+description: The website, the docs, installing, or a piece we already have
 labels: ["enhancement"]
 body:
   - type: textarea
-    id: problem
+    id: hard
     attributes:
-      label: What problem are you trying to solve?
-      description: Start with the need, not the solution.
+      label: What is harder than it should be?
+      placeholder: I can't tell which pieces work without WebGL until I install one.
     validations:
       required: true
   - type: textarea
-    id: idea
+    id: better
     attributes:
-      label: What would you like to see?
-    validations:
-      required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Anything you tried or considered instead?
+      label: What would be better?
+      description: A rough idea is fine. So is "I don't know, but it annoys me".
   - type: checkboxes
     id: help
     attributes:
-      label: Can you help?
+      label: Want to do it yourself?
       options:
-        - label: I would be happy to open a pull request for this
+        - label: Yes, point me at the right file

@@ -1,29 +1,22 @@
-## What does this change?
+## What changed, and why
 
-<!-- A sentence or two. Link the issue if there is one: "Closes #123" -->
+<!-- Two sentences are plenty. "Closes #12" links the issue it solves. -->
 
-## Type of change
 
-- [ ] New component or template
-- [ ] Improvement to an existing component
-- [ ] Bug fix
-- [ ] Docs or site change
-- [ ] Something else
+## See it
 
-## Screenshots or recording
+<!-- Drag in a short recording or a screenshot. If nothing looks different, write "Nothing visual". -->
 
-<!-- Required for anything visual. Light and dark mode if you can. -->
 
-## Checklist
+## Try it
 
-- [ ] I read [CONTRIBUTING.md](../CONTRIBUTING.md)
-- [ ] Colours are theme tokens or props with good defaults
-- [ ] It accepts a `className` prop and works at phone width
-- [ ] I tried it with the keyboard, and with reduced motion turned on
-- [ ] I added or updated the entry in `registry.json`, the kind in `lib/kinds.ts` and the preview in `registry/demos/`
-- [ ] I ran `npm run registry:build` and committed the changes in `public/r/`
-- [ ] `npm run typecheck`, `npm run lint` and `npm run build` pass
+<!-- Where should we click? For example: open /components/paper-lantern and pull the string. -->
 
-## Anything reviewers should know?
 
-<!-- Tradeoffs, things you were unsure about, follow ups. -->
+## Before you send it
+
+- [ ] `npm run check`, `npm run typecheck` and `npm run lint` pass
+- [ ] I tried it at phone width, with only the keyboard, and with reduced motion on
+- [ ] The code, pictures and fonts are mine to share
+
+<!-- Not sure about something? Say so. Half finished questions are welcome, and drafts are too. -->

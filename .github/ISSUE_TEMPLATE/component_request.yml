@@ -1,42 +1,35 @@
-name: Component request
-description: Ask for a component or template we do not have yet
-title: "[Component]: "
-labels: ["component", "enhancement"]
+name: An idea for a piece
+description: A component, background, loader or template you wish existed
+labels: ["component"]
 body:
-  - type: input
-    id: name
+  - type: textarea
+    id: idea
     attributes:
-      label: What is it called?
-      placeholder: e.g. Stepper, Kanban board, Image comparison
+      label: What is it?
+      description: Tell it like you would to a friend. What do you see, and what happens when you touch it?
+      placeholder: A paper lantern on a string. You pull it down, it lights up, and it swings a little before it settles.
     validations:
       required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: Where would you use it?
+      description: The best pieces have a job. A menu, a price list, an empty page, a way to say thanks.
+      placeholder: A theme switch in the corner of a restaurant site.
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: Seen something like it?
+      description: Links and pictures help. Please link to other people's work and don't paste their code.
   - type: dropdown
-    id: type
+    id: build
     attributes:
-      label: What kind of thing is it?
+      label: Would you like to build it?
       options:
-        - Section (full width block)
-        - Element (smaller piece)
-        - Background
-        - Loader
-        - Template (whole app)
+        - Yes, I'd love to
+        - Yes, with a little help
+        - No, but please do
     validations:
       required: true
-  - type: textarea
-    id: what
-    attributes:
-      label: What should it do?
-      description: Describe how it should look and how it should move.
-    validations:
-      required: true
-  - type: textarea
-    id: references
-    attributes:
-      label: Examples that inspired you
-      description: Links or screenshots. Please only link to things, do not paste someone else's code.
-  - type: checkboxes
-    id: help
-    attributes:
-      label: Can you help?
-      options:
-        - label: I would like to build this myself
