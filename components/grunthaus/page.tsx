@@ -238,7 +238,7 @@ function Footer() {
           {LINKS.map((l) => <a key={l.href} href={l.href} className={cn("py-1.5 decoration-[3px] underline-offset-[6px] hover:underline", focus, "focus-visible:ring-white")}>{l.label}</a>)}
         </nav>
       </div>
-      <p aria-hidden className={cn(wide, "mt-8 select-none text-center text-[11.2vw] uppercase leading-[0.8] tracking-[-0.02em]")}>Grunthaus</p>
+      <p aria-hidden className={cn(wide, "mt-8 select-none text-center text-[9.7vw] uppercase leading-[0.8] tracking-[-0.02em]")}>Grunthaus</p>
     </footer>
   );
 }
