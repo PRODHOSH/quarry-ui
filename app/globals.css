@@ -379,3 +379,23 @@ html:has(.pop[open], .sheet[open]) {
     opacity: 0;
   }
 }
+
+/* The gallery: new cards glide in, a new choice fades in, and the template player changes pictures softly. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+.card-in { animation: card-in 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.wall-in { animation: fade-in 260ms ease-out; }
+.still-in { animation: fade-in 500ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .card-in, .wall-in, .still-in { animation: none; }
+}
+
+/* Small text links get a bigger area to press on touch screens, without moving anything. */
+@media (pointer: coarse) {
+  .tap, .tap > a { position: relative; }
+  a.tap::after, .tap > a::after { content: ""; position: absolute; inset: -10px -8px; }
+}
