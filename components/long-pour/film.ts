@@ -17,8 +17,8 @@ const TILES = { size: 1024, bump: 0.8, code: `
   float rough(vec2 u, float h) { return mix(.9, .13 + .1 * fbm(u * 14., 14., 3), face(u)); }` };
 const GLAZE = { size: 512, bump: 0.25, code: `float high(vec2 u) { return .5 + (fbm(u * 5., 5., 4) - .5) * .6; } vec3 tint(vec2 u, float h) { float s = smoothstep(.77, .8, noise(u * 90., 90.)); return mix(vec3(.96 + (h - .5) * .1), vec3(.45, .36, .26), s * .5); } float rough(vec2 u, float h) { return .2 + .12 * fbm(u * 9., 9., 3); }` };
 
-/** The cup in metres-ish units: rim radius, height, and the inside radius for a given height. */
-const RIM = 0.5, inside = (y: number) => 0.2 + 0.275 * Math.pow(clamp((y - 0.06) / 0.4), 0.52);
+/** The cup in metres-ish units: the inside radius of the cup for a given height. */
+const inside = (y: number) => 0.2 + 0.275 * Math.pow(clamp((y - 0.06) / 0.4), 0.52);
 
 export async function mountLongPour({ canvas, track, screen, progress }: FilmContext) {
   let wide = 1, tall = 1;

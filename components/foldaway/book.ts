@@ -112,7 +112,7 @@ export function createBook(renderer: THREE.WebGLRenderer, small: boolean, sheets
   };
 
   // Everything that stands up. A piece is glued to one page and folds along its own foot.
-  const spreads = SPREADS.map((s, n) => {
+  const spreads = SPREADS.map((s) => {
     const items: Item[] = [];
     const add = (body: THREE.Object3D, o: Omit<Item, "hold" | "fold" | "body" | "back" | "lift">) => {
       const hold = new THREE.Group(), fold = new THREE.Group();

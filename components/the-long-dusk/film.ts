@@ -94,7 +94,7 @@ const FRAG = /* glsl */ `
 export async function mountLongDusk({ canvas, track, screen, progress }: FilmContext) {
   let aspect = 1;
   const stage = createStage(canvas, { bloom: { strength: 0.22, radius: 0.75, threshold: 0.72 }, vignette: 0.34, grain: 0.025, onResize: (w, h) => { aspect = w / h; } });
-  const { renderer, scene, camera } = stage;
+  const { renderer, scene } = stage;
   let n = 0;
   const step = <T,>(p: Promise<T>) => p.then((v) => { progress(++n / 8); return v; });
   const [dawn, noon, dusk, night, room, near, roomNear] = await Promise.all([

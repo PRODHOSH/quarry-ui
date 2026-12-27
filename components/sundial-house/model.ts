@@ -109,7 +109,7 @@ export function createModel(renderer: THREE.WebGLRenderer, small: boolean, time:
   land.add("setts", box(110, 0.08, 50, 0, -0.084, 35.2));
   for (let i = 0; i < 16; i++) land.add("line", box(0.9, 0.004, 0.05, -16 + i * 2.1, -0.159, 8.35));
   // Low garden walls along the pavement.
-  for (const s of [-1, 1]) land.add("brick", box(5.6, 0.34, 0.16, s * 4.4, -0.08, 4.85)), land.add("stone", box(5.7, 0.05, 0.22, s * 4.4, 0.26, 4.85));
+  for (const s of [-1, 1]) { land.add("brick", box(5.6, 0.34, 0.16, s * 4.4, -0.08, 4.85)); land.add("stone", box(5.7, 0.05, 0.22, s * 4.4, 0.26, 4.85)); }
   // Street lamps.
   const lamps: THREE.Vector3[] = [new THREE.Vector3(-4.2, 1.72, 6.0), new THREE.Vector3(4.6, 1.72, 6.0)];
   for (const l of lamps) land.add("bronze", new THREE.CylinderGeometry(0.022, 0.035, 1.8, 10).translate(l.x, 0.82, l.z), box(0.16, 0.035, 0.16, l.x, 1.78, l.z), box(0.13, 0.02, 0.13, l.x, 1.6, l.z));

@@ -4,9 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-
-/** Full screen films use every edge of the window, so the link shrinks to a small tab there. */
-const FILMS = ["corvelle", "tizzone", "mintwell", "ondee", "aperta", "field-day", "tickle"];
+import { FILMS } from "@/lib/kinds";
 
 const subscribe = () => () => {};
 
@@ -15,6 +13,7 @@ export function PreviewBadge() {
   const framed = useSyncExternalStore(subscribe, () => window.self !== window.top, () => true);
   const pathname = usePathname();
   if (framed) return null;
+  // Full screen films use every edge of the window, so the link shrinks to a small tab there.
   if (FILMS.some((name) => pathname.startsWith(`/preview/${name}`))) {
     return (
       <Link href="/templates" aria-label="Back to Quarry" title="Back to Quarry" className="fixed left-0 top-1/2 z-[80] grid h-11 w-7 -translate-y-1/2 place-items-center rounded-r-lg bg-black/55 text-white/85 transition-[width,background-color] duration-200 hover:w-10 hover:bg-black/80">

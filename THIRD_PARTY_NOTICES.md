@@ -48,7 +48,7 @@ The templates install [three.js](https://threejs.org) (MIT) and [GSAP](https://g
 
 ## Fonts
 
-The Google Fonts files in `app/fonts/`, among them Bagel Fat One, Caprasimo, Shrikhand, Rozha One, Unbounded, Gabarito and
-Reenie Beanie, are used by the site and the previews only and are released under the
+The Google Fonts files in `app/fonts/`, among them Bagel Fat One, Caprasimo, Shrikhand, Rozha One, Unbounded, Gabarito,
+Reenie Beanie, Climate Crisis, Ultra and Bricolage Grotesque, are used by the site and the previews only and are released under the
 [SIL Open Font License 1.1](https://openfontlicense.org). They are kept here so a build never has to download them.
 Components never bundle a font. They use the one your page already has.

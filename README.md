@@ -115,7 +115,7 @@ There is no package to keep up to date. Want a green lamp? Open the file and mak
 | | | |
 |---|---:|---|
 | [**Components**](https://quarry-ui.vercel.app/components) | 51 | Heroes, type, menus, cards, scroll stories, forms, footers and 404 pages |
-| [**Templates**](https://quarry-ui.vercel.app/templates) | 11 | Seven websites that play a 3D film as you scroll, and four working apps |
+| [**Templates**](https://quarry-ui.vercel.app/templates) | 24 | Twenty websites that play a 3D film as you scroll, and four working apps |
 | [**Backgrounds**](https://quarry-ui.vercel.app/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe |
 | [**Loaders**](https://quarry-ui.vercel.app/loaders) | 18 | Small things to watch while something loads |
 | [**Design systems**](https://quarry-ui.vercel.app/design) | 78 | How well known brands use colour, type and space, written for AI tools to follow |
@@ -127,13 +127,13 @@ We used to have more. In December 2026 we removed 91 components you could find a
 ## Whole websites
 
 <p align="center">
-  <a href="https://quarry-ui.vercel.app/templates"><img alt="Seven scroll website templates: Corvelle, Tizzone, Mintwell, Ondée, Aperta, Field Day and Tickle" src=".github/assets/scroll-sites.jpg" width="100%"></a>
+  <a href="https://quarry-ui.vercel.app/templates"><img alt="Twelve of the twenty scroll websites, among them a café, a hotel, a gym, a student portfolio and a machine shop" src=".github/assets/scroll-sites.jpg" width="100%"></a>
 </p>
 
-A night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand. Each has a menu, prices and a form, and opens with a 3D film you play by scrolling. The four apps are an AI chat, a file manager, a learning platform and Abyss, an underwater chat.
+A café, a hotel, a pizzeria, a night train, trips, a gym, a salon, a dentist, an eye clinic, a fashion house, a florist, a soda, homes, an interior studio, a machine shop, a startup, an event company, a coaching class, a photographer and a student. Each has a menu, real sections and a form, and opens with a 3D film you play by scrolling. The four apps are an AI chat, a file manager, a learning platform and Abyss, an underwater chat.
 
 ```bash
-npx shadcn@latest add @quarry/tickle
+npx shadcn@latest add @quarry/long-pour
 ```
 
 ## Ask your AI tool

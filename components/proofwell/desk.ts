@@ -123,7 +123,7 @@ export function createDesk(renderer: THREE.WebGLRenderer, small: boolean) {
   const label = document.createElement("canvas");
   label.width = 1024; label.height = 64;
   const x = label.getContext("2d")!;
-  x.fillStyle = "#1b1a17"; x.font = `900 46px ${getComputedStyle(document.body).getPropertyValue("--font-londrina") || "sans-serif"}`; x.textBaseline = "middle"; x.fillText("PROOFWELL   SLOW   HB", 20, 34);
+  x.fillStyle = "#1b1a17"; x.font = `900 46px ${getComputedStyle(document.querySelector("[data-site]") ?? document.body).getPropertyValue("--font-londrina") || "sans-serif"}`; x.textBaseline = "middle"; x.fillText("PROOFWELL   SLOW   HB", 20, 34);
   const stamp = new THREE.CanvasTexture(label);
   stamp.colorSpace = THREE.SRGBColorSpace; stamp.anisotropy = 8;
   const print = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.12), new THREE.MeshStandardMaterial({ map: stamp, transparent: true, roughness: 0.4 }));

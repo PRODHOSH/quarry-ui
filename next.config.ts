@@ -13,14 +13,15 @@ const nextConfig: NextConfig = {
   async headers() {
     // Installed film templates and the picture backgrounds, footers and heroes load their pictures from here until they are self hosted, so other sites may read them.
     const shared = ["/films/:path*", "/backgrounds/:path*", "/footers/:path*", "/heroes/:path*"].map((source) => ({ source, headers: [...longCache, { key: "Access-Control-Allow-Origin", value: "*" }] }));
-    return [...shared, ...["/r/:path*", "/design-md/:path*", "/demo/:path*", "/brand/:path*"].map((source) => ({ source, headers: longCache })), ...["/thumbs/:path*", "/clips/:path*"].map((source) => ({ source, headers: forever }))];
+    return [...shared, ...["/r/:path*", "/design-md/:path*", "/demo/:path*", "/brand/:path*", "/video/:path*"].map((source) => ({ source, headers: longCache })), ...["/thumbs/:path*", "/clips/:path*"].map((source) => ({ source, headers: forever }))];
   },
   // Components that left the library. Old links land on the listing instead of a dead end.
   async redirects() {
     return [
       { source: `/components/:name(${retired.join("|")})`, destination: "/components", permanent: true },
       { source: "/templates", has: [{ type: "query", key: "category", value: "Application" }], destination: "/templates/apps", permanent: true },
-      { source: "/templates", has: [{ type: "query", key: "category", value: "Landing page" }], destination: "/templates/scroll-websites", permanent: true },
+      { source: "/templates", has: [{ type: "query", key: "category", value: "Landing page" }], destination: "/templates", permanent: true },
+      { source: "/templates/scroll-websites", destination: "/templates", permanent: true },
     ];
   },
 };

@@ -6,7 +6,7 @@ import { Film, type FilmContext } from "@/components/cinema/film";
 import { PhoneMenu } from "@/components/cinema/menu";
 import { usePast } from "@/components/cinema/use-past";
 import { ASSETS } from "@/lib/ines-varga/assets";
-import { DOOR, LINE, LINKS, PRINTS, START, STEP, TRAY, WORK, type Print } from "@/lib/ines-varga/data";
+import { DOOR, LINKS, PRINTS, START, STEP, TRAY, WORK, type Print } from "@/lib/ines-varga/data";
 
 /** three.js loads only when the film starts, so the words and the first picture never wait for it. */
 const mount = (ctx: FilmContext) => import("./film").then((m) => m.mountInesVarga(ctx));

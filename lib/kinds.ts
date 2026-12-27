@@ -20,7 +20,12 @@ export const KINDS: Record<"components" | "templates" | "backgrounds", Kind[]> =
     { id: "not-found", title: "404 pages", text: "For the links that lead nowhere.", names: ["not-found-stone", "not-found-poster", "not-found-dots", "not-found-ascii", "not-found-contour"] },
   ],
   templates: [
-    { id: "scroll-websites", title: "Scroll websites", text: "Whole landing pages that play a 3D film as you scroll.", names: ["corvelle", "ondee", "tizzone", "aperta", "field-day", "tickle", "mintwell"] },
+    { id: "food-and-travel", title: "Food and travel", text: "A café, a pizzeria, a hotel, a night train and trips out of a pop-up book.", names: ["long-pour", "the-long-dusk", "foldaway", "tizzone", "corvelle"] },
+    { id: "portfolios", title: "Portfolios", text: "For people who show their own work.", names: ["nila-raman", "ines-varga"] },
+    { id: "shops", title: "Fashion and shops", text: "Sites that sell one thing well.", names: ["oyane", "field-day", "tickle"] },
+    { id: "business", title: "Business and school", text: "A startup, a machine shop, an event company and a coaching class.", names: ["ninebore", "halfpast", "flockdesk", "proofwell"] },
+    { id: "homes", title: "Homes and interiors", text: "Places to live, and people who furnish them.", names: ["sundial-house", "studio-hessian"] },
+    { id: "health-and-beauty", title: "Health and beauty", text: "A gym, a salon, a dentist and an eye clinic.", names: ["grunthaus", "ondee", "aperta", "mintwell"] },
     { id: "apps", title: "Apps", text: "Screens, routes and state, ready for your own data.", names: ["abyss", "ai-chat", "file-manager", "lms"] },
   ],
   backgrounds: [
@@ -31,6 +36,9 @@ export const KINDS: Record<"components" | "templates" | "backgrounds", Kind[]> =
     { id: "dots-and-lines", title: "Dots and lines", text: "Quiet patterns that answer the pointer.", names: ["ascii-aquarium", "ascii-lagoon", "contour-shader", "dot-ripple", "glow-trail", "square-grid"] },
   ],
 };
+
+/** Every template that opens with a scroll film, in the order above. */
+export const FILMS = KINDS.templates.filter((k) => k.id !== "apps").flatMap((k) => k.names);
 
 /** Items sorted by kind. Anything not listed yet lands in "More", so a new one can never go missing. */
 export function byKind(owner: keyof typeof KINDS, items: RegistryItem[]): KindGroup[] {

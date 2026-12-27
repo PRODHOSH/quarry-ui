@@ -3531,6 +3531,1444 @@
       }
     },
     {
+      "name": "grunthaus",
+      "type": "registry:block",
+      "title": "Grunthaus Gym",
+      "description": "A cinematic scroll site for a barbell gym. An empty bar sits in the rack, plates slide on one by one as you scroll until it bends, and chalk fills the light. Then classes, coaches, a plate calculator and a first session form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/grunthaus/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/grunthaus/assets.ts"
+        },
+        {
+          "path": "lib/grunthaus/data.ts",
+          "type": "registry:lib",
+          "target": "lib/grunthaus/data.ts"
+        },
+        {
+          "path": "components/grunthaus/barbell.ts",
+          "type": "registry:component",
+          "target": "components/grunthaus/barbell.ts"
+        },
+        {
+          "path": "components/grunthaus/film.ts",
+          "type": "registry:component",
+          "target": "components/grunthaus/film.ts"
+        },
+        {
+          "path": "components/grunthaus/page.tsx",
+          "type": "registry:component",
+          "target": "components/grunthaus/page.tsx"
+        },
+        {
+          "path": "registry/layouts/grunthaus.tsx",
+          "type": "registry:page",
+          "target": "app/grunthaus/layout.tsx"
+        },
+        {
+          "path": "app/preview/grunthaus/page.tsx",
+          "type": "registry:page",
+          "target": "app/grunthaus/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/grunthaus. Run your dev server, open /grunthaus and scroll.\n\nThe bar, plates and chalk are in components/grunthaus/barbell.ts. The camera and the words' timing are in components/grunthaus/film.ts. Headlines are in components/grunthaus/page.tsx.\n\nThe trial form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/grunthaus and change the path in lib/grunthaus/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/grunthaus",
+        "route": "/grunthaus",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Gym"
+        ]
+      }
+    },
+    {
+      "name": "ines-varga",
+      "type": "registry:block",
+      "title": "Ines Varga Photography",
+      "description": "A portfolio for a photographer, set in a darkroom. A blank sheet drops into the tray, a picture slowly appears under red light, and prints hang along the line. Then series, prints for sale and a contact form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/ines-varga/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/ines-varga/assets.ts"
+        },
+        {
+          "path": "lib/ines-varga/data.ts",
+          "type": "registry:lib",
+          "target": "lib/ines-varga/data.ts"
+        },
+        {
+          "path": "components/ines-varga/darkroom.ts",
+          "type": "registry:component",
+          "target": "components/ines-varga/darkroom.ts"
+        },
+        {
+          "path": "components/ines-varga/film.ts",
+          "type": "registry:component",
+          "target": "components/ines-varga/film.ts"
+        },
+        {
+          "path": "components/ines-varga/page.tsx",
+          "type": "registry:component",
+          "target": "components/ines-varga/page.tsx"
+        },
+        {
+          "path": "registry/layouts/ines-varga.tsx",
+          "type": "registry:page",
+          "target": "app/ines-varga/layout.tsx"
+        },
+        {
+          "path": "app/preview/ines-varga/page.tsx",
+          "type": "registry:page",
+          "target": "app/ines-varga/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/ines-varga. Run your dev server, open /ines-varga and scroll.\n\nThe trays, water and developing prints are in components/ines-varga/darkroom.ts. The camera is in components/ines-varga/film.ts. Series and prints are in lib/ines-varga/data.ts. Headlines are in components/ines-varga/page.tsx.\n\nThe contact form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/ines-varga and change the path in lib/ines-varga/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/ines-varga",
+        "route": "/ines-varga",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Portfolio"
+        ]
+      }
+    },
+    {
+      "name": "sundial-house",
+      "type": "registry:block",
+      "title": "Sundial House",
+      "description": "A cinematic scroll site for new homes. One apartment house stands in the open while the sun crosses it from morning to night and the windows light up. Then a home finder that shows when each room gets sun, prices and viewings.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/foliage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/foliage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/sky.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/sky.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/sundial-house/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/sundial-house/assets.ts"
+        },
+        {
+          "path": "lib/sundial-house/data.ts",
+          "type": "registry:lib",
+          "target": "lib/sundial-house/data.ts"
+        },
+        {
+          "path": "components/sundial-house/film.ts",
+          "type": "registry:component",
+          "target": "components/sundial-house/film.ts"
+        },
+        {
+          "path": "components/sundial-house/model.ts",
+          "type": "registry:component",
+          "target": "components/sundial-house/model.ts"
+        },
+        {
+          "path": "components/sundial-house/page.tsx",
+          "type": "registry:component",
+          "target": "components/sundial-house/page.tsx"
+        },
+        {
+          "path": "registry/layouts/sundial-house.tsx",
+          "type": "registry:page",
+          "target": "app/sundial-house/layout.tsx"
+        },
+        {
+          "path": "app/preview/sundial-house/page.tsx",
+          "type": "registry:page",
+          "target": "app/sundial-house/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/sundial-house. Run your dev server, open /sundial-house and scroll.\n\nThe building is built in code in components/sundial-house/model.ts. The sun's path and the camera are in components/sundial-house/film.ts. Homes and prices are in lib/sundial-house/data.ts. Headlines are in components/sundial-house/page.tsx.\n\nThe viewing form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/sundial-house and change the path in lib/sundial-house/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/sundial-house",
+        "route": "/sundial-house",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Real estate"
+        ]
+      }
+    },
+    {
+      "name": "proofwell",
+      "type": "registry:block",
+      "title": "Proofwell Coaching",
+      "description": "A cinematic scroll site for a coaching class. A pencil draws one real geometry proof on paper as you scroll. Then the same proof with a point you can drag, batches, fees and a free class form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/proofwell/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/proofwell/assets.ts"
+        },
+        {
+          "path": "lib/proofwell/data.ts",
+          "type": "registry:lib",
+          "target": "lib/proofwell/data.ts"
+        },
+        {
+          "path": "components/proofwell/desk.ts",
+          "type": "registry:component",
+          "target": "components/proofwell/desk.ts"
+        },
+        {
+          "path": "components/proofwell/film.ts",
+          "type": "registry:component",
+          "target": "components/proofwell/film.ts"
+        },
+        {
+          "path": "components/proofwell/page.tsx",
+          "type": "registry:component",
+          "target": "components/proofwell/page.tsx"
+        },
+        {
+          "path": "registry/layouts/proofwell.tsx",
+          "type": "registry:page",
+          "target": "app/proofwell/layout.tsx"
+        },
+        {
+          "path": "app/preview/proofwell/page.tsx",
+          "type": "registry:page",
+          "target": "app/proofwell/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/proofwell. Run your dev server, open /proofwell and scroll.\n\nThe paper, pencil and proof are in components/proofwell/desk.ts. The camera is in components/proofwell/film.ts. Batches and fees are in lib/proofwell/data.ts. Headlines are in components/proofwell/page.tsx.\n\nThe class form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/proofwell and change the path in lib/proofwell/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/proofwell",
+        "route": "/proofwell",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Education"
+        ]
+      }
+    },
+    {
+      "name": "the-long-dusk",
+      "type": "registry:block",
+      "title": "The Long Dusk Hotel",
+      "description": "A cinematic scroll site for a hotel by the sea. Scrolling moves one day along, from grey dawn to noon to lamps on the water. Then rooms, the shape of a day, the way there and booking.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/the-long-dusk/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/the-long-dusk/assets.ts"
+        },
+        {
+          "path": "lib/the-long-dusk/data.ts",
+          "type": "registry:lib",
+          "target": "lib/the-long-dusk/data.ts"
+        },
+        {
+          "path": "components/the-long-dusk/film.ts",
+          "type": "registry:component",
+          "target": "components/the-long-dusk/film.ts"
+        },
+        {
+          "path": "components/the-long-dusk/page.tsx",
+          "type": "registry:component",
+          "target": "components/the-long-dusk/page.tsx"
+        },
+        {
+          "path": "registry/layouts/the-long-dusk.tsx",
+          "type": "registry:page",
+          "target": "app/the-long-dusk/layout.tsx"
+        },
+        {
+          "path": "app/preview/the-long-dusk/page.tsx",
+          "type": "registry:page",
+          "target": "app/the-long-dusk/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/the-long-dusk. Run your dev server, open /the-long-dusk and scroll.\n\nThe day, the water and the camera are in components/the-long-dusk/film.ts. Rooms and prices are in lib/the-long-dusk/data.ts. Headlines are in components/the-long-dusk/page.tsx.\n\nThe booking form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/the-long-dusk and change the path in lib/the-long-dusk/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/the-long-dusk",
+        "route": "/the-long-dusk",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Hotel"
+        ]
+      }
+    },
+    {
+      "name": "oyane",
+      "type": "registry:block",
+      "title": "Oyane Fashion",
+      "description": "A cinematic scroll site for a fashion house. Real shears cut a sheet of moving silk, and the pieces lift off and become a coat. Then the five garments, a size finder and a bag.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/oyane/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/oyane/assets.ts"
+        },
+        {
+          "path": "lib/oyane/data.ts",
+          "type": "registry:lib",
+          "target": "lib/oyane/data.ts"
+        },
+        {
+          "path": "components/oyane/cloth.ts",
+          "type": "registry:component",
+          "target": "components/oyane/cloth.ts"
+        },
+        {
+          "path": "components/oyane/film.ts",
+          "type": "registry:component",
+          "target": "components/oyane/film.ts"
+        },
+        {
+          "path": "components/oyane/page.tsx",
+          "type": "registry:component",
+          "target": "components/oyane/page.tsx"
+        },
+        {
+          "path": "components/oyane/shears.ts",
+          "type": "registry:component",
+          "target": "components/oyane/shears.ts"
+        },
+        {
+          "path": "registry/layouts/oyane.tsx",
+          "type": "registry:page",
+          "target": "app/oyane/layout.tsx"
+        },
+        {
+          "path": "app/preview/oyane/page.tsx",
+          "type": "registry:page",
+          "target": "app/oyane/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/oyane. Run your dev server, open /oyane and scroll.\n\nThe silk is in components/oyane/cloth.ts and the shears are in components/oyane/shears.ts. The camera is in components/oyane/film.ts. Garments and sizes are in lib/oyane/data.ts. Headlines are in components/oyane/page.tsx.\n\nThe bag only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/oyane and change the path in lib/oyane/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/oyane",
+        "route": "/oyane",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Shop"
+        ]
+      }
+    },
+    {
+      "name": "foldaway",
+      "type": "registry:block",
+      "title": "Foldaway Trips",
+      "description": "A cinematic scroll site for small group travel. A pop-up book opens and paper mountains, boats and houses stand up as the pages turn. Then trips, a postcard maker and a form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/foldaway/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/foldaway/assets.ts"
+        },
+        {
+          "path": "lib/foldaway/data.ts",
+          "type": "registry:lib",
+          "target": "lib/foldaway/data.ts"
+        },
+        {
+          "path": "components/foldaway/book.ts",
+          "type": "registry:component",
+          "target": "components/foldaway/book.ts"
+        },
+        {
+          "path": "components/foldaway/film.ts",
+          "type": "registry:component",
+          "target": "components/foldaway/film.ts"
+        },
+        {
+          "path": "components/foldaway/page.tsx",
+          "type": "registry:component",
+          "target": "components/foldaway/page.tsx"
+        },
+        {
+          "path": "registry/layouts/foldaway.tsx",
+          "type": "registry:page",
+          "target": "app/foldaway/layout.tsx"
+        },
+        {
+          "path": "app/preview/foldaway/page.tsx",
+          "type": "registry:page",
+          "target": "app/foldaway/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/foldaway. Run your dev server, open /foldaway and scroll.\n\nThe book and its paper scenes are in components/foldaway/book.ts. The camera and page turns are in components/foldaway/film.ts. Trips and prices are in lib/foldaway/data.ts. Headlines are in components/foldaway/page.tsx.\n\nThe trip form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/foldaway and change the path in lib/foldaway/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/foldaway",
+        "route": "/foldaway",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Travel"
+        ]
+      }
+    },
+    {
+      "name": "studio-hessian",
+      "type": "registry:block",
+      "title": "Studio Hessian Interiors",
+      "description": "A cinematic scroll site for an interior studio. An empty room lays its own floor, then the walls, sofa and lamps arrive. Swatches further down the page repaint the room in the film. Then projects, fees and a form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/studio-hessian/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/studio-hessian/assets.ts"
+        },
+        {
+          "path": "lib/studio-hessian/data.ts",
+          "type": "registry:lib",
+          "target": "lib/studio-hessian/data.ts"
+        },
+        {
+          "path": "components/studio-hessian/film.ts",
+          "type": "registry:component",
+          "target": "components/studio-hessian/film.ts"
+        },
+        {
+          "path": "components/studio-hessian/page.tsx",
+          "type": "registry:component",
+          "target": "components/studio-hessian/page.tsx"
+        },
+        {
+          "path": "components/studio-hessian/room.ts",
+          "type": "registry:component",
+          "target": "components/studio-hessian/room.ts"
+        },
+        {
+          "path": "registry/layouts/studio-hessian.tsx",
+          "type": "registry:page",
+          "target": "app/studio-hessian/layout.tsx"
+        },
+        {
+          "path": "app/preview/studio-hessian/page.tsx",
+          "type": "registry:page",
+          "target": "app/studio-hessian/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/studio-hessian. Run your dev server, open /studio-hessian and scroll.\n\nThe room and its furniture are in components/studio-hessian/room.ts. The camera is in components/studio-hessian/film.ts. Colours, projects and fees are in lib/studio-hessian/data.ts. Headlines are in components/studio-hessian/page.tsx.\n\nThe project form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/studio-hessian and change the path in lib/studio-hessian/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/studio-hessian",
+        "route": "/studio-hessian",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Interior design"
+        ]
+      }
+    },
+    {
+      "name": "ninebore",
+      "type": "registry:block",
+      "title": "Ninebore Machining",
+      "description": "A cinematic scroll site for a machine shop. Scrolling runs the machine: a cutter mills a block of metal into a finished part, then a probe checks it. Then a parts sheet, a tolerance you can see next to a hair, and a price calculator.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/ninebore/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/ninebore/assets.ts"
+        },
+        {
+          "path": "lib/ninebore/data.ts",
+          "type": "registry:lib",
+          "target": "lib/ninebore/data.ts"
+        },
+        {
+          "path": "components/ninebore/film.ts",
+          "type": "registry:component",
+          "target": "components/ninebore/film.ts"
+        },
+        {
+          "path": "components/ninebore/page.tsx",
+          "type": "registry:component",
+          "target": "components/ninebore/page.tsx"
+        },
+        {
+          "path": "components/ninebore/part.ts",
+          "type": "registry:component",
+          "target": "components/ninebore/part.ts"
+        },
+        {
+          "path": "registry/layouts/ninebore.tsx",
+          "type": "registry:page",
+          "target": "app/ninebore/layout.tsx"
+        },
+        {
+          "path": "app/preview/ninebore/page.tsx",
+          "type": "registry:page",
+          "target": "app/ninebore/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/ninebore. Run your dev server, open /ninebore and scroll.\n\nThe cutter path and the part are in components/ninebore/part.ts. The camera is in components/ninebore/film.ts. Metals, days and prices are in lib/ninebore/data.ts. Headlines are in components/ninebore/page.tsx.\n\nThe quote form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/ninebore and change the path in lib/ninebore/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/ninebore",
+        "route": "/ninebore",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Manufacturing"
+        ]
+      }
+    },
+    {
+      "name": "flockdesk",
+      "type": "registry:block",
+      "title": "Flockdesk Support Inbox",
+      "description": "A cinematic scroll site for a software startup. Nine thousand paper slips fly as one flock, then land in six neat stacks. Then an inbox you can empty yourself, plans and a sign up form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/sky.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/sky.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/flockdesk/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/flockdesk/assets.ts"
+        },
+        {
+          "path": "lib/flockdesk/data.ts",
+          "type": "registry:lib",
+          "target": "lib/flockdesk/data.ts"
+        },
+        {
+          "path": "components/flockdesk/film.ts",
+          "type": "registry:component",
+          "target": "components/flockdesk/film.ts"
+        },
+        {
+          "path": "components/flockdesk/flock.ts",
+          "type": "registry:component",
+          "target": "components/flockdesk/flock.ts"
+        },
+        {
+          "path": "components/flockdesk/page.tsx",
+          "type": "registry:component",
+          "target": "components/flockdesk/page.tsx"
+        },
+        {
+          "path": "registry/layouts/flockdesk.tsx",
+          "type": "registry:page",
+          "target": "app/flockdesk/layout.tsx"
+        },
+        {
+          "path": "app/preview/flockdesk/page.tsx",
+          "type": "registry:page",
+          "target": "app/flockdesk/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/flockdesk. Run your dev server, open /flockdesk and scroll.\n\nThe flock runs on the graphics card in components/flockdesk/flock.ts. The camera is in components/flockdesk/film.ts. Messages and plans are in lib/flockdesk/data.ts. Headlines are in components/flockdesk/page.tsx.\n\nThe sign up form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/flockdesk and change the path in lib/flockdesk/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/flockdesk",
+        "route": "/flockdesk",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Startup"
+        ]
+      }
+    },
+    {
+      "name": "halfpast",
+      "type": "registry:block",
+      "title": "Halfpast Events",
+      "description": "A cinematic scroll site for an event company, told by the clock. An empty field gets a tent, a long table, lights and fireworks. Then a planner that builds your own evening hour by hour, and a form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/foliage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/foliage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/sky.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/sky.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/halfpast/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/halfpast/assets.ts"
+        },
+        {
+          "path": "lib/halfpast/data.ts",
+          "type": "registry:lib",
+          "target": "lib/halfpast/data.ts"
+        },
+        {
+          "path": "components/halfpast/film.ts",
+          "type": "registry:component",
+          "target": "components/halfpast/film.ts"
+        },
+        {
+          "path": "components/halfpast/page.tsx",
+          "type": "registry:component",
+          "target": "components/halfpast/page.tsx"
+        },
+        {
+          "path": "components/halfpast/party.ts",
+          "type": "registry:component",
+          "target": "components/halfpast/party.ts"
+        },
+        {
+          "path": "registry/layouts/halfpast.tsx",
+          "type": "registry:page",
+          "target": "app/halfpast/layout.tsx"
+        },
+        {
+          "path": "app/preview/halfpast/page.tsx",
+          "type": "registry:page",
+          "target": "app/halfpast/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/halfpast. Run your dev server, open /halfpast and scroll.\n\nThe tent, table and fireworks are in components/halfpast/party.ts. The camera and the clock are in components/halfpast/film.ts. Courses and prices are in lib/halfpast/data.ts. Headlines are in components/halfpast/page.tsx.\n\nThe date form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/halfpast and change the path in lib/halfpast/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/halfpast",
+        "route": "/halfpast",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Events"
+        ]
+      }
+    },
+    {
+      "name": "nila-raman",
+      "type": "registry:block",
+      "title": "Nila Raman Portfolio",
+      "description": "A portfolio for a college student. Stickers slap onto a closed laptop, it opens, types, and three projects fly out of the screen. Then big project pages, a lid of stickers that beep when you move them, and a contact form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/nila-raman/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/nila-raman/assets.ts"
+        },
+        {
+          "path": "lib/nila-raman/data.ts",
+          "type": "registry:lib",
+          "target": "lib/nila-raman/data.ts"
+        },
+        {
+          "path": "components/nila-raman/film.ts",
+          "type": "registry:component",
+          "target": "components/nila-raman/film.ts"
+        },
+        {
+          "path": "components/nila-raman/laptop.ts",
+          "type": "registry:component",
+          "target": "components/nila-raman/laptop.ts"
+        },
+        {
+          "path": "components/nila-raman/page.tsx",
+          "type": "registry:component",
+          "target": "components/nila-raman/page.tsx"
+        },
+        {
+          "path": "registry/layouts/nila-raman.tsx",
+          "type": "registry:page",
+          "target": "app/nila-raman/layout.tsx"
+        },
+        {
+          "path": "app/preview/nila-raman/page.tsx",
+          "type": "registry:page",
+          "target": "app/nila-raman/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/nila-raman. Run your dev server, open /nila-raman and scroll.\n\nThe laptop, stickers and cards are in components/nila-raman/laptop.ts. The camera is in components/nila-raman/film.ts. Projects, stickers and what the screen types are in lib/nila-raman/data.ts. Headlines are in components/nila-raman/page.tsx.\n\nThe contact form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/nila-raman and change the path in lib/nila-raman/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/nila-raman",
+        "route": "/nila-raman",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Portfolio"
+        ]
+      }
+    },
+    {
+      "name": "long-pour",
+      "type": "registry:block",
+      "title": "Long Pour Café",
+      "description": "A cinematic scroll site for a café. Milk falls from a steel jug and a leaf forms on the coffee, pushed around with the same maths as marbled paper. Then warm pastries, a cup you pour yourself, opening hours and a table form.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "lib/cinema/beats.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/beats.ts"
+        },
+        {
+          "path": "lib/cinema/clear-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/clear-stage.ts"
+        },
+        {
+          "path": "lib/cinema/real-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/real-stage.ts"
+        },
+        {
+          "path": "lib/cinema/reel.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/reel.ts"
+        },
+        {
+          "path": "lib/cinema/stage.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/stage.ts"
+        },
+        {
+          "path": "lib/cinema/surfaces.ts",
+          "type": "registry:lib",
+          "target": "lib/cinema/surfaces.ts"
+        },
+        {
+          "path": "components/cinema/film.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/film.tsx"
+        },
+        {
+          "path": "components/cinema/menu.tsx",
+          "type": "registry:component",
+          "target": "components/cinema/menu.tsx"
+        },
+        {
+          "path": "components/cinema/use-past.ts",
+          "type": "registry:component",
+          "target": "components/cinema/use-past.ts"
+        },
+        {
+          "path": "registry/templates/long-pour/assets.ts",
+          "type": "registry:lib",
+          "target": "lib/long-pour/assets.ts"
+        },
+        {
+          "path": "lib/long-pour/data.ts",
+          "type": "registry:lib",
+          "target": "lib/long-pour/data.ts"
+        },
+        {
+          "path": "components/long-pour/art.ts",
+          "type": "registry:component",
+          "target": "components/long-pour/art.ts"
+        },
+        {
+          "path": "components/long-pour/film.ts",
+          "type": "registry:component",
+          "target": "components/long-pour/film.ts"
+        },
+        {
+          "path": "components/long-pour/page.tsx",
+          "type": "registry:component",
+          "target": "components/long-pour/page.tsx"
+        },
+        {
+          "path": "registry/layouts/long-pour.tsx",
+          "type": "registry:page",
+          "target": "app/long-pour/layout.tsx"
+        },
+        {
+          "path": "app/preview/long-pour/page.tsx",
+          "type": "registry:page",
+          "target": "app/long-pour/page.tsx"
+        }
+      ],
+      "docs": "Installs a full site at app/long-pour. Run your dev server, open /long-pour and scroll.\n\nThe leaf is a list of pours in components/long-pour/art.ts. The cup, jug and camera are in components/long-pour/film.ts. Pastries and hours are in lib/long-pour/data.ts. Headlines are in components/long-pour/page.tsx.\n\nThe table form only shows a message, so connect it to your own system.\n\nPictures load from the Quarry site until you copy them into public/films/long-pour and change the path in lib/long-pour/assets.ts.",
+      "meta": {
+        "stage": "fill",
+        "preview": "/preview/long-pour",
+        "route": "/long-pour",
+        "routes": [
+          "/"
+        ],
+        "tags": [
+          "Landing page",
+          "3D",
+          "Scroll film",
+          "Café"
+        ]
+      }
+    },
+    {
       "name": "ascii-lagoon",
       "type": "registry:component",
       "title": "ASCII Lagoon",
