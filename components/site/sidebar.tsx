@@ -2,7 +2,7 @@
 
 import { Fish as QFish, TreePalm as QTreePalm } from "lucide-react";
 
-import { PanelTop as WPanelTop, Magnet as WMagnet, Mountain as WMountain, Layers3 as WLayers3, ListTree as WListTree, ScanLine as WScanLine, Braces as WBraces, MoveHorizontal as WMoveHorizontal, GalleryHorizontalEnd as WGalleryHorizontalEnd, Calculator as WCalculator, Columns4 as WColumns4, Fan as WFan, Spline as WSpline, ChartNoAxesColumnIncreasing as WStairs, LayoutGrid as WMosaic, CandlestickChart as WCandles, Cloud as WCloud, MousePointerClick as WSpot } from "lucide-react";
+import { PanelTop as WPanelTop, Magnet as WMagnet, Mountain as WMountain, Layers3 as WLayers3, ListTree as WListTree, ScanLine as WScanLine, Braces as WBraces, MoveHorizontal as WMoveHorizontal, GalleryHorizontalEnd as WGalleryHorizontalEnd, Calculator as WCalculator, Columns4 as WColumns4, Fan as WFan, Spline as WSpline, ChartNoAxesColumnIncreasing as WStairs, LayoutGrid as WMosaic, Cloud as WCloud, MousePointerClick as WSpot } from "lucide-react";
 
 import { Type as QType, Route as QRoute, Stamp as QStamp, Award as QAward } from "lucide-react";
 
@@ -12,11 +12,13 @@ import { PanelRight as IPanelRight, Presentation as IPresentation, Rows3 as IRow
 
 import { BookOpen as IBookOpen, Footprints as IFootprints } from "lucide-react";
 
-import { Map as IMap, Globe as IGlobe, Stars as IStars, Grid3x3 as IGrid3x3 } from "lucide-react";
+import { Stars as IStars, Grid3x3 as IGrid3x3 } from "lucide-react";
 
 import { Binary as IBinary, FileQuestion as IFileQuestion, Ghost as IGhost, Mountain as IMountain, SearchX as ISearchX } from "lucide-react";
 
 import { BadgeDollarSign as IBadgeDollarSign, Bell as IBell, Building2 as IBuilding2, CaseSensitive as ICaseSensitive, CirclePlay as ICirclePlay, Clapperboard as IClapperboard, Columns3 as IColumns3, Flashlight as IFlashlight, Hash as IHash, Highlighter as IHighlighter, Images as IImages, ListOrdered as IListOrdered, ListPlus as IListPlus, Menu as IMenu, MessageSquareQuote as IMessageSquareQuote, PanelBottom as IPanelBottom, PanelsTopLeft as IPanelsTopLeft, RefreshCcw as IRefreshCcw, ScanEye as IScanEye, SearchCheck as ISearchCheck, SunMoon as ISunMoon, Terminal as ITerminal, Users as IUsers, UsersRound as IUsersRound } from "lucide-react";
+
+import { Droplets as BDroplets, Layers2 as BLayers2, Sailboat as BSailboat, Flower2 as BFlower2, House as BHouse, TreePalm as BTreePalm, Wind as BWind, Flame as BFlame, Mountain as BMountain, Waves as BWaves, Wheat as BWheat, CloudRain as BCloudRain, Gem as BGem, Stamp as BStamp, Bird as BBird, Theater as BTheater, Shell as BShell, CloudLightning as BCloudLightning } from "lucide-react";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -41,7 +43,6 @@ import {
   Route,
   Search,
   Folder,
-  Activity,
   Gauge,
   Sparkles,
   Share2,
@@ -93,9 +94,25 @@ export const ICONS: Record<string, LucideIcon> = {
   "cta-banner": IBadgeCheck,
   "newsletter-reader": IBookOpen,
   "sprint-roadmap": IFootprints,
-  "topo-lines": IMap,
-  "dot-globe": IGlobe,
   "starfield": IStars,
+  "molten-glass": BDroplets,
+  "black-gloss": BLayers2,
+  "chalk-coast": BSailboat,
+  "blossom-lake": BFlower2,
+  "firefly-valley": BHouse,
+  "palm-shadow": BTreePalm,
+  "glass-sash": BWind,
+  "eruption": BFlame,
+  "cloud-falls": BMountain,
+  "chrome-silk": BWaves,
+  "tall-grass": BWheat,
+  "fogged-window": BCloudRain,
+  "ring-caustic": BGem,
+  "engraved-postcard": BStamp,
+  "murmuration": BBird,
+  "velvet-curtain": BTheater,
+  "sand-table": BShell,
+  "far-storm": BCloudLightning,
   "square-grid": IGrid3x3,
   "not-found-doodle": IFileQuestion,
   "not-found-poster": IGhost,
@@ -149,7 +166,6 @@ export const ICONS: Record<string, LucideIcon> = {
   "card-stack": Boxes,
   "ai-chat": MessageCircleQuestion,
   "file-manager": Folder,
-  "flow-field": Route,
   "ascii-aquarium": QFish,
   "ascii-lagoon": QTreePalm,
   "overlay-menu": WPanelTop,
@@ -167,14 +183,9 @@ export const ICONS: Record<string, LucideIcon> = {
   "grid-lines": WColumns4,
   "stair-stats": WStairs,
   "mosaic-hero": WMosaic,
-  "candle-field": WCandles,
   "cloud-rise": WCloud,
   "spot-illustrations": WSpot,
   "dot-ripple": CircleDot,
-  "aurora-mesh": Sparkles,
-  "constellation": Share2,
-  "wave-lines": Activity,
-  "compass-field": MousePointerClick,
   "glow-trail": Sparkles,
   "dock": Gauge,
   "toast-stack": Layers,

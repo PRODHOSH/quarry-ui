@@ -10,11 +10,7 @@ import dynamic from "next/dynamic";
 import { AuthModal } from "./quarry/auth-modal";
 import { FloatingSocials } from "./quarry/floating-socials";
 import { GithubHeatmap } from "./quarry/github-heatmap";
-import { FlowField } from "./quarry/flow-field";
 import { DotRipple } from "./quarry/dot-ripple";
-import { AuroraMesh } from "./quarry/aurora-mesh";
-import { Constellation } from "./quarry/constellation";
-import { WaveLines } from "./quarry/wave-lines";
 import { AsciiAquarium } from "./quarry/ascii-aquarium";
 import { AsciiLagoon } from "./quarry/ascii-lagoon";
 import { OverlayMenu } from "./quarry/overlay-menu";
@@ -32,15 +28,30 @@ import { QuoteEstimator } from "./quarry/quote-estimator";
 import { GridLines } from "./quarry/grid-lines";
 import { StairStats } from "./quarry/stair-stats";
 import { MosaicHero } from "./quarry/mosaic-hero";
-import { CandleField } from "./quarry/candle-field";
 import { CloudRise } from "./quarry/cloud-rise";
 import { ApiKeyCopy, CalendarBooking, CommandSpot, SettingsToggles, UsageMeter } from "./quarry/spot-illustrations";
-import { CompassField } from "./quarry/compass-field";
 import { GlowTrail } from "./quarry/glow-trail";
+import { cn } from "@/lib/utils";
 import { Starfield } from "./quarry/starfield";
+import { MoltenGlass } from "./quarry/molten-glass";
+import { BlackGloss } from "./quarry/black-gloss";
+import { ChalkCoast } from "./quarry/chalk-coast";
+import { BlossomLake } from "./quarry/blossom-lake";
+import { FireflyValley } from "./quarry/firefly-valley";
+import { PalmShadow } from "./quarry/palm-shadow";
+import { GlassSash } from "./quarry/glass-sash";
+import { Eruption } from "./quarry/eruption";
+import { CloudFalls } from "./quarry/cloud-falls";
+import { ChromeSilk } from "./quarry/chrome-silk";
+import { TallGrass } from "./quarry/tall-grass";
+import { FoggedWindow } from "./quarry/fogged-window";
+import { RingCaustic } from "./quarry/ring-caustic";
+import { EngravedPostcard } from "./quarry/engraved-postcard";
+import { Murmuration } from "./quarry/murmuration";
+import { VelvetCurtain } from "./quarry/velvet-curtain";
+import { SandTable } from "./quarry/sand-table";
+import { FarStorm } from "./quarry/far-storm";
 import { SquareGrid } from "./quarry/square-grid";
-import { TopoLines } from "./quarry/topo-lines";
-import { DotGlobe } from "./quarry/dot-globe";
 import { ToastStack, useToastStack } from "./quarry/toast-stack";
 import { ScrollTextReveal } from "./quarry/scroll-text-reveal";
 import { ScrollRevealPill } from "./quarry/scroll-reveal-pill";
@@ -319,6 +330,35 @@ const bg = (C: ComponentType<Record<string, unknown>>, title: string, hint: stri
     return <C {...props} className="h-[34rem]">{over(title, hint)}</C>;
   };
 
+/** The picture backgrounds: a headline where the scene is calm, dark on the bright looks and light on the others. */
+const PLACE = {
+  left: "justify-center",
+  low: "justify-end pb-[7%]",
+  mid: "justify-end pb-[18%]",
+  top: "justify-start pt-[9%]",
+  card: "justify-end pb-[6%]",
+};
+const scenic = (C: ComponentType<Record<string, unknown>>, title: string, line: string, dark: string[], place: keyof typeof PLACE, first: string) =>
+  function ScenicDemo(props: Record<string, unknown>) {
+    const ink = dark.includes((props.look as string) ?? first);
+    return (
+      <C {...props} className="h-[34rem]">
+        <div className={cn("flex h-full min-h-[inherit] flex-col px-[7%]", PLACE[place], ink ? "text-[#17161c]" : "text-white")}>
+          <div className={cn("w-fit", place === "card" && "rounded-3xl bg-white p-7 text-[#17161c] sm:p-9")}>
+            <h3 className="max-w-[11ch] text-balance text-4xl font-medium leading-[1.02] tracking-tight sm:text-6xl">{title}</h3>
+            <p className="mt-4 max-w-[32ch] text-base sm:text-lg">{line}</p>
+          </div>
+        </div>
+      </C>
+    );
+  };
+/** The site serves its own copy of the paintings and engravings. */
+const local = (C: ComponentType<Record<string, unknown>>) =>
+  function LocalPainting(props: Record<string, unknown>) {
+    return <C {...props} from="/backgrounds/painted/" />;
+  };
+const LocalPostcard = (props: Record<string, unknown>) => <EngravedPostcard {...props} image={`/backgrounds/postcard/${props.place ?? "ghats"}.webp`} />;
+
 /** The Reroot and Sunlights style demos. Scroll driven ones get their own scrolling box. */
 function OverlayMenuDemo() {
   return (
@@ -438,16 +478,6 @@ const MosaicHeroDemo = () => <MosaicHero className="h-[34rem]" />;
 const CloudRiseDemo = () => <ScrollBox start={0.34}>{(ref) => <CloudRise scrollContainer={ref} stageHeight="34rem" />}</ScrollBox>;
 const CardBlurRevealDemo = () => <ScrollBox>{(ref) => <CardBlurReveal scrollContainer={ref} stageHeight="34rem" />}</ScrollBox>;
 const OrbitCardStackDemo = () => <ScrollBox>{(ref) => <OrbitCardStack scrollContainer={ref} stageHeight="34rem" />}</ScrollBox>;
-function CandleFieldDemo(props: Record<string, unknown>) {
-  return (
-    <CandleField ground="#050505" candle="#9a9a9a" highlight="#ff2a2a" {...props} className="h-[34rem]">
-      <div className="text-center text-white">
-        <p className="font-label text-xs uppercase tracking-[0.3em] text-white/60">Move your cursor</p>
-        <h3 className="mt-3 max-w-[12ch] text-balance px-6 text-4xl font-medium tracking-tight sm:text-6xl">Built for the ones who read the chart.</h3>
-      </div>
-    </CandleField>
-  );
-}
 const SpotDemo = () => (
   <div className="h-[34rem] w-full overflow-y-auto scrollbar-none bg-background">
     <div className="grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -506,10 +536,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "animated-tabs": dynamic(() => import("./quarry/animated-tabs").then((m) => m.AnimatedTabs)),
   "scroll-text-reveal": ScrollTextRevealDemo,
   "text-scramble": dynamic(() => import("./quarry/text-scramble").then((m) => m.TextScramble)),
-  "flow-field": bg(FlowField as ComponentType<Record<string, unknown>>, "Move through the current", "Move your cursor"),
   "dot-ripple": bg(DotRipple as ComponentType<Record<string, unknown>>, "Click anywhere", "Push, pull, ripple"),
-  "aurora-mesh": bg(AuroraMesh as ComponentType<Record<string, unknown>>, "A quiet kind of light", "Follow the glow"),
-  "constellation": bg(Constellation as ComponentType<Record<string, unknown>>, "Everything is connected", "Reach for a point"),
   "overlay-menu": OverlayMenuDemo,
   "physics-footer": PhysicsFooterDemo as ComponentType,
   "contour-shader": ContourShaderDemo as ComponentType,
@@ -526,14 +553,27 @@ export const DEMOS: Record<string, ComponentType> = {
   "stair-stats": StairStatsDemo,
   "mosaic-hero": MosaicHeroDemo,
   "cloud-rise": CloudRiseDemo,
-  "candle-field": CandleFieldDemo as ComponentType,
   "spot-illustrations": SpotDemo,
   "ascii-lagoon": bg(AsciiLagoon as ComponentType<Record<string, unknown>>, "What is on your mind?", "A calm lagoon"),
   "ascii-aquarium": bg(AsciiAquarium as ComponentType<Record<string, unknown>>, "Something is swimming", "Move your cursor"),
-  "wave-lines": bg(WaveLines as ComponentType<Record<string, unknown>>, "Pull a ridge through", "Lift the lines"),
-  "compass-field": bg(CompassField as ComponentType<Record<string, unknown>>, "Everything points to you", "Move slowly"),
-  "topo-lines": bg(TopoLines as ComponentType<Record<string, unknown>>, "Terrain that never settles", "Raise a hill with your cursor"),
-  "dot-globe": bg(DotGlobe as ComponentType<Record<string, unknown>>, "Built for everywhere", "Drag the globe"),
+  "molten-glass": scenic(MoltenGlass as ComponentType<Record<string, unknown>>, "Shaped by light", "Loops of glass, folding colour into colour.", ["lilac"], "left", "magenta"),
+  "black-gloss": scenic(BlackGloss as ComponentType<Record<string, unknown>>, "Quietly expensive", "Polished black, one moving light.", ["pearl"], "left", "onyx"),
+  "chalk-coast": scenic(local(ChalkCoast as ComponentType<Record<string, unknown>>), "Take the coast path", "Wind, sea light and slow clouds.", [], "left", "noon"),
+  "blossom-lake": scenic(local(BlossomLake as ComponentType<Record<string, unknown>>), "Stay a little longer", "Petals, mist and still water.", ["sunset", "dawn"], "left", "sunset"),
+  "firefly-valley": scenic(local(FireflyValley as ComponentType<Record<string, unknown>>), "Home before dark", "A light in the window, and a few in the grass.", [], "left", "dusk"),
+  "palm-shadow": scenic(PalmShadow as ComponentType<Record<string, unknown>>, "Slow mornings, warm walls", "Sun through a window, and the palms outside.", ["linen"], "left", "linen"),
+  "glass-sash": scenic(GlassSash as ComponentType<Record<string, unknown>>, "Clear by design", "A ribbon of blown glass, turning in the light.", ["lagoon", "amber", "orchid"], "low", "lagoon"),
+  "eruption": scenic(Eruption as ComponentType<Record<string, unknown>>, "The mountain is awake", "Real ground, real smoke, thousands of sparks.", [], "left", "night"),
+  "cloud-falls": scenic(CloudFalls as ComponentType<Record<string, unknown>>, "Above the weather", "Cloud finds the low pass and pours over.", [], "left", "sunrise"),
+  "chrome-silk": scenic(ChromeSilk as ComponentType<Record<string, unknown>>, "Poured, not printed", "Liquid metal that falls like cloth.", [], "left", "mercury"),
+  "tall-grass": scenic(TallGrass as ComponentType<Record<string, unknown>>, "Let it grow", "Every blade moves on its own.", ["golden", "spring", "crimson"], "top", "golden"),
+  "fogged-window": scenic(FoggedWindow as ComponentType<Record<string, unknown>>, "Stay in tonight", "Wipe the glass with your cursor.", ["morning"], "left", "city"),
+  "ring-caustic": scenic(RingCaustic as ComponentType<Record<string, unknown>>, "Made to be kept", "The light inside is real, ray by ray.", ["gold", "silver", "rose"], "left", "night"),
+  "engraved-postcard": scenic(LocalPostcard as ComponentType<Record<string, unknown>>, "Wish you were here", "Three inks, one river, a rising sun.", ["marigold", "rose", "monsoon"], "left", "marigold"),
+  "murmuration": scenic(Murmuration as ComponentType<Record<string, unknown>>, "Twenty thousand, one mind", "Starlings over the marsh at dusk.", ["dusk", "winter", "dawn"], "mid", "dusk"),
+  "velvet-curtain": scenic(VelvetCurtain as ComponentType<Record<string, unknown>>, "Tonight at eight", "The spotlight follows you.", [], "left", "oxblood"),
+  "sand-table": scenic(SandTable as ComponentType<Record<string, unknown>>, "Take your time", "A steel ball, drawing all day.", ["dune", "bone", "blush"], "left", "dune"),
+  "far-storm": scenic(FarStorm as ComponentType<Record<string, unknown>>, "Weather is coming", "Too far away to hear.", [], "left", "violet"),
   "starfield": bg(Starfield as ComponentType<Record<string, unknown>>, "Look up", "Move to shift the sky"),
   "square-grid": bg(SquareGrid as ComponentType<Record<string, unknown>>, "Built on a grid", "Move across the squares"),
   "glow-trail": bg(GlowTrail as ComponentType<Record<string, unknown>>, "Leave a light behind", "Draw with your cursor"),

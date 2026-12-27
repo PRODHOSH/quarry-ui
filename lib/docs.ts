@@ -308,20 +308,24 @@ export function Example({ title = "Hello", className }: { title?: string; classN
         {
           t: "code",
           lang: "tsx",
-          code: `import { FlowField } from "@/components/flow-field";
+          code: `import { MoltenGlass } from "@/components/molten-glass";
 
 export default function Hero() {
   return (
     <div className="h-screen">
-      <FlowField interaction="swirl">
+      <MoltenGlass look="violet">
         <h1>Your headline</h1>
-      </FlowField>
+      </MoltenGlass>
     </div>
   );
 }`,
         },
         { t: "h3", text: "Controls" },
         { t: "p", text: "The preview on every background page has controls for its props: colour, speed, density, cursor behaviour. Set them until it looks right, then copy the values into your code." },
+        { t: "h3", text: "Looks" },
+        { t: "p", text: "The picture backgrounds, such as Firefly Valley, Molten Glass or Palm Shadow, come with four named looks. Pass look=\"violet\", or give your own list in colors. The order of the colours is written in the comment at the top of each file." },
+        { t: "h3", text: "Pictures" },
+        { t: "p", text: "Chalk Coast, Blossom Lake, Firefly Valley and Engraved Postcard use painted pictures. They load from this site while you try them out. Before you ship, copy the files from public/backgrounds in the repository into your own public folder, then pass the folder as from, or the picture as image for the postcard." },
         { t: "h3", text: "Performance" },
         {
           t: "list",

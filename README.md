@@ -50,7 +50,7 @@ Prefer an AI tool? Open any component on the site, press **Copy prompt**, and pa
 |---|---|
 | **Components** | Sections and elements: footers, pricing, testimonials, navbars, galleries, video, forms and more |
 | **Templates** | Whole apps you install and make your own: AI Chat, File Manager, Learning Platform, Abyss. And seven 3D scroll websites: a night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand |
-| **Backgrounds** | Live canvases with controls: starfield, square grid, topo lines, dot globe, an ASCII aquarium of sharks, birds and pets, an ASCII lagoon |
+| **Backgrounds** | Living scenes for a hero or a whole page: a painted valley with fireflies, a windy sea cliff, a lake under blossom, loops of molten glass, palm shadows on a wall, an erupting volcano, clouds pouring over a ridge, a rainy window you can wipe, the Milky Way, an ASCII aquarium and more. Each has controls and four looks |
 | **Loaders** | Small loading motions |
 | **Design systems** | DESIGN.md briefs for 78 well known brands, to hand to your AI tool |
 

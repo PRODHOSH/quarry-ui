@@ -1552,10 +1552,10 @@
       }
     },
     {
-      "name": "flow-field",
+      "name": "firefly-valley",
       "type": "registry:component",
-      "title": "Flow Field",
-      "description": "Thousands of particles drifting along an invisible flow with soft trails. The cursor can swirl, repel or attract them.",
+      "title": "Firefly Valley",
+      "description": "A painted valley after sunset. Windows flicker, smoke climbs, stars come out, and fireflies rise from the grass and gather around your cursor. Four looks, or your own colours.",
       "categories": [
         "backgrounds"
       ],
@@ -1565,11 +1565,443 @@
       ],
       "files": [
         {
-          "path": "registry/quarry/flow-field.tsx",
+          "path": "registry/quarry/firefly-valley.tsx",
           "type": "registry:component"
         }
       ],
-      "docs": "import { FlowField } from \"@/components/flow-field\"\n\n<div className=\"h-screen\">\n  <FlowField color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </FlowField>\n</div>",
+      "docs": "import { FireflyValley } from \"@/components/firefly-valley\"\n\n<div className=\"h-screen\">\n  <FireflyValley look=\"violet\">\n    <h1>Your headline</h1>\n  </FireflyValley>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "molten-glass",
+      "type": "registry:component",
+      "title": "Molten Glass",
+      "description": "Wide loops of soft glass sliding over each other. Each one really bends what lies behind it, so edges, tints and reflections fold together as they move. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/molten-glass.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { MoltenGlass } from \"@/components/molten-glass\"\n\n<div className=\"h-screen\">\n  <MoltenGlass look=\"lilac\">\n    <h1>Your headline</h1>\n  </MoltenGlass>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "chalk-coast",
+      "type": "registry:component",
+      "title": "Chalk Coast",
+      "description": "A painted sea cliff in summer that comes alive: grass and poppies bend in the gusts, the sea glitters, cloud shadows cross the land and gulls circle. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/chalk-coast.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ChalkCoast } from \"@/components/chalk-coast\"\n\n<div className=\"h-screen\">\n  <ChalkCoast look=\"golden\">\n    <h1>Your headline</h1>\n  </ChalkCoast>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "blossom-lake",
+      "type": "registry:component",
+      "title": "Blossom Lake",
+      "description": "A painted mountain lake at sunset under a tree in blossom. Petals spin down, mist slides along the shore and the sky moves on the water. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/blossom-lake.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { BlossomLake } from \"@/components/blossom-lake\"\n\n<div className=\"h-screen\">\n  <BlossomLake look=\"dawn\">\n    <h1>Your headline</h1>\n  </BlossomLake>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "black-gloss",
+      "type": "registry:component",
+      "title": "Black Gloss",
+      "description": "Curved shells of polished black with a soft light sliding across them and a bright hairline on every edge. Made for product pages. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/black-gloss.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { BlackGloss } from \"@/components/black-gloss\"\n\n<div className=\"h-screen\">\n  <BlackGloss look=\"sapphire\">\n    <h1>Your headline</h1>\n  </BlackGloss>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "palm-shadow",
+      "type": "registry:component",
+      "title": "Palm Shadow",
+      "description": "Late sun through a window throws swaying palm shadows on a plaster wall. Calm and bright, made for text. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/palm-shadow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PalmShadow } from \"@/components/palm-shadow\"\n\n<div className=\"h-screen\">\n  <PalmShadow look=\"clay\">\n    <h1>Your headline</h1>\n  </PalmShadow>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "glass-sash",
+      "type": "registry:component",
+      "title": "Glass Sash",
+      "description": "A long ribbon of blown glass turning in clear air, with bright edges, deep folds and sparks inside. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/glass-sash.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { GlassSash } from \"@/components/glass-sash\"\n\n<div className=\"h-screen\">\n  <GlassSash look=\"ink\">\n    <h1>Your headline</h1>\n  </GlassSash>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "eruption",
+      "type": "registry:component",
+      "title": "Eruption",
+      "description": "A volcano at night. Lava runs down real gullies, sparks fly true arcs, and the ash is lit from below by the fire. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/eruption.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { Eruption } from \"@/components/eruption\"\n\n<div className=\"h-screen\">\n  <Eruption look=\"dusk\">\n    <h1>Your headline</h1>\n  </Eruption>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "cloud-falls",
+      "type": "registry:component",
+      "title": "Cloud Falls",
+      "description": "A sea of cloud pouring over a mountain ridge like a waterfall, lit by a low sun. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/cloud-falls.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { CloudFalls } from \"@/components/cloud-falls\"\n\n<div className=\"h-screen\">\n  <CloudFalls look=\"noon\">\n    <h1>Your headline</h1>\n  </CloudFalls>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "chrome-silk",
+      "type": "registry:component",
+      "title": "Chrome Silk",
+      "description": "Liquid metal falling in folds like heavy silk, reflecting a photo studio, with a thin rainbow film. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/chrome-silk.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ChromeSilk } from \"@/components/chrome-silk\"\n\n<div className=\"h-screen\">\n  <ChromeSilk look=\"violet\">\n    <h1>Your headline</h1>\n  </ChromeSilk>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "tall-grass",
+      "type": "registry:component",
+      "title": "Tall Grass",
+      "description": "A field of tall grass with the sun behind it. Eighty thousand blades, and gusts that cross the field as waves. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/tall-grass.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { TallGrass } from \"@/components/tall-grass\"\n\n<div className=\"h-screen\">\n  <TallGrass look=\"spring\">\n    <h1>Your headline</h1>\n  </TallGrass>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "fogged-window",
+      "type": "registry:component",
+      "title": "Fogged Window",
+      "description": "A steamed up window on a rainy evening. Drops slip and leave tracks, and your cursor wipes the mist away. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/fogged-window.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { FoggedWindow } from \"@/components/fogged-window\"\n\n<div className=\"h-screen\">\n  <FoggedWindow look=\"dusk\">\n    <h1>Your headline</h1>\n  </FoggedWindow>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "ring-caustic",
+      "type": "registry:component",
+      "title": "Ring Caustic",
+      "description": "A polished ring on paper, with light folding into bright curves inside it. Fourteen thousand rays, bounced and added up. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/ring-caustic.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { RingCaustic } from \"@/components/ring-caustic\"\n\n<div className=\"h-screen\">\n  <RingCaustic look=\"gold\">\n    <h1>Your headline</h1>\n  </RingCaustic>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "starfield",
+      "type": "registry:component",
+      "title": "Starfield",
+      "description": "The night sky far from any city: thousands of stars in their real colours, the Milky Way with its lanes of dust, and now and then a shooting star.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/starfield.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { Starfield } from \"@/components/starfield\"\n\n<Starfield />",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "engraved-postcard",
+      "type": "registry:component",
+      "title": "Engraved Postcard",
+      "description": "An old travel print that moves: a steel engraving, a sky of printed dots, a climbing sun, clouds and birds. Four places in India. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/engraved-postcard.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { EngravedPostcard } from \"@/components/engraved-postcard\"\n\n<div className=\"h-screen\">\n  <EngravedPostcard look=\"rose\">\n    <h1>Your headline</h1>\n  </EngravedPostcard>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "murmuration",
+      "type": "registry:component",
+      "title": "Murmuration",
+      "description": "Twenty thousand starlings turning as one over still water at dusk. The flock leans away from your cursor. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/murmuration.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { Murmuration } from \"@/components/murmuration\"\n\n<div className=\"h-screen\">\n  <Murmuration look=\"winter\">\n    <h1>Your headline</h1>\n  </Murmuration>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "velvet-curtain",
+      "type": "registry:component",
+      "title": "Velvet Curtain",
+      "description": "A heavy theatre curtain in a spotlight, breathing slightly. The light follows the cursor, and one prop draws the curtain open. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/velvet-curtain.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { VelvetCurtain } from \"@/components/velvet-curtain\"\n\n<div className=\"h-screen\">\n  <VelvetCurtain look=\"emerald\">\n    <h1>Your headline</h1>\n  </VelvetCurtain>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "sand-table",
+      "type": "registry:component",
+      "title": "Sand Table",
+      "description": "A steel ball drawing patterns in sand under a low lamp. Drag your cursor through it and the ball repairs it. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/sand-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { SandTable } from \"@/components/sand-table\"\n\n<div className=\"h-screen\">\n  <SandTable look=\"bone\">\n    <h1>Your headline</h1>\n  </SandTable>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "far-storm",
+      "type": "registry:component",
+      "title": "Far Storm",
+      "description": "A thunderstorm on the horizon, lit softly from inside, under a sky of stars. The light swells and never flashes hard. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/far-storm.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { FarStorm } from \"@/components/far-storm\"\n\n<div className=\"h-screen\">\n  <FarStorm look=\"teal\">\n    <h1>Your headline</h1>\n  </FarStorm>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1597,102 +2029,6 @@
       "meta": {
         "stage": "fill",
         "theme": "ink"
-      }
-    },
-    {
-      "name": "aurora-mesh",
-      "type": "registry:component",
-      "title": "Aurora Mesh",
-      "description": "Soft drifting colour like an aurora. One glow follows your pointer, the others wander.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/aurora-mesh.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { AuroraMesh } from \"@/components/aurora-mesh\"\n\n<div className=\"h-screen\">\n  <AuroraMesh color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </AuroraMesh>\n</div>",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "constellation",
-      "type": "registry:component",
-      "title": "Constellation",
-      "description": "Drifting points joined by thin lines. Near the pointer the lines reach for it, or the points flee.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/constellation.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { Constellation } from \"@/components/constellation\"\n\n<div className=\"h-screen\">\n  <Constellation color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </Constellation>\n</div>",
-      "meta": {
-        "stage": "fill",
-        "theme": "ember"
-      }
-    },
-    {
-      "name": "wave-lines",
-      "type": "registry:component",
-      "title": "Wave Lines",
-      "description": "Rows of lines that ripple like water. The pointer lifts or pinches the lines near it.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/wave-lines.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { WaveLines } from \"@/components/wave-lines\"\n\n<div className=\"h-screen\">\n  <WaveLines color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </WaveLines>\n</div>",
-      "meta": {
-        "stage": "fill",
-        "theme": "glacier"
-      }
-    },
-    {
-      "name": "compass-field",
-      "type": "registry:component",
-      "title": "Compass Field",
-      "description": "A field of tiny needles that all turn to face the pointer, or away from it.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/compass-field.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CompassField } from \"@/components/compass-field\"\n\n<div className=\"h-screen\">\n  <CompassField color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </CompassField>\n</div>",
-      "meta": {
-        "stage": "fill",
-        "theme": "terminal"
       }
     },
     {
@@ -2650,78 +2986,6 @@
           "404",
           "error page"
         ]
-      }
-    },
-    {
-      "name": "topo-lines",
-      "type": "registry:component",
-      "title": "Topo Lines",
-      "description": "A living topographic map: morphing terrain sliced into contour lines that bend around the pointer.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/topo-lines.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { TopoLines } from \"@/components/topo-lines\"\n\n<TopoLines levels={16} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "porcelain"
-      }
-    },
-    {
-      "name": "dot-globe",
-      "type": "registry:component",
-      "title": "Dot Globe",
-      "description": "A rotating globe of dots with carved continents and glowing arcs. Drag to spin it.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/dot-globe.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { DotGlobe } from \"@/components/dot-globe\"\n\n<DotGlobe arcs={6} />",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
-      }
-    },
-    {
-      "name": "starfield",
-      "type": "registry:component",
-      "title": "Starfield",
-      "description": "A quiet night sky: layered stars that twinkle, drift and shift with the pointer.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/starfield.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { Starfield } from \"@/components/starfield\"\n\n<Starfield />",
-      "meta": {
-        "stage": "fill",
-        "theme": "obsidian"
       }
     },
     {
@@ -4657,30 +4921,6 @@
       "meta": {
         "stage": "fill",
         "theme": "reroot"
-      }
-    },
-    {
-      "name": "candle-field",
-      "type": "registry:component",
-      "title": "Candle Field",
-      "description": "A live candlestick chart drawn as a background. Candles drift left, short runs light up in a highlight colour, and the ones under the pointer glow. Warm light rises from the bottom edge.",
-      "categories": [
-        "backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/quarry/candle-field.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "import { CandleField } from \"@/components/candle-field\"\n\n<div className=\"h-screen\">\n  <CandleField highlight=\"#ff2a2a\" ground=\"#050505\">\n    <h1>Built for traders</h1>\n  </CandleField>\n</div>",
-      "meta": {
-        "stage": "fill",
-        "theme": "noir"
       }
     },
     {
