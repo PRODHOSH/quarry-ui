@@ -313,7 +313,7 @@ export function Example({ title = "Hello", className }: { title?: string; classN
 export default function Hero() {
   return (
     <div className="h-screen">
-      <MoltenGlass look="violet">
+      <MoltenGlass look="magenta">
         <h1>Your headline</h1>
       </MoltenGlass>
     </div>
@@ -323,9 +323,9 @@ export default function Hero() {
         { t: "h3", text: "Controls" },
         { t: "p", text: "The preview on every background page has controls for its props: colour, speed, density, cursor behaviour. Set them until it looks right, then copy the values into your code." },
         { t: "h3", text: "Looks" },
-        { t: "p", text: "The picture backgrounds, such as Firefly Valley, Molten Glass or Palm Shadow, come with four named looks. Pass look=\"violet\", or give your own list in colors. The order of the colours is written in the comment at the top of each file." },
+        { t: "p", text: "The picture backgrounds, such as Firefly Valley, Molten Glass or Palm Shadow, come with four named looks. Pass look=\"magenta\", or give your own list in colors. The order of the colours is written in the comment at the top of each file." },
         { t: "h3", text: "Pictures" },
-        { t: "p", text: "Chalk Coast, Blossom Lake, Firefly Valley and Engraved Postcard use painted pictures. They load from this site while you try them out. Before you ship, copy the files from public/backgrounds in the repository into your own public folder, then pass the folder as from, or the picture as image for the postcard." },
+        { t: "p", text: "Some backgrounds and footers are built on a picture: Liquid Chrome, Alpine Chapel, Marble Coast, Firefly Valley and others. The pictures load from this site while you try them out. Before you ship, copy the files from public/backgrounds or public/footers in the repository into your own public folder, then pass the folder as from, or the picture as image for the postcard." },
         { t: "h3", text: "Performance" },
         {
           t: "list",

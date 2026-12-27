@@ -1552,6 +1552,246 @@
       }
     },
     {
+      "name": "liquid-chrome",
+      "type": "registry:component",
+      "title": "Liquid Chrome",
+      "description": "Ribbons of liquid chrome with reflections that run along the metal while a slow light passes over them. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/liquid-chrome.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LiquidChrome } from \"@/components/liquid-chrome\"\n\n<div className=\"h-screen\">\n  <LiquidChrome look=\"ember\">\n    <h1>Your headline</h1>\n  </LiquidChrome>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "light-beams",
+      "type": "registry:component",
+      "title": "Light Beams",
+      "description": "Wide shafts of coloured light that lean across the frame, bend a little and slide past each other. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/light-beams.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LightBeams } from \"@/components/light-beams\"\n\n<div className=\"h-screen\">\n  <LightBeams look=\"ice\">\n    <h1>Your headline</h1>\n  </LightBeams>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "marble-coast",
+      "type": "registry:component",
+      "title": "Marble Coast",
+      "description": "An engraved Mediterranean headland. The sea moves, the volcano smokes, clouds swell and coral petals fall. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/marble-coast.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { MarbleCoast } from \"@/components/marble-coast\"\n\n<div className=\"h-screen\">\n  <MarbleCoast look=\"sunset\">\n    <h1>Your headline</h1>\n  </MarbleCoast>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "steel-ribbon",
+      "type": "registry:component",
+      "title": "Steel Ribbon",
+      "description": "Wide bands of brushed steel seen from very close. Studio light travels across each band at its own pace. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/steel-ribbon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { SteelRibbon } from \"@/components/steel-ribbon\"\n\n<div className=\"h-screen\">\n  <SteelRibbon look=\"rosegold\">\n    <h1>Your headline</h1>\n  </SteelRibbon>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "alpine-chapel",
+      "type": "registry:component",
+      "title": "Alpine Chapel",
+      "description": "A stone chapel over a flower meadow at golden hour. Gusts cross the grass, thin clouds pass and seeds float by. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/alpine-chapel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { AlpineChapel } from \"@/components/alpine-chapel\"\n\n<div className=\"h-screen\">\n  <AlpineChapel look=\"morning\">\n    <h1>Your headline</h1>\n  </AlpineChapel>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "petal-light",
+      "type": "registry:component",
+      "title": "Petal Light",
+      "description": "Thin petals lit from behind like an x-ray of a flower. They breathe, and the lamp behind them follows your cursor. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/petal-light.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PetalLight } from \"@/components/petal-light\"\n\n<div className=\"h-screen\">\n  <PetalLight look=\"orchid\">\n    <h1>Your headline</h1>\n  </PetalLight>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "soft-folds",
+      "type": "registry:component",
+      "title": "Soft Folds",
+      "description": "Large folds of frosted glass that slide over each other while light runs along their edges. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/soft-folds.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { SoftFolds } from \"@/components/soft-folds\"\n\n<div className=\"h-screen\">\n  <SoftFolds look=\"lilac\">\n    <h1>Your headline</h1>\n  </SoftFolds>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "dark-bouquet",
+      "type": "registry:component",
+      "title": "Dark Bouquet",
+      "description": "A dark painted bouquet that is alive. The heads nod, a lamp follows your cursor and loose petals drift past. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/dark-bouquet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { DarkBouquet } from \"@/components/dark-bouquet\"\n\n<div className=\"h-screen\">\n  <DarkBouquet look=\"moonlit\">\n    <h1>Your headline</h1>\n  </DarkBouquet>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "light-column",
+      "type": "registry:component",
+      "title": "Light Column",
+      "description": "One tall beam of light that curves through the dark like silk and leans towards your cursor. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/light-column.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LightColumn } from \"@/components/light-column\"\n\n<div className=\"h-screen\">\n  <LightColumn look=\"azure\">\n    <h1>Your headline</h1>\n  </LightColumn>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
+      "name": "velvet-glow",
+      "type": "registry:component",
+      "title": "Velvet Glow",
+      "description": "A deep, soft pool of light with fine film grain. Two glows turn around each other behind your text. Four looks, or your own colours.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/velvet-glow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { VelvetGlow } from \"@/components/velvet-glow\"\n\n<div className=\"h-screen\">\n  <VelvetGlow look=\"indigo\">\n    <h1>Your headline</h1>\n  </VelvetGlow>\n</div>",
+      "meta": {
+        "stage": "fill",
+        "theme": "obsidian"
+      }
+    },
+    {
       "name": "firefly-valley",
       "type": "registry:component",
       "title": "Firefly Valley",

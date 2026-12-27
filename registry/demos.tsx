@@ -38,6 +38,16 @@ import { BlackGloss } from "./quarry/black-gloss";
 import { ChalkCoast } from "./quarry/chalk-coast";
 import { BlossomLake } from "./quarry/blossom-lake";
 import { FireflyValley } from "./quarry/firefly-valley";
+import { LiquidChrome } from "./quarry/liquid-chrome";
+import { LightBeams } from "./quarry/light-beams";
+import { MarbleCoast } from "./quarry/marble-coast";
+import { SteelRibbon } from "./quarry/steel-ribbon";
+import { AlpineChapel } from "./quarry/alpine-chapel";
+import { PetalLight } from "./quarry/petal-light";
+import { SoftFolds } from "./quarry/soft-folds";
+import { DarkBouquet } from "./quarry/dark-bouquet";
+import { LightColumn } from "./quarry/light-column";
+import { VelvetGlow } from "./quarry/velvet-glow";
 import { PalmShadow } from "./quarry/palm-shadow";
 import { GlassSash } from "./quarry/glass-sash";
 import { Eruption } from "./quarry/eruption";
@@ -333,6 +343,7 @@ const bg = (C: ComponentType<Record<string, unknown>>, title: string, hint: stri
 /** The picture backgrounds: a headline where the scene is calm, dark on the bright looks and light on the others. */
 const PLACE = {
   left: "justify-center",
+  right: "items-end justify-end pb-[8%] text-right",
   low: "justify-end pb-[7%]",
   mid: "justify-end pb-[18%]",
   top: "justify-start pt-[9%]",
@@ -342,7 +353,7 @@ const scenic = (C: ComponentType<Record<string, unknown>>, title: string, line: 
   function ScenicDemo(props: Record<string, unknown>) {
     const ink = dark.includes((props.look as string) ?? first);
     return (
-      <C {...props} className="h-[34rem]">
+      <C {...props} className="h-[36rem]">
         <div className={cn("flex h-full min-h-[inherit] flex-col px-[7%]", PLACE[place], ink ? "text-[#17161c]" : "text-white")}>
           <div className={cn("w-fit", place === "card" && "rounded-3xl bg-white p-7 text-[#17161c] sm:p-9")}>
             <h3 className="max-w-[11ch] text-balance text-4xl font-medium leading-[1.02] tracking-tight sm:text-6xl">{title}</h3>
@@ -356,6 +367,10 @@ const scenic = (C: ComponentType<Record<string, unknown>>, title: string, line: 
 const local = (C: ComponentType<Record<string, unknown>>) =>
   function LocalPainting(props: Record<string, unknown>) {
     return <C {...props} from="/backgrounds/painted/" />;
+  };
+const living = (C: ComponentType<Record<string, unknown>>) =>
+  function LivingPicture(props: Record<string, unknown>) {
+    return <C {...props} from="/backgrounds/living/" />;
   };
 const LocalPostcard = (props: Record<string, unknown>) => <EngravedPostcard {...props} image={`/backgrounds/postcard/${props.place ?? "ghats"}.webp`} />;
 
@@ -561,6 +576,16 @@ export const DEMOS: Record<string, ComponentType> = {
   "chalk-coast": scenic(local(ChalkCoast as ComponentType<Record<string, unknown>>), "Take the coast path", "Wind, sea light and slow clouds.", [], "left", "noon"),
   "blossom-lake": scenic(local(BlossomLake as ComponentType<Record<string, unknown>>), "Stay a little longer", "Petals, mist and still water.", ["sunset", "dawn"], "left", "sunset"),
   "firefly-valley": scenic(local(FireflyValley as ComponentType<Record<string, unknown>>), "Home before dark", "A light in the window, and a few in the grass.", [], "left", "dusk"),
+  "liquid-chrome": scenic(living(LiquidChrome as ComponentType<Record<string, unknown>>), "Made to move", "Reflections that never stop running.", [], "top", "ultraviolet"),
+  "light-beams": scenic(LightBeams as ComponentType<Record<string, unknown>>, "Bright ideas, on time", "Wide shafts of light, all code.", ["pistachio"], "right", "ember"),
+  "marble-coast": scenic(living(MarbleCoast as ComponentType<Record<string, unknown>>), "Everything old is new", "Four inks, one sea, falling petals.", [], "top", "petrol"),
+  "steel-ribbon": scenic(living(SteelRibbon as ComponentType<Record<string, unknown>>), "Built to be touched", "Brushed steel and one travelling light.", ["steel", "rosegold", "champagne"], "top", "steel"),
+  "alpine-chapel": scenic(living(AlpineChapel as ComponentType<Record<string, unknown>>), "The last hour of sun", "Wind in the grass, seeds in the light.", ["golden", "morning", "rose"], "top", "golden"),
+  "petal-light": scenic(living(PetalLight as ComponentType<Record<string, unknown>>), "Skin deep", "One flower, lit from behind.", [], "top", "coral"),
+  "soft-folds": scenic(living(SoftFolds as ComponentType<Record<string, unknown>>), "Quiet by design", "Frosted glass in morning light.", ["dawn", "lilac", "mint", "dusk"], "top", "dawn"),
+  "dark-bouquet": scenic(living(DarkBouquet as ComponentType<Record<string, unknown>>), "Fresh every Friday", "Painted flowers that nod in the draught.", [], "left", "coral"),
+  "light-column": scenic(LightColumn as ComponentType<Record<string, unknown>>, "One clear signal", "A single beam, bending like silk.", [], "left", "lime"),
+  "velvet-glow": scenic(VelvetGlow as ComponentType<Record<string, unknown>>, "Say it softly", "Two glows and a little film grain.", ["peach"], "left", "plum"),
   "palm-shadow": scenic(PalmShadow as ComponentType<Record<string, unknown>>, "Slow mornings, warm walls", "Sun through a window, and the palms outside.", ["linen"], "left", "linen"),
   "glass-sash": scenic(GlassSash as ComponentType<Record<string, unknown>>, "Clear by design", "A ribbon of blown glass, turning in the light.", ["lagoon", "amber", "orchid"], "low", "lagoon"),
   "eruption": scenic(Eruption as ComponentType<Record<string, unknown>>, "The mountain is awake", "Real ground, real smoke, thousands of sparks.", [], "left", "night"),

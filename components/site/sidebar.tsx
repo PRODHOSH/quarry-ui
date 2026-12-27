@@ -18,6 +18,7 @@ import { Binary as IBinary, FileQuestion as IFileQuestion, Ghost as IGhost, Moun
 
 import { BadgeDollarSign as IBadgeDollarSign, Bell as IBell, Building2 as IBuilding2, CaseSensitive as ICaseSensitive, CirclePlay as ICirclePlay, Clapperboard as IClapperboard, Columns3 as IColumns3, Flashlight as IFlashlight, Hash as IHash, Highlighter as IHighlighter, Images as IImages, ListOrdered as IListOrdered, ListPlus as IListPlus, Menu as IMenu, MessageSquareQuote as IMessageSquareQuote, PanelBottom as IPanelBottom, PanelsTopLeft as IPanelsTopLeft, RefreshCcw as IRefreshCcw, ScanEye as IScanEye, SearchCheck as ISearchCheck, SunMoon as ISunMoon, Terminal as ITerminal, Users as IUsers, UsersRound as IUsersRound } from "lucide-react";
 
+import { Waypoints as BWaypoints, Flashlight as BFlashlight, Landmark as BLandmark, Spline as BSpline, Church as BChurch, Flower as BFlower, Layers3 as BLayers3, Rose as BRose, Cylinder as BCylinder, CircleDot as BCircleDot } from "lucide-react";
 import { Droplets as BDroplets, Layers2 as BLayers2, Sailboat as BSailboat, Flower2 as BFlower2, House as BHouse, TreePalm as BTreePalm, Wind as BWind, Flame as BFlame, Mountain as BMountain, Waves as BWaves, Wheat as BWheat, CloudRain as BCloudRain, Gem as BGem, Stamp as BStamp, Bird as BBird, Theater as BTheater, Shell as BShell, CloudLightning as BCloudLightning } from "lucide-react";
 
 import { useMemo, useState } from "react";
@@ -100,6 +101,16 @@ export const ICONS: Record<string, LucideIcon> = {
   "chalk-coast": BSailboat,
   "blossom-lake": BFlower2,
   "firefly-valley": BHouse,
+  "liquid-chrome": BWaypoints,
+  "light-beams": BFlashlight,
+  "marble-coast": BLandmark,
+  "steel-ribbon": BSpline,
+  "alpine-chapel": BChurch,
+  "petal-light": BFlower,
+  "soft-folds": BLayers3,
+  "dark-bouquet": BRose,
+  "light-column": BCylinder,
+  "velvet-glow": BCircleDot,
   "palm-shadow": BTreePalm,
   "glass-sash": BWind,
   "eruption": BFlame,
