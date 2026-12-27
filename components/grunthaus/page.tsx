@@ -23,7 +23,7 @@ export function GrunthausPage() {
     <div data-site className="bg-[var(--acid)] font-[family-name:var(--font-hanken)] text-[var(--ink)] antialiased [color-scheme:light] [--acid:#dff42e] [--chalk:#f6f5ea] [--ink:#15150f] [--red:#c8281a] selection:bg-[var(--ink)] selection:text-[var(--acid)]">
       <Nav />
       <main>
-        <Film mount={mount} poster={`${ASSETS}/poster.webp`} posterClassName="object-[62%_50%]" screens={13} className="bg-[var(--acid)] text-[var(--ink)]">
+        <Film clear mount={mount} poster={`${ASSETS}/poster.webp`} posterClassName="object-[62%_50%]" screens={13} className="bg-[var(--acid)] text-[var(--ink)]">
           <Weight />
           <Words />
         </Film>

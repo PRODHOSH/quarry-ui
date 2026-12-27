@@ -21,6 +21,8 @@ type Props = {
   poster?: string;
   /** For example `object-[72%_50%]`, to keep the subject in view on narrow screens. */
   posterClassName?: string;
+  /** Set this when the canvas is see-through: the first picture then leaves once the film runs. */
+  clear?: boolean;
   /** Length of the film in screens of scrolling. */
   screens?: number;
   className?: string;
@@ -29,7 +31,7 @@ type Props = {
 };
 
 /** A pinned, full screen film that plays as the visitor scrolls through it. */
-export function Film({ mount, poster, posterClassName, screens = 9, className, canvasClassName, children }: Props) {
+export function Film({ mount, poster, posterClassName, clear, screens = 9, className, canvasClassName, children }: Props) {
   const track = useRef<HTMLElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -60,7 +62,7 @@ export function Film({ mount, poster, posterClassName, screens = 9, className, c
       <div ref={screen} data-film={state} className={cn("group/film sticky top-0 h-svh w-full overflow-hidden", state !== "ready" && "[&_[data-beat]:not([data-beat^='-'])]:invisible")}>
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover", posterClassName)} />
+          <img src={poster} alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover", clear && "transition-opacity duration-700", clear && state === "ready" && "opacity-0", posterClassName)} />
         )}
         <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 size-full transition-opacity duration-700", state === "ready" ? "opacity-100" : "opacity-0", canvasClassName)} />
         {children}
