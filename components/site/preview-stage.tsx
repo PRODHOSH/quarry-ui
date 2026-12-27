@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Moon, RotateCcw, Sun } from "lucide-react";
+import { useRef, useState } from "react";
+import { Maximize, Moon, RotateCcw, Sun } from "lucide-react";
 import { DEMOS } from "@/registry/demos";
 import { PLAYGROUNDS, type Control } from "@/registry/playgrounds";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,7 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false, u
   const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => v !== defaults[k]));
   const touched = Object.keys(changed).length > 0;
   const yours = usage && touched ? withSettings(usage, changed) : "";
+  const screen = useRef<HTMLDivElement>(null);
   const set = (key: string, v: unknown) => setValues((cur) => ({ ...cur, [key]: v }));
 
   return (
@@ -37,9 +38,19 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false, u
             type="button"
             onClick={() => setRun((n) => n + 1)}
             aria-label="Replay"
+            title="Replay"
             className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <RotateCcw className="size-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => screen.current?.requestFullscreen?.().catch(() => {})}
+            aria-label="Full screen"
+            title="Full screen, Escape to leave"
+            className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <Maximize className="size-3.5" />
           </button>
           <div className={cn("flex rounded-md bg-muted p-0.5", theme && "hidden")}>
             {(["light", "dark"] as const).map((option) => (
@@ -64,7 +75,9 @@ export function PreviewStage({ name, stage, theme, tall = false, wide = false, u
       </div>
 
       <div
+        ref={screen}
         className={cn(
+          "[&:fullscreen]:overflow-y-auto [&:fullscreen]:[&>div]:min-h-full",
           !theme && scheme,
           wide ? "relative overflow-hidden bg-background text-foreground" : tall ? "relative h-[44rem] overflow-hidden bg-background text-foreground" : "relative h-[34rem] overflow-y-auto bg-background text-foreground scrollbar-none",
           stage === "center" && "bg-dots"

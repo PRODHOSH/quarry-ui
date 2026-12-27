@@ -107,7 +107,7 @@ function Warm() {
               <div className="group overflow-hidden rounded-[24px]" style={{ background: p.back }}>
                 <div role="img" aria-label={p.name} className="mx-auto aspect-square w-[86%] bg-[length:300%_200%] drop-shadow-[0_18px_14px_rgb(71_16_19/0.32)] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:rotate-[14deg] motion-reduce:transition-none" style={{ backgroundImage: `url(${ASSETS}/pastry.webp)`, backgroundPosition: `${(p.cell % 3) * 50}% ${Math.floor(p.cell / 3) * 100}%` }} />
               </div>
-              <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div><h3 className="text-[19px] font-bold leading-tight md:text-[23px]">{p.name}</h3><p className="mt-1 text-[17px] tabular-nums">€{p.price.toFixed(2)}, out at {p.out}</p></div>
                 <div className="flex items-center gap-2"><button type="button" onClick={() => change(i, -1)} disabled={!tray[i]} aria-label={`One ${p.name} less`} className={cn(round, "disabled:pointer-events-none disabled:opacity-35")}>-</button><span className="w-7 text-center text-[19px] font-bold tabular-nums">{tray[i]}</span><button type="button" onClick={() => change(i, 1)} aria-label={`One more ${p.name}`} className={round}>+</button></div>
               </div>

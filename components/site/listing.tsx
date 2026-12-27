@@ -1,67 +1,49 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ComponentCard } from "@/components/site/component-card";
+import { Gallery } from "@/components/site/gallery";
 import { KindTabs } from "@/components/site/kind-tabs";
-import { GroupHeading, PageHeader } from "@/components/site/page-header";
-import { PreviewToggle } from "@/components/site/preview-toggle";
+import { PageHeader } from "@/components/site/page-header";
 import type { KindGroup } from "@/lib/kinds";
+import { byBest, toEntry } from "@/lib/rank";
 import { getKinds, itemsOf, type Owner, type RegistryItem } from "@/lib/registry";
-import { cn } from "@/lib/utils";
 
-const COPY: Record<Owner, { title: string; all: string; text: string }> = {
-  components: { title: "Components", all: "All components", text: "Each one is a single file that you copy into your project and change as you like. Everything you see here is a recording of the real thing being used." },
-  templates: { title: "Templates", all: "All templates", text: "Whole websites and apps. Install one, change the words and pictures, and put it online." },
-  backgrounds: { title: "Backgrounds", all: "All backgrounds", text: "Moving scenes for a hero or a whole page. They answer to the pointer, rest when they are off screen and stay still for people who ask for less motion." },
-  loaders: { title: "Loaders", all: "All loaders", text: "Small loading motions for buttons, lists and whole screens. One file each, in your own text colour. These are running, not filmed." },
+const COPY: Record<Owner, { title: string; one: string; many: string; text: string }> = {
+  components: { title: "Components", one: "component", many: "components", text: "Each one is a single file that you copy into your project and change as you like." },
+  templates: { title: "Templates", one: "template", many: "templates", text: "Whole sites and apps. Install one, change the words and pictures, and put it online." },
+  backgrounds: { title: "Backgrounds", one: "background", many: "backgrounds", text: "Moving scenes for a hero or a whole page. They answer to the pointer and rest when nobody is looking." },
+  loaders: { title: "Loaders", one: "loader", many: "loaders", text: "Small motions for buttons, lists and whole screens, in your own text colour." },
 };
 
-const GRID: Record<Owner, string> = {
-  components: "gap-x-5 gap-y-6 sm:grid-cols-2 2xl:grid-cols-3",
-  templates: "gap-x-6 gap-y-8 md:grid-cols-2",
-  backgrounds: "gap-x-5 gap-y-6 sm:grid-cols-2 2xl:grid-cols-3",
-  loaders: "grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5 sm:gap-y-6 md:grid-cols-3 2xl:grid-cols-4",
-};
+/** What a card says under its name: the trade of a template, the kind of anything else. */
+export const kindLabel = (i: RegistryItem, owner: Owner, kind?: string) => (owner === "templates" ? (i.meta.tags?.includes("Landing page") ? i.meta.tags.at(-1)! : "App") : kind ?? (owner === "loaders" ? "Loader" : ""));
 
-function Cards({ owner, items, first = false }: { owner: Owner; items: RegistryItem[]; first?: boolean }) {
-  return (
-    <ul className={cn("grid", GRID[owner])}>
-      {items.map((i, n) => (
-        <li key={i.name} className="min-w-0">
-          <ComponentCard name={i.name} title={i.title} note={owner === "templates" ? i.description : undefined} stage={i.meta.stage} theme={i.meta.theme} base={`/${owner}`} priority={first && n < 2} />
-        </li>
-      ))}
-    </ul>
-  );
+export function entriesOf(owner: Owner, only?: KindGroup) {
+  const kindOf = new Map(getKinds(owner).flatMap((k) => k.items.map((i) => [i.name, k.title] as const)));
+  return byBest(only ? only.items : itemsOf(owner)).map((i) => toEntry(i, owner, kindLabel(i, owner, only ? undefined : kindOf.get(i.name))));
 }
 
-/** /components, /templates, /backgrounds and /loaders: everything in the section, kind by kind. */
+/** /components, /templates, /backgrounds and /loaders: everything in the section on one wall. */
 export function SectionListing({ owner, children }: { owner: Owner; children?: ReactNode }) {
   const kinds = getKinds(owner), copy = COPY[owner];
   return (
     <>
-      <PageHeader title={copy.title} text={copy.text}><PreviewToggle /></PageHeader>
+      <PageHeader title={copy.title} text={copy.text} />
       {kinds.length > 0 && <KindTabs base={`/${owner}`} all="All" kinds={kinds} />}
       {children}
-      {kinds.length === 0 && <div className="mt-10"><Cards owner={owner} items={itemsOf(owner)} first /></div>}
-      {kinds.map((k, n) => (
-        <section key={k.id} aria-labelledby={k.id} className={n ? "mt-16" : "mt-8 lg:mt-10"}>
-          <GroupHeading id={k.id} title={<Link href={`/${owner}/${k.id}`} className="underline-offset-4 hover:underline">{k.title}</Link>} text={k.text} aside={k.items.length} />
-          <Cards owner={owner} items={k.items} first={n === 0} />
-        </section>
-      ))}
+      <div className="mt-4"><Gallery entries={entriesOf(owner)} one={copy.one} many={copy.many} wide={owner === "templates"} /></div>
     </>
   );
 }
 
 /** One kind on a page of its own, such as /components/footers, with the way to the next kind at the end. */
 export function KindListing({ owner, kind }: { owner: Owner; kind: KindGroup }) {
-  const kinds = getKinds(owner), next = kinds[(kinds.findIndex((k) => k.id === kind.id) + 1) % kinds.length];
+  const kinds = getKinds(owner), next = kinds[(kinds.findIndex((k) => k.id === kind.id) + 1) % kinds.length], copy = COPY[owner];
   return (
     <>
-      <PageHeader title={kind.title} text={kind.text}><PreviewToggle /></PageHeader>
+      <PageHeader title={kind.title} text={kind.text} />
       <KindTabs base={`/${owner}`} all="All" kinds={kinds} here={kind.id} />
-      <div className="mt-8 lg:mt-10"><Cards owner={owner} items={kind.items} first /></div>
+      <div className="mt-4"><Gallery entries={entriesOf(owner, kind)} one={copy.one} many={copy.many} wide={owner === "templates"} /></div>
       {next.id !== kind.id && <NextKind href={`/${owner}/${next.id}`} title={next.title} text={next.text} />}
     </>
   );

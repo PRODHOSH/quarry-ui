@@ -29,7 +29,7 @@ export function Cinema({ reels }: { reels: Reel[] }) {
   // Keep the chosen film in view in the strip, without moving the page itself.
   useEffect(() => {
     const list = strip.current, item = list?.children[at] as HTMLElement | undefined;
-    if (list && item) list.scrollTo({ left: item.offsetLeft - (list.clientWidth - item.clientWidth) / 2, behavior: on ? "smooth" : "instant" });
+    if (list && item) list.scrollTo({ left: item.offsetLeft - (list.clientWidth - item.clientWidth) / 2, top: item.offsetTop - (list.clientHeight - item.clientHeight) / 2, behavior: on ? "smooth" : "instant" });
   }, [at, on]);
 
   return (
@@ -46,7 +46,8 @@ export function Cinema({ reels }: { reels: Reel[] }) {
         )}
       </Link>
 
-      <ul ref={strip} aria-label="Choose a template to watch" className="relative -mx-4 flex min-w-0 gap-3 overflow-x-auto px-4 pb-1 scrollbar-none sm:-mx-8 sm:px-8 xl:mx-0 xl:flex-col xl:justify-between xl:gap-0 xl:overflow-visible xl:p-0">
+      <div className="relative min-w-0">
+      <ul ref={strip} aria-label="Choose a template to watch" className="relative -mx-4 flex min-w-0 gap-3 overflow-x-auto px-4 pb-1 scrollbar-none sm:-mx-8 sm:px-8 xl:absolute xl:inset-0 xl:mx-0 xl:flex-col xl:gap-2 xl:overflow-y-auto xl:overscroll-contain xl:p-0 xl:[mask-image:linear-gradient(to_bottom,transparent,#000_1rem,#000_calc(100%-3rem),transparent)]">
         {reels.map((r, i) => (
           <li key={r.name} className="w-36 shrink-0 xl:w-auto xl:shrink">
             <button type="button" onClick={() => setAt(i)} aria-pressed={i === at} className={cn("group/reel w-full text-left transition-colors xl:flex xl:items-center xl:gap-4", i !== at && "text-muted-foreground hover:text-foreground")}>
@@ -63,6 +64,7 @@ export function Cinema({ reels }: { reels: Reel[] }) {
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

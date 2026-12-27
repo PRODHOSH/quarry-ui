@@ -42,7 +42,7 @@ export function HomeHero() {
   }, [scene]);
 
   return (
-    <section aria-label="Introduction" className="relative isolate flex min-h-[min(44rem,calc(100svh-8rem))] flex-col justify-between overflow-hidden rounded-2xl bg-[#101216] p-5 text-white sm:p-8 lg:p-12">
+    <section aria-label="Introduction" className="relative isolate flex min-h-[min(40rem,calc(100svh-13rem))] flex-col justify-between overflow-hidden rounded-2xl bg-[#101216] p-5 text-white sm:p-8 lg:p-12">
       <Image src={`/backgrounds/living/${scene.still}.webp`} alt="" fill preload={at === 0} sizes="(min-width: 1600px) 1520px, 100vw" className="-z-20 object-cover" style={{ objectPosition: scene.at }} />
       {ready === scene.name && (
         <div key={scene.name} className="scene-in absolute inset-0 -z-10">
@@ -55,8 +55,8 @@ export function HomeHero() {
         <h1 className="text-balance text-[2.75rem] font-medium leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl">Moving parts for React websites</h1>
         <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-white/85 sm:text-lg">Components, templates and live backgrounds. Copy one into your project and the code is yours to change.</p>
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <Link href="/components" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-black transition-colors hover:bg-white/85">Browse components</Link>
-          <Link href="/templates" className="inline-flex h-11 items-center rounded-full border border-white/30 bg-black/25 px-5 text-sm font-medium transition-colors hover:bg-black/45">See templates</Link>
+          <Link href="/templates" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-black transition-colors hover:bg-white/85">See the templates</Link>
+          <Link href="/components" className="inline-flex h-11 items-center rounded-full border border-white/30 bg-black/25 px-5 text-sm font-medium transition-colors hover:bg-black/45">Browse components</Link>
         </div>
       </div>
 

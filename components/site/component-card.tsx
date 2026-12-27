@@ -1,8 +1,25 @@
+"use client";
+
+import { Check, Terminal } from "lucide-react";
+import { useState } from "react";
 import { BookmarkButton } from "@/components/auth/bookmark-button";
 import { ComponentThumb } from "@/components/site/component-thumb";
 import { IntentLink } from "@/components/site/intent-link";
+import { PACKAGE_MANAGERS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { ThemeId } from "@/lib/themes";
+
+/** Copies the install command straight from the card, for people who already know what they want. */
+function QuickCopy({ name }: { name: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => navigator.clipboard.writeText(PACKAGE_MANAGERS.npm(name)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }, () => {});
+  const Icon = copied ? Check : Terminal;
+  return (
+    <button type="button" onClick={copy} aria-label={`Copy the install command for ${name}`} className="absolute bottom-2.5 right-2.5 z-20 hidden h-8 items-center gap-1.5 rounded-lg bg-black/80 px-2.5 text-xs font-medium text-white opacity-0 transition-opacity duration-150 hover:bg-black focus-visible:opacity-100 group-hover:opacity-100 pointer-fine:flex">
+      <Icon className="size-3.5" /> {copied ? "Copied" : "Copy command"}
+    </button>
+  );
+}
 
 /** The item running, its name and a way to save it. The link covers the card as a sibling, so the button stays usable. */
 export function ComponentCard({
@@ -13,6 +30,7 @@ export function ComponentCard({
   theme,
   base = "/components",
   tall = false,
+  fresh = false,
   priority = false,
   className,
 }: {
@@ -26,21 +44,24 @@ export function ComponentCard({
   base?: string;
   /** Fills the height of its grid cell. */
   tall?: boolean;
+  /** One of the latest arrivals. */
+  fresh?: boolean;
   /** Load the picture first. For cards at the top of a page. */
   priority?: boolean;
   className?: string;
 }) {
   return (
     <div className={cn("group relative", tall && "flex h-full flex-col", className)}>
-      <div className={cn("overflow-hidden rounded-xl border transition-colors duration-200 group-hover:border-foreground/35", tall && "grow")}>
+      <div className={cn("relative overflow-hidden rounded-xl border transition-colors duration-200 group-hover:border-foreground/35", tall && "grow")}>
         <ComponentThumb name={name} stage={stage} theme={theme} live={base === "/loaders"} priority={priority} className={tall ? "h-full" : undefined} />
+        {base !== "/loaders" && <QuickCopy name={name} />}
       </div>
-      <div className="mt-2 flex min-h-9 items-center justify-between gap-3">
+      <div className="mt-2.5 flex min-h-9 items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">{title}</p>
-          {note && <p className="line-clamp-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{note}</p>}
+          <p className="flex items-center gap-2 text-sm font-medium"><span className="truncate">{title}</span>{fresh && <span className="rounded-md bg-accent px-1.5 py-px text-xs font-normal text-muted-foreground">New</span>}</p>
+          {note && <p className="truncate text-[0.8125rem] leading-relaxed text-muted-foreground">{note}</p>}
         </div>
-        <BookmarkButton kind={base.replace("/", "") as "components"} slug={name} variant="quiet" className="relative z-20 -mr-2 self-start" />
+        <BookmarkButton kind={base.replace("/", "") as "components"} slug={name} variant="quiet" className="relative z-20 -mr-2 -mt-1.5" />
       </div>
       <IntentLink href={`${base}/${name}`} aria-label={title} className="absolute inset-0 z-10 rounded-xl" />
     </div>

@@ -5,28 +5,25 @@ import { AskDemo } from "@/components/home/ask";
 import { Cinema } from "@/components/home/cinema";
 import { HomeHero } from "@/components/home/hero";
 import { SavedStrip } from "@/components/home/saved-strip";
-import { ComponentCard } from "@/components/site/component-card";
 import { ComponentThumb } from "@/components/site/component-thumb";
+import { Gallery } from "@/components/site/gallery";
+import { entriesOf, kindLabel } from "@/components/site/listing";
 import { GroupHeading } from "@/components/site/page-header";
 import { getDesignCards } from "@/lib/design";
 import { getItem, getItems, getKinds, ownerOf } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
-const NEW = ["lock-code", "ridge-clock", "wall-calendar", "paper-shredder", "tape-measure"];
-const FAVOURITES = ["record-crate", "map-menu", "not-found-stone", "zip-reveal", "clothesline", "sticker-sheet"];
-const REELS: [string, string][] = [["the-long-dusk", "A hotel by the sea"], ["long-pour", "A café"], ["nila-raman", "A student portfolio"], ["foldaway", "Small group trips"], ["ninebore", "A machine shop"], ["halfpast", "An event company"], ["flockdesk", "A software startup"], ["sundial-house", "New homes"]];
+/** The order of the wall on the home page. Everything else follows in the recommended order. */
+const FIRST = ["clothesline", "the-long-dusk", "zip-reveal", "chrome-silk", "map-menu", "nila-raman", "balloon-type", "lighthouse-footer", "ring-caustic", "stitch-type", "foldaway", "image-trail", "pool-footer", "contact-sheet", "not-found-stone", "alpine-footer", "ninebore", "liquid-chrome", "harvest-footer", "record-crate"];
+const REELS = ["long-pour", "the-long-dusk", "nila-raman", "foldaway", "ninebore", "halfpast", "oyane", "sundial-house", "flockdesk", "grunthaus", "corvelle", "field-day", "studio-hessian", "tizzone", "tickle", "ines-varga", "proofwell", "ondee", "aperta", "mintwell"];
 /** The component that stands for each kind. */
 const FACES: Record<string, string> = { heroes: "night-watch-hero", type: "balloon-type", navigation: "string-nav", cards: "lenticular-card", scroll: "service-path", interactions: "pull-cord", forms: "letter-form", footers: "whale-footer", "not-found": "not-found-contour" };
-const WALL = ["alpine-chapel", "dark-bouquet", "blossom-lake", "steel-ribbon", "petal-light", "firefly-valley"];
-const LOADERS = ["newtons-cradle", "helix-loader", "morphing-shapes", "cardio-loader", "metronome-loader", "grid-matrix"];
 const BRANDS = ["stripe", "vercel", "linear", "notion", "claude", "airbnb", "ferrari", "figma", "supabase", "raycast", "framer", "uber"];
 
-const pick = (names: string[]) => names.map((n) => getItem(n)).filter((i): i is NonNullable<typeof i> => !!i);
-
-function Row({ title, text, href, link, children }: { title: string; text: string; href: string; link: string; children: ReactNode }) {
+function Row({ title, text, href, link, children }: { title: string; text: string; href?: string; link?: string; children: ReactNode }) {
   return (
     <section className="mt-20">
-      <GroupHeading title={title} text={text} aside={<Link href={href} className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{link}</Link>} />
+      <GroupHeading title={title} text={text} aside={href && <Link href={href} className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{link}</Link>} />
       {children}
     </section>
   );
@@ -37,6 +34,10 @@ export function HomeDashboard() {
   const all = getItems();
   const count = (o: string) => all.filter((i) => ownerOf(i) === o).length;
   const cards = getDesignCards();
+  const every = (["components", "templates", "backgrounds", "loaders"] as const).map((o) => entriesOf(o));
+  // Taking turns keeps the wall mixed all the way down.
+  const mixed = Array.from({ length: Math.max(...every.map((e) => e.length)) }, (_, i) => every.flatMap((e) => (e[i] ? [e[i]] : []))).flat();
+  const wall = [...FIRST.flatMap((n) => mixed.filter((e) => e.name === n)), ...mixed.filter((e) => !FIRST.includes(e.name))];
   const brands = BRANDS.map((s) => cards.find((d) => d.slug === s)).filter((d): d is NonNullable<typeof d> => !!d);
 
   return (
@@ -45,17 +46,11 @@ export function HomeDashboard() {
       <SavedStrip items={all.map((i) => ({ name: i.name, title: i.title, kind: ownerOf(i), stage: i.meta.stage }))} />
 
       <Row title="Templates" text="Whole websites you install, rewrite and put online" href="/templates" link={`All ${count("templates")} templates`}>
-        <Cinema reels={REELS.flatMap(([name, trade]) => { const t = getItem(name); return t ? [{ name, title: t.title, trade }] : []; })} />
+        <Cinema reels={REELS.flatMap((name) => { const t = getItem(name); return t ? [{ name, title: t.title, trade: kindLabel(t, "templates") }] : []; })} />
       </Row>
 
-      <Row title="New and noteworthy" text="Eight new pieces for jobs every site has, like picking a date or typing a code" href="/components" link={`All ${count("components")} components`}>
-        <ul className="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pick(NEW).map((item, i) => (
-            <li key={item.name} className={cn(i === 0 && "sm:col-span-2 sm:row-span-2")}>
-              <ComponentCard name={item.name} title={item.title} stage={item.meta.stage} theme={item.meta.theme} base={`/${ownerOf(item)}`} tall={i === 0} />
-            </li>
-          ))}
-        </ul>
+      <Row title="The best of the library" text="Our favourites first. Filter it, sort it, or point at a card and copy its command">
+        <Gallery entries={wall} one="piece" many="pieces" step={14} lead tabs={[{ id: "templates", title: "Templates" }, { id: "components", title: "Components" }, { id: "backgrounds", title: "Backgrounds" }, { id: "loaders", title: "Loaders" }]} />
       </Row>
 
       <Row title="Find what you need" text="Every component, sorted by the job it does" href="/components" link="See them all">
@@ -81,40 +76,12 @@ export function HomeDashboard() {
         <AskDemo />
       </Row>
 
-      <Row title="Backgrounds" text="Paintings, chrome and light that move behind your words" href="/backgrounds" link={`All ${count("backgrounds")} backgrounds`}>
-        <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 scrollbar-none sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
-          {WALL.map((name) => (
-            <li key={name} className="w-44 shrink-0 snap-start lg:w-auto">
-              <Link href={`/backgrounds/${name}`} className="group relative block aspect-[3/5] overflow-hidden rounded-xl border transition-colors hover:border-foreground/35">
-                <ComponentThumb name={name} stage="fill" className="absolute inset-0 aspect-auto" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3.5 pb-3 pt-14 text-sm font-medium text-white">{getItem(name)?.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Row>
-
-      <Row title="Favourites" text="The ones we would install first" href="/components" link="Browse components">
-        <ul className="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-          {pick(FAVOURITES).map((item) => (
-            <li key={item.name}><ComponentCard name={item.name} title={item.title} stage={item.meta.stage} theme={item.meta.theme} /></li>
-          ))}
-        </ul>
-      </Row>
-
       <Row title="Design systems" text="Written briefs of well known brands, for your AI tool to follow" href="/design" link={`All ${cards.length} design systems`}>
         <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
           {brands.map((d) => <li key={d.slug}><DesignTile card={d} compact /></li>)}
         </ul>
       </Row>
 
-      <Row title="Loaders" text="Something to look at while it loads" href="/loaders" link={`All ${count("loaders")} loaders`}>
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
-          {pick(LOADERS).map((item) => (
-            <li key={item.name}><ComponentCard name={item.name} title={item.title} stage={item.meta.stage} theme={item.meta.theme} base="/loaders" /></li>
-          ))}
-        </ul>
-      </Row>
-    </div>
+   </div>
   );
 }
