@@ -49,7 +49,7 @@ Prefer an AI tool? Open any component on the site, press **Copy prompt**, and pa
 | | |
 |---|---|
 | **Components** | Sections and elements: footers, pricing, testimonials, navbars, galleries, video, forms and more |
-| **Templates** | Whole apps you install and make your own: AI Chat, File Manager, Learning Platform, Abyss |
+| **Templates** | Whole apps you install and make your own: AI Chat, File Manager, Learning Platform, Abyss. And seven 3D scroll websites: a night train, a pizzeria, a dentist, a salon, an eye clinic, a florist and a soda brand |
 | **Backgrounds** | Live canvases with controls: starfield, square grid, topo lines, dot globe, an ASCII aquarium of sharks, birds and pets, an ASCII lagoon |
 | **Loaders** | Small loading motions |
 | **Design systems** | DESIGN.md briefs for 78 well known brands, to hand to your AI tool |
@@ -58,6 +58,18 @@ Prefer an AI tool? Open any component on the site, press **Copy prompt**, and pa
   <img alt="Components" src=".github/assets/components.jpg" width="49%">
   <img alt="Design systems" src=".github/assets/design.jpg" width="49%">
 </p>
+
+### Scroll websites
+
+Each one is a full landing page that opens with a 3D film you play by scrolling. They work on phones, respect reduced motion, and come with a menu, prices and a booking or order form.
+
+<p align="center">
+  <a href="https://quarry-ui.vercel.app/templates"><img alt="Seven scroll website templates: Corvelle, Tizzone, Mintwell, Ondée, Aperta, Field Day and Tickle" src=".github/assets/scroll-sites.jpg"></a>
+</p>
+
+```bash
+npx shadcn@latest add https://quarry-ui.vercel.app/r/tickle.json
+```
 
 ## A few rules we keep
 
@@ -86,10 +98,11 @@ The full checklist is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 
-- [x] Components, backgrounds, loaders and four templates
+- [x] Components, backgrounds, loaders and eleven templates
 - [x] Copy prompts for the major AI tools
 - [ ] MCP server so agents can install components directly
-- [ ] More templates: landing page, portfolio, blog
+- [x] Landing page templates with 3D scrolling
+- [ ] More templates: portfolio, blog
 - [ ] Pro collection
 
 ## Contributing

@@ -37,3 +37,11 @@ Brand names and marks mentioned in those files belong to their respective owners
 The files in `public/doodles/` are from [Open Doodles](https://www.opendoodles.com) by Pablo Stanley,
 released under CC0 (public domain). They are used by the demos on the documentation site only. The
 installable components take an `illustration` prop and do not bundle any artwork.
+
+## Scroll website pictures
+
+The pictures in `public/films/` were generated with ChatGPT for these templates. The brands, people, prices
+and addresses in the templates are made up.
+
+The templates install [three.js](https://threejs.org) (MIT) and [GSAP](https://gsap.com/community/standard-license/)
+(free under its own standard license) as packages. Neither is copied into this repository.
