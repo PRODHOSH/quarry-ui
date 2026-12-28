@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "sunlight"
   },
-  "docs": "import { KolamMark } from \"@/components/kolam-mark\"\n\n<KolamMark name=\"Meera Krishnan\" />\n\n<KolamMark name={team.id} size={7} draw=\"appear\" className=\"w-40 rounded-2xl\" />",
+  "docs": "import { KolamMark } from \"@/components/kolam-mark\"\n\n<KolamMark name=\"Meera Krishnan\" />\n\n<KolamMark name=\"Studio Kaveri\" size={7} draw=\"appear\" className=\"w-40 rounded-2xl\" />",
   "categories": [
     "elements"
   ],

@@ -19,7 +19,7 @@
     "theme": "sunlight",
     "wide": true
   },
-  "docs": "import { TapeMeasure } from \"@/components/tape-measure\"\n\n<TapeMeasure\n  label=\"Width of the shelf\"\n  name=\"width\"\n  max={200}\n  major={10}\n  defaultValue={120}\n  format={(cm) => `${cm} cm`}\n  onChange={setWidth}\n/>",
+  "docs": "import { TapeMeasure } from \"@/components/tape-measure\"\n\n<TapeMeasure\n  label=\"Width of the shelf\"\n  name=\"width\"\n  max={200}\n  major={10}\n  defaultValue={120}\n  format={(cm) => `${cm} cm`}\n  onChange={(cm) => console.log(cm)}\n/>",
   "categories": [
     "elements"
   ],

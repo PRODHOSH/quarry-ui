@@ -1,4 +1,4 @@
-import { AppWindow, BookOpen, Bookmark, Briefcase, CircleAlert, CloudSun, Coffee, Compass, Flower2, GalleryHorizontalEnd, Gem, Grip, HeartPulse, House, IdCard, LayoutGrid, LoaderCircle, Mountain, PanelBottom, PanelTop, Pointer, Rotate3d, ScrollText, ShoppingBag, Sofa, SwatchBook, TextCursorInput, Type, Waves, type LucideIcon } from "lucide-react";
+import { AppWindow, BookOpen, Bookmark, Briefcase, CircleAlert, CloudSun, Coffee, Compass, Flower2, GalleryHorizontalEnd, Gem, Grip, HeartPulse, House, IdCard, LayoutGrid, LoaderCircle, Mountain, PanelBottom, PanelTop, Pointer, Rotate3d, ScrollText, ScanSearch, ShoppingBag, Sofa, SwatchBook, TextCursorInput, Type, Waves, type LucideIcon } from "lucide-react";
 
 /** One icon for every place in the sidebar, by its address. */
 const ICONS: Record<string, LucideIcon> = {
@@ -16,6 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
   "/templates/health-and-beauty": HeartPulse,
   "/templates/apps": AppWindow,
   "/components/heroes": PanelTop,
+  "/components/features": ScanSearch,
   "/components/type": Type,
   "/components/navigation": Compass,
   "/components/cards": GalleryHorizontalEnd,

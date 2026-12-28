@@ -19,7 +19,7 @@
     "theme": "rosewater",
     "wide": true
   },
-  "docs": "import { HeronHero } from \"@/components/heron-hero\"\n\n<HeronHero onSubmit={(email, place) => save(email, place)} />",
+  "docs": "import { HeronHero } from \"@/components/heron-hero\"\n\n<HeronHero onSubmit={(email, place) => console.log(email, place)} />",
   "categories": [
     "sections"
   ],

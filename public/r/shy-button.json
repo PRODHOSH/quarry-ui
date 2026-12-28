@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "sunlight"
   },
-  "docs": "import { ShyButton } from \"@/components/shy-button\"\n\n<form action={join}>\n  <label>Your email <input name=\"email\" type=\"email\" required /></label>\n  <ShyButton>Join</ShyButton>\n</form>",
+  "docs": "import { ShyButton } from \"@/components/shy-button\"\n\n<form onSubmit={(e) => e.preventDefault()}>\n  <label>Your email <input name=\"email\" type=\"email\" required /></label>\n  <ShyButton>Join</ShyButton>\n</form>",
   "categories": [
     "elements"
   ],

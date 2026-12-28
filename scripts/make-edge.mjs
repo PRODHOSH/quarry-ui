@@ -12,6 +12,8 @@ const redirects = [
   ...retired.map((name) => `/components/${name} /components 308`),
   "/templates/scroll-websites /templates 308",
   "/docs /docs/introduction 308",
+  // Pages that became part of another one, with their Markdown copies.
+  ...Object.entries({ "quick-start": "installation", "ai-prompts": "mcp", skills: "mcp", components: "theming", loaders: "theming" }).flatMap(([was, now]) => ["", ".md"].map((end) => `/docs/${was}${end} /docs/${now}${end} 308`)),
 ];
 
 const forever = "Cache-Control: public, max-age=31536000, immutable";
@@ -42,6 +44,7 @@ const rules = {
   "/code/*": ["Content-Type: text/html; charset=utf-8", "X-Robots-Tag: noindex", "Cache-Control: public, max-age=300, stale-while-revalidate=86400"],
   "/preview/*": ["X-Robots-Tag: noindex"],
   "/thumb/*": ["X-Robots-Tag: noindex"],
+  "/view/*": ["X-Robots-Tag: noindex"],
   "/og/*": [day],
   // The Markdown copy of a page points at the page itself, so search engines count the two as one.
   "/*.md": ["Content-Type: text/markdown; charset=utf-8", `Link: <${SITE}/:splat>; rel="canonical"`],

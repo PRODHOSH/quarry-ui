@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { Murmuration } from \"@/components/murmuration\"\n\n<div className=\"h-screen\">\n  <Murmuration look=\"winter\">\n    <h1>Your headline</h1>\n  </Murmuration>\n</div>",
+  "docs": "import { Murmuration } from \"@/components/murmuration\"\n\n<div className=\"h-screen\">\n  <Murmuration look=\"dusk\">\n    <h1>Your headline</h1>\n  </Murmuration>\n</div>",
   "categories": [
     "backgrounds"
   ],

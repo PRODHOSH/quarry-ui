@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { SandTable } from \"@/components/sand-table\"\n\n<div className=\"h-screen\">\n  <SandTable look=\"bone\">\n    <h1>Your headline</h1>\n  </SandTable>\n</div>",
+  "docs": "import { SandTable } from \"@/components/sand-table\"\n\n<div className=\"h-screen\">\n  <SandTable look=\"dune\">\n    <h1>Your headline</h1>\n  </SandTable>\n</div>",
   "categories": [
     "backgrounds"
   ],

@@ -19,7 +19,7 @@
     "theme": "flare",
     "wide": true
   },
-  "docs": "import { HourFanHero } from \"@/components/hour-fan-hero\"\n\n<HourFanHero\n  cities={[{ name: \"Lisbon\", offset: 0 }, { name: \"Osaka\", offset: 9 }]}\n  onBook={(hour, times) => book(hour, times)}\n/>\n\nThe painting loads from quarry-ui. To host it yourself, copy public/heroes/hour-fan.webp and set from=\"/heroes/\".",
+  "docs": "import { HourFanHero } from \"@/components/hour-fan-hero\"\n\n<HourFanHero\n  cities={[{ name: \"Lisbon\", offset: 0 }, { name: \"Osaka\", offset: 9 }]}\n  onBook={(hour, times) => console.log(hour, times)}\n/>\n\nThe painting loads from quarry-ui. To host it yourself, copy public/heroes/hour-fan.webp and set from=\"/heroes/\".",
   "categories": [
     "sections"
   ],

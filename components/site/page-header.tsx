@@ -7,7 +7,7 @@ export function PageHeader({ title, text, before, children, className }: { title
     <header className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
       <div className="min-w-0">
         {before}
-        <h1 className="text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[2.5rem]">{title}</h1>
+        <h1 className="text-balance text-[2.125rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[2.875rem]">{title}</h1>
         {text && <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted-foreground">{text}</p>}
       </div>
       {children && <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>}

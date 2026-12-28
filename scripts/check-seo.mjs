@@ -3,7 +3,7 @@ import { existsSync, globSync, readFileSync } from "node:fs";
 
 const SITE = "https://quarryui.tech";
 const text = (s = "") => s.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-const pages = globSync("out/**/*.html").filter((f) => !/^out\/(preview|thumb|code|_next)\//.test(f) && !/(404|_not-found|out\/docs)\.html$/.test(f));
+const pages = globSync("out/**/*.html").filter((f) => !/^out\/(preview|thumb|view|code|_next)\//.test(f) && !/(404|_not-found|out\/docs)\.html$/.test(f));
 const rows = pages.map((file) => {
   const html = readFileSync(file, "utf8"), pick = (re) => text(html.match(re)?.[1]);
   return {

@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { PalmShadow } from \"@/components/palm-shadow\"\n\n<div className=\"h-screen\">\n  <PalmShadow look=\"clay\">\n    <h1>Your headline</h1>\n  </PalmShadow>\n</div>",
+  "docs": "import { PalmShadow } from \"@/components/palm-shadow\"\n\n<div className=\"h-screen\">\n  <PalmShadow look=\"linen\">\n    <h1>Your headline</h1>\n  </PalmShadow>\n</div>",
   "categories": [
     "backgrounds"
   ],

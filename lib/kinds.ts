@@ -10,14 +10,15 @@ export type KindGroup = Omit<Kind, "names"> & { items: RegistryItem[] };
 export const KINDS: Record<"components" | "templates" | "backgrounds", Kind[]> = {
   components: [
     { id: "heroes", title: "Heroes", text: "The first screen of a page, with one idea people remember.", names: ["zip-reveal", "night-watch-hero", "heron-hero", "hour-fan-hero", "fan-hero"] },
+    { id: "features", title: "Features", text: "Ways to say what you do without three cards in a row.", names: ["guided-zoom", "shifting-panes", "layer-lift", "peel-compare"] },
     { id: "type", title: "Type", text: "Headlines you can inflate, sew, magnetise and light from the side.", names: ["balloon-type", "stitch-type", "magnet-type", "shadow-type", "text-highlighter"] },
-    { id: "navigation", title: "Navigation", text: "Menus worth opening.", names: ["map-menu", "string-nav", "overlay-menu"] },
-    { id: "cards", title: "Cards and galleries", text: "Ways to show a set of things that are not another grid.", names: ["record-crate", "contact-sheet", "clothesline", "lenticular-card", "dot-print", "image-trail", "cert-stack"] },
+    { id: "navigation", title: "Navigation", text: "Menus and links that take people around a site.", names: ["map-menu", "string-nav", "overlay-menu"] },
+    { id: "cards", title: "Cards and galleries", text: "Ways to show a set of things that are not another grid.", names: ["photo-ribbon", "lookbook", "record-crate", "contact-sheet", "clothesline", "lenticular-card", "dot-print", "image-trail", "cert-stack"] },
     { id: "scroll", title: "Scroll stories", text: "Sections that play as you scroll.", names: ["scene-handover", "card-blur-reveal", "service-path", "cloud-rise"] },
     { id: "interactions", title: "Interactions", text: "Things that behave like the real thing when you touch them.", names: ["ridge-clock", "paper-shredder", "pull-cord", "sticker-sheet", "device-shift", "kolam-mark", "flap-board"] },
-    { id: "forms", title: "Forms and pricing", text: "The part where people say yes.", names: ["wall-calendar", "lock-code", "letter-form", "tape-measure", "shy-button", "receipt-builder"] },
+    { id: "forms", title: "Forms and pricing", text: "Pick a date, type a code, sign, compare plans and pay.", names: ["wall-calendar", "lock-code", "letter-form", "tape-measure", "shy-button", "receipt-builder"] },
     { id: "footers", title: "Footers", text: "A good way to end a page.", names: ["pool-footer", "lantern-footer", "lighthouse-footer", "whale-footer", "maple-footer", "cloud-footer", "harvest-footer", "alpine-footer", "physics-footer"] },
-    { id: "not-found", title: "404 pages", text: "For the links that lead nowhere.", names: ["not-found-stone", "not-found-poster", "not-found-dots", "not-found-ascii", "not-found-contour"] },
+    { id: "not-found", title: "404 pages", text: "What people see when a link leads nowhere.", names: ["not-found-stone", "not-found-poster", "not-found-dots", "not-found-ascii", "not-found-contour"] },
   ],
   templates: [
     { id: "food-and-travel", title: "Food and travel", text: "A café, a pizzeria, a hotel, a night train and trips out of a pop-up book.", names: ["long-pour", "the-long-dusk", "foldaway", "tizzone", "corvelle"] },

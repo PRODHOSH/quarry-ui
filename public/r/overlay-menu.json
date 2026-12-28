@@ -21,7 +21,7 @@
     "stage": "fill",
     "theme": "reroot"
   },
-  "docs": "import { OverlayMenu } from \"@/components/overlay-menu\"\n\n<OverlayMenu brand=\"Northwind\" links={links} cta={{ label: \"Start a project\", href: \"/contact\" }} />",
+  "docs": "import { OverlayMenu } from \"@/components/overlay-menu\"\n\n<OverlayMenu brand=\"Northwind\" links={[{ label: \"Work\", href: \"/work\" }, { label: \"Studio\", href: \"/studio\" }]} cta={{ label: \"Start a project\", href: \"/contact\" }} />",
   "categories": [
     "elements"
   ],

@@ -9,7 +9,7 @@
 */
 :root,
 .light {
-  --background: oklch(0.985 0 0);
+  --background: oklch(0.972 0 0);
   --foreground: oklch(0.16 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.16 0 0);
@@ -20,8 +20,8 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.96 0 0);
   --secondary-foreground: oklch(0.18 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.5 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.45 0 0);
   --accent: oklch(0.94 0 0);
   --accent-foreground: oklch(0.18 0 0);
   --border: oklch(0.91 0 0);
@@ -37,21 +37,21 @@
 }
 
 .dark {
-  --background: oklch(0.12 0 0);
+  --background: oklch(0.148 0 0);
   --foreground: oklch(0.97 0 0);
-  --card: oklch(0.155 0 0);
+  --card: oklch(0.197 0 0);
   --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.155 0 0);
+  --popover: oklch(0.215 0 0);
   --popover-foreground: oklch(0.97 0 0);
   --primary: oklch(0.97 0 0);
   --primary-foreground: oklch(0.14 0 0);
-  --secondary: oklch(0.21 0 0);
+  --secondary: oklch(0.25 0 0);
   --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.66 0 0);
-  --accent: oklch(0.24 0 0);
+  --muted: oklch(0.235 0 0);
+  --muted-foreground: oklch(0.73 0 0);
+  --accent: oklch(0.275 0 0);
   --accent-foreground: oklch(0.97 0 0);
-  --border: oklch(1 0 0 / 9%);
+  --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.97 0 0 / 30%);
   --destructive: oklch(0.704 0.191 22.216);
@@ -399,3 +399,21 @@ html:has(.pop[open], .sheet[open]) {
   .tap, .tap > a { position: relative; }
   a.tap::after, .tap > a::after { content: ""; position: absolute; inset: -10px -8px; }
 }
+
+/* "Background only": the words a background is shown with step aside. */
+[data-bare] div:has(> h3) {
+  visibility: hidden;
+}
+
+/* The sidebar: a deeper list comes in from the right, going back brings the last one in from the left. */
+.list-in, .list-back { animation: list-in 0.2s var(--ease-out); }
+.list-back { --from: -12px; }
+@keyframes list-in { from { opacity: 0; transform: translateX(var(--from, 12px)); } }
+@media (prefers-reduced-motion: reduce) { .list-in, .list-back { animation: none; } }
+
+/* The sliders under a preview. --part is how far along the value is. */
+.slide { appearance: none; height: 1.75rem; background: transparent; cursor: pointer; }
+.slide::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(to right, var(--foreground) var(--part), var(--secondary) var(--part)); }
+.slide::-moz-range-track { height: 4px; border-radius: 9px; background: linear-gradient(to right, var(--foreground) var(--part), var(--secondary) var(--part)); }
+.slide::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 0 4px var(--card); }
+.slide::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 0 4px var(--card); }

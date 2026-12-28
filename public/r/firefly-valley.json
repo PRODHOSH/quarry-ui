@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { FireflyValley } from \"@/components/firefly-valley\"\n\n<div className=\"h-screen\">\n  <FireflyValley look=\"violet\">\n    <h1>Your headline</h1>\n  </FireflyValley>\n</div>",
+  "docs": "import { FireflyValley } from \"@/components/firefly-valley\"\n\n<div className=\"h-screen\">\n  <FireflyValley look=\"dusk\">\n    <h1>Your headline</h1>\n  </FireflyValley>\n</div>",
   "categories": [
     "backgrounds"
   ],

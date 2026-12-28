@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { PetalLight } from \"@/components/petal-light\"\n\n<div className=\"h-screen\">\n  <PetalLight look=\"orchid\">\n    <h1>Your headline</h1>\n  </PetalLight>\n</div>",
+  "docs": "import { PetalLight } from \"@/components/petal-light\"\n\n<div className=\"h-screen\">\n  <PetalLight look=\"coral\">\n    <h1>Your headline</h1>\n  </PetalLight>\n</div>",
   "categories": [
     "backgrounds"
   ],

@@ -21,7 +21,7 @@
     "stage": "fill",
     "theme": "reroot"
   },
-  "docs": "import { SceneHandover } from \"@/components/scene-handover\"\n\n<SceneHandover panels={panels} />",
+  "docs": "import { SceneHandover } from \"@/components/scene-handover\"\n\n<SceneHandover\n  panels={[\n    { kicker: \"Morning\", title: \"Start with\", accent: \"light\", text: \"The first thing people see when they arrive.\" },\n    { kicker: \"Evening\", title: \"End with\", accent: \"calm\", text: \"What they remember when they leave.\" },\n  ]}\n/>",
   "categories": [
     "sections"
   ],

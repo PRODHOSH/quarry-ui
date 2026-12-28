@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "ink"
   },
-  "docs": "import { DotRipple } from \"@/components/dot-ripple\"\n\n<div className=\"h-screen\">\n  <DotRipple color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </DotRipple>\n</div>",
+  "docs": "import { DotRipple } from \"@/components/dot-ripple\"\n\n<div className=\"h-screen\">\n  <DotRipple color=\"#3ddc97\" interaction=\"pull\">\n    <h1>Your headline</h1>\n  </DotRipple>\n</div>",
   "categories": [
     "backgrounds"
   ],

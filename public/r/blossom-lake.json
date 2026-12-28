@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { BlossomLake } from \"@/components/blossom-lake\"\n\n<div className=\"h-screen\">\n  <BlossomLake look=\"dawn\">\n    <h1>Your headline</h1>\n  </BlossomLake>\n</div>",
+  "docs": "import { BlossomLake } from \"@/components/blossom-lake\"\n\n<div className=\"h-screen\">\n  <BlossomLake look=\"sunset\">\n    <h1>Your headline</h1>\n  </BlossomLake>\n</div>",
   "categories": [
     "backgrounds"
   ],

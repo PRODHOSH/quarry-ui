@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { useRouter } from "next/navigation";
 import { FileText, Search } from "lucide-react";
 import { BrandLogo } from "@/components/design/brand-logo";
+import { find } from "@/lib/find";
 import type { NavItem, NavSection } from "@/lib/nav-types";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ export const useSearch = () => useContext(SearchContext);
 
 type Hit = NavItem & { kind: string; words: string };
 /** Shown before anything is typed. */
-const START = ["/components/night-watch-hero", "/components/hour-fan-hero", "/backgrounds/liquid-chrome", "/components/lantern-footer", "/templates/corvelle", "/design/linear", "/docs/installation"];
+const START = ["/components/night-watch-hero", "/components/hour-fan-hero", "/backgrounds/liquid-chrome", "/components/lantern-footer", "/templates/corvelle", "/design/linear", "/docs/installation", "/docs/mcp"];
 
 /** One search for the whole site. Opens with the button in the top bar, with ⌘K or Ctrl K, or with a slash. */
 export function SearchProvider({ nav, children }: { nav: NavSection[]; children: ReactNode }) {
@@ -22,26 +23,28 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
 
+  // The descriptions are only needed once somebody searches, so they are fetched then.
+  const [more, setMore] = useState<Record<string, string>>({});
+  const asked = useRef(false);
+  const load = () => {
+    if (asked.current) return;
+    asked.current = true;
+    fetch("/search.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setMore, () => { asked.current = false; });
+  };
+
   const all = useMemo<Hit[]>(() => nav.flatMap((s) => s.groups.flatMap((g) => g.items.map((i) => ({ ...i, kind: s.id === "components" ? g.title : s.one, words: `${i.title} ${s.one} ${s.title} ${g.title}`.toLowerCase() })))), [nav]);
-  const hits = useMemo(() => {
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return START.map((h) => all.find((i) => i.href === h)).filter((i): i is Hit => !!i);
-    return all
-      .map((i) => {
-        const title = i.title.toLowerCase();
-        if (!words.every((w) => i.words.includes(w))) return null;
-        return { i, rank: title.startsWith(words[0]) ? 0 : title.includes(words[0]) ? 1 : 2 };
-      })
-      .filter((x) => x !== null)
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, 24)
-      .map((x) => x.i);
-  }, [all, query]);
+  const { hits, close } = useMemo(() => {
+    const good = START.map((h) => all.find((i) => i.href === h)).filter((i): i is Hit => !!i);
+    if (!query.trim()) return { hits: good, close: false };
+    const found = find(all, (i) => ({ name: i.thumb, title: i.title, about: i.words, extra: more[i.href] ?? "", brand: !!i.brand }), query);
+    return found.hits.length ? { hits: found.hits.slice(0, 24), close: found.close } : { hits: good, close: true };
+  }, [all, query, more]);
 
   const openSearch = () => {
     if (dialog.current?.open) return;
     setQuery("");
     setAt(0);
+    load();
     dialog.current?.showModal();
   };
   const go = (hit?: Hit) => {
@@ -58,6 +61,7 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
         if (dialog.current?.open) return;
         setQuery("");
         setAt(0);
+        load();
         dialog.current?.showModal();
       }
     };
@@ -100,12 +104,14 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
             aria-expanded
             aria-controls="search-hits"
             aria-activedescendant={hits.length ? `hit-${at}` : undefined}
-            aria-label="Search components, templates, backgrounds and docs"
-            placeholder="Search components, templates, backgrounds and docs"
+            aria-label="Search everything"
+            placeholder="What are you looking for? Try restaurant, menu or how to install"
             className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
           />
           <button type="button" onClick={() => dialog.current?.close()} className="shrink-0 rounded-md border px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground">Esc</button>
         </label>
+        {!query.trim() && <p className="px-4 pt-3 text-xs text-muted-foreground">Good places to start</p>}
+        {query.trim() && close && <p role="status" className="px-4 pt-3 text-sm text-muted-foreground">We do not have “{query.trim()}” yet. These come closest.</p>}
         <ul ref={list} id="search-hits" role="listbox" aria-label="Results" className="max-h-[min(26rem,60svh)] overflow-y-auto overscroll-contain p-2">
           {hits.map((h, i) => (
             <li
@@ -115,7 +121,7 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
               aria-selected={i === at}
               onPointerMove={() => setAt(i)}
               onClick={() => go(h)}
-              className={cn("flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-sm", i === at && "bg-accent")}
+              className={cn("flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-[0.9375rem]", i === at && "bg-accent")}
             >
               <span className="grid h-8 w-[3.2rem] shrink-0 place-items-center overflow-hidden rounded-md border bg-card text-muted-foreground">
                 {h.thumb ? (
@@ -131,7 +137,6 @@ export function SearchProvider({ nav, children }: { nav: NavSection[]; children:
               <span className="text-xs text-muted-foreground">{h.kind}</span>
             </li>
           ))}
-          {hits.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">Nothing matches “{query}”. Try a shorter word.</li>}
         </ul>
       </dialog>
     </SearchContext.Provider>

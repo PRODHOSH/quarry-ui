@@ -22,7 +22,7 @@ export function CopyDesign({ slug, className }: { slug: string; className?: stri
     <button
       type="button"
       onClick={copy}
-      className={cn("inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform active:scale-95", className)}
+      className={cn("inline-flex h-10 items-center gap-2 rounded-xl max-sm:h-11 bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform active:scale-95", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={String(done)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.14 }} className="flex items-center gap-2">

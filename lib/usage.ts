@@ -27,3 +27,20 @@ export function withSettings(code: string, changed: Record<string, unknown>) {
   const rest = code.slice(end);
   return code.slice(0, start) + tag + (lines ? "\n" : rest.startsWith("/") ? " " : "") + rest.trimStart();
 }
+
+/** An example as a whole page file, so it can be pasted over app/page.tsx and just work. */
+export function asPage(code: string) {
+  if (code.includes("export default")) return code;
+  const [imports, body, ...rest] = code.trim().split(/\n\n+/);
+  if (!body) return code;
+  // A server page may not hand a function to a component.
+  const client = /=\{\s*(async\s*)?(\([^)]*\)|\w+)\s*=>/.test(body);
+  const notes = rest.map((r) => r.replace(/^\/\/ ?/gm, ""));
+  if (/"\/[\w-]+\.(jpe?g|png|webp)"/.test(body)) notes.unshift("Put your own pictures in the public folder and use their names here.");
+  return [
+    client && '"use client"',
+    imports,
+    `export default function Page() {\n  return (\n${body.replace(/^(?=.)/gm, "    ")}\n  )\n}`,
+    notes.length > 0 && `/*\n${notes.join("\n\n").replace(/^(?=.)/gm, "  ")}\n*/`,
+  ].filter(Boolean).join("\n\n");
+}

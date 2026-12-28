@@ -56,16 +56,16 @@ export function SignInDialog() {
       aria-labelledby="sign-in-title"
       onClose={closeSignIn}
       onClick={(e) => e.target === e.currentTarget && closeSignIn()}
-      className="pop m-auto w-[min(52rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border bg-popover p-0 text-popover-foreground shadow-2xl shadow-black/60"
+      className="pop m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border bg-popover p-0 text-popover-foreground shadow-2xl shadow-black/60"
     >
       <div className="grid md:grid-cols-2">
-        <div className="relative h-36 md:h-auto md:min-h-[30rem]">
-          <Image src="/backgrounds/living/bouquet.webp" alt="" fill sizes="(min-width: 768px) 416px, 100vw" className="object-cover" />
+        <div className="relative h-36 md:h-auto md:min-h-[33rem]">
+          <Image src="/backgrounds/living/bouquet.webp" alt="" fill sizes="(min-width: 768px) 448px, 100vw" className="object-cover" />
         </div>
         <div className="relative flex flex-col justify-center px-6 py-8 sm:px-10 md:py-12">
           <Image src="/brand/logo.png" alt="Quarry UI" width={1738} height={389} sizes="140px" className="h-[22px] w-auto self-start" />
-          <h2 id="sign-in-title" className="mt-8 text-balance text-2xl font-medium leading-tight tracking-[-0.02em]">{reason ? "Sign in to keep going" : "Keep the pieces you like"}</h2>
-          <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{reason ?? "Save components, templates and backgrounds, find them on any device, and copy as many AI prompts as you need."}</p>
+          <h2 id="sign-in-title" className="mt-8 text-balance text-2xl font-medium leading-tight tracking-[-0.02em]">{reason ? "Sign in to keep going" : "Your list, on every device"}</h2>
+          <p className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">{reason ?? "See what you saved on your phone and your computer, and copy as many AI prompts as you need. It is free."}</p>
           <div className="mt-7 grid gap-2.5">
             {providers.map((p, i) => (
               <button
@@ -73,7 +73,7 @@ export function SignInDialog() {
                 type="button"
                 disabled={busy !== null}
                 onClick={() => go(p.id)}
-                className={cn("flex h-11 items-center justify-center gap-3 rounded-full text-sm font-medium transition-colors disabled:opacity-60", i === 0 ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border hover:bg-muted")}
+                className={cn("flex h-12 items-center justify-center gap-3 rounded-xl text-[0.9375rem] font-medium transition-colors disabled:opacity-60", i === 0 ? "bg-primary text-primary-foreground hover:bg-primary/85" : "bg-accent hover:bg-secondary")}
               >
                 {busy === p.id ? <Loader2 className="size-5 animate-spin" /> : p.icon}
                 {p.label}
@@ -84,7 +84,7 @@ export function SignInDialog() {
           <p className="mt-7 text-xs leading-relaxed text-muted-foreground">
             By continuing you agree to the <Link href="/terms" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">terms</Link> and <Link href="/privacy" onClick={closeSignIn} className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>. We store your name, email and saved items.
           </p>
-          <button type="button" onClick={closeSignIn} aria-label="Close" className="absolute right-3 top-3 grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:-top-33 max-md:bg-black/50 max-md:text-white">
+          <button type="button" onClick={closeSignIn} aria-label="Close" className="absolute right-3 top-3 grid size-9 place-items-center rounded-lg max-md:size-11 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:-top-33 max-md:bg-black/50 max-md:text-white">
             <X className="size-4" />
           </button>
         </div>

@@ -7,10 +7,9 @@ import { GroupHeading } from "@/components/site/page-header";
 
 export type Saveable = { name: string; title: string; kind: BookmarkKind; stage: "center" | "fill" };
 
-/** Signed in only: the last few things you saved, so you can carry on where you stopped. */
+/** The last few things you saved, once there are any, so you can carry on where you stopped. */
 export function SavedStrip({ items }: { items: Saveable[] }) {
-  const { user, bookmarks } = useAuth();
-  if (!user) return null;
+  const { bookmarks } = useAuth();
   const saved = [...bookmarks].reverse().map((k) => items.find((i) => `${i.kind}:${i.name}` === k)).filter((i): i is Saveable => !!i).slice(0, 4);
   if (!saved.length) return null;
   return (

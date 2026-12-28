@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { GlassSash } from \"@/components/glass-sash\"\n\n<div className=\"h-screen\">\n  <GlassSash look=\"ink\">\n    <h1>Your headline</h1>\n  </GlassSash>\n</div>",
+  "docs": "import { GlassSash } from \"@/components/glass-sash\"\n\n<div className=\"h-screen\">\n  <GlassSash look=\"lagoon\">\n    <h1>Your headline</h1>\n  </GlassSash>\n</div>",
   "categories": [
     "backgrounds"
   ],

@@ -19,7 +19,7 @@
     "theme": "studio",
     "wide": true
   },
-  "docs": "import { LighthouseFooter } from \"@/components/lighthouse-footer\"\n\n<LighthouseFooter brand=\"Farwater\" onSubscribe={async (email) => save(email)} />",
+  "docs": "import { LighthouseFooter } from \"@/components/lighthouse-footer\"\n\n<LighthouseFooter brand=\"Farwater\" onSubscribe={async (email) => console.log(email)} />",
   "categories": [
     "sections"
   ],

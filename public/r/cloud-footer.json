@@ -19,7 +19,7 @@
     "theme": "harbor",
     "wide": true
   },
-  "docs": "import { CloudFooter } from \"@/components/cloud-footer\"\n\n<CloudFooter brand=\"Nimbra\" onSubscribe={async (email) => save(email)} />",
+  "docs": "import { CloudFooter } from \"@/components/cloud-footer\"\n\n<CloudFooter brand=\"Nimbra\" onSubscribe={async (email) => console.log(email)} />",
   "categories": [
     "sections"
   ],

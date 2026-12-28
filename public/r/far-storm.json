@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { FarStorm } from \"@/components/far-storm\"\n\n<div className=\"h-screen\">\n  <FarStorm look=\"teal\">\n    <h1>Your headline</h1>\n  </FarStorm>\n</div>",
+  "docs": "import { FarStorm } from \"@/components/far-storm\"\n\n<div className=\"h-screen\">\n  <FarStorm look=\"violet\">\n    <h1>Your headline</h1>\n  </FarStorm>\n</div>",
   "categories": [
     "backgrounds"
   ],

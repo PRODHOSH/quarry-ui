@@ -20,7 +20,7 @@
     "stage": "fill",
     "theme": "porcelain"
   },
-  "docs": "import { ImageTrail } from \"@/components/image-trail\"\n\n<ImageTrail images={urls}><h2>Your headline</h2></ImageTrail>",
+  "docs": "import { ImageTrail } from \"@/components/image-trail\"\n\n<ImageTrail images={[\"/one.jpg\", \"/two.jpg\", \"/three.jpg\"]}><h2>Your headline</h2></ImageTrail>",
   "categories": [
     "elements"
   ],

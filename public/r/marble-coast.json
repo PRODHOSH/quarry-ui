@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { MarbleCoast } from \"@/components/marble-coast\"\n\n<div className=\"h-screen\">\n  <MarbleCoast look=\"sunset\">\n    <h1>Your headline</h1>\n  </MarbleCoast>\n</div>",
+  "docs": "import { MarbleCoast } from \"@/components/marble-coast\"\n\n<div className=\"h-screen\">\n  <MarbleCoast look=\"petrol\">\n    <h1>Your headline</h1>\n  </MarbleCoast>\n</div>",
   "categories": [
     "backgrounds"
   ],

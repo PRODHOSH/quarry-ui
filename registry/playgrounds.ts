@@ -24,6 +24,12 @@ const toggle = (key: string, label: string, value: boolean): Control => ({ key, 
 const ring = (many: string, label: string, time: number) => [range("size", "Size", 52, 20, 120, 2), range(many, label, 12, 6, 24, 1), range("duration", "Seconds a turn", time, 0.3, 2.5, 0.1)];
 
 export const PLAYGROUNDS: Record<string, Control[]> = {
+  "guided-zoom": [range("hold", "Seconds on each", 6, 0, 12, 1)],
+  "shifting-panes": [range("gap", "Gap", 10, 0, 28, 1)],
+  "layer-lift": [range("spread", "Spread", 62, 30, 100, 2), range("size", "Size", 300, 180, 380, 10)],
+  "peel-compare": [color("paper", "Back of the sheet", "#f4efe4")],
+  "photo-ribbon": [color("ground", "Room", "#14110f"), color("paper", "Back of the ribbon", "#efe8da"), range("gap", "Gap", 0.09, 0, 0.4, 0.01), range("corner", "Corners", 0.035, 0, 0.2, 0.005), range("ratio", "Shape", 0.78, 0.6, 1.4, 0.02)],
+  "lookbook": [range("bend", "Softness", 1, 0, 2, 0.1)],
   "lock-code": [color("metal", "Metal", "#c9973f"), text("engraving", "Engraving", "ALDER & SON", 18), range("length", "Digits", 6, 4, 6, 1)],
   "wall-calendar": [color("pen", "Pen", "#d3261f"), color("marker", "Marker", "#ffd83d"), choice("mode", "Pick", "range", [["range", "A stay"], ["single", "One day"]])],
   "ridge-clock": [toggle("hour12", "12 hour clock", false)],

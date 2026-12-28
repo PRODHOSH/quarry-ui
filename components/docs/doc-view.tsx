@@ -3,13 +3,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DocBlocks, slugify } from "@/components/docs/blocks";
 import { PageHeader } from "@/components/site/page-header";
 import { PageToc } from "@/components/site/page-toc";
-import { getDocs, type Doc } from "@/lib/docs";
+import { DOC_GROUPS, getDocs, type Doc } from "@/lib/docs";
 
 export function DocView({ doc }: { doc: Doc }) {
-  const all = getDocs();
-  const i = all.findIndex((d) => d.slug === doc.slug);
-  const prev = all[i - 1];
-  const next = all[i + 1];
+  // Pages outside the sidebar only lead back to the guide that links to them.
+  const listed = getDocs().filter((d) => (DOC_GROUPS as readonly string[]).includes(d.group)), i = listed.findIndex((d) => d.slug === doc.slug);
+  const prev = i < 0 ? listed.find((d) => d.title === doc.group) : listed[i - 1], next = i < 0 ? undefined : listed[i + 1];
   const toc = doc.blocks.flatMap((b) => (b.t === "h3" ? [{ id: slugify(b.text), text: b.text }] : []));
 
   return (

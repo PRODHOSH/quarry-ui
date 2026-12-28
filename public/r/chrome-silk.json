@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { ChromeSilk } from \"@/components/chrome-silk\"\n\n<div className=\"h-screen\">\n  <ChromeSilk look=\"violet\">\n    <h1>Your headline</h1>\n  </ChromeSilk>\n</div>",
+  "docs": "import { ChromeSilk } from \"@/components/chrome-silk\"\n\n<div className=\"h-screen\">\n  <ChromeSilk look=\"mercury\">\n    <h1>Your headline</h1>\n  </ChromeSilk>\n</div>",
   "categories": [
     "backgrounds"
   ],

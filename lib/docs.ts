@@ -9,6 +9,8 @@ export type Block =
   | { t: "list"; items: string[]; ordered?: boolean }
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "note"; text: string; title?: string }
+  | { t: "cards"; items: { title: string; text: string; href: string; icon: string }[] }
+  | { t: "steps"; items: { title: string; blocks: Block[] }[] }
   | { t: "tabs"; label: string; tabs: { label: string; icon?: string; blocks: Block[] }[] };
 
 export type Doc = { slug: string; group: string; title: string; lead: string; blocks: Block[] };
@@ -26,70 +28,92 @@ export function getDocs(): Doc[] {
   return [
     {
       slug: "introduction",
-      group: "Getting started",
-      title: "Introduction",
-      lead: `${SITE_NAME} is a free, open source library of React components, full app templates, backgrounds and loaders. You copy what you need into your project and it becomes your code.`,
+      group: "First steps",
+      title: "Start here",
+      lead: `${SITE_NAME} is a free collection of ready made pieces for React websites. You pick one, copy it into your project, and it is yours to change.`,
       blocks: [
-        { t: "p", text: "There is no package to install and no version to keep up with. Each item is a small registry entry that the shadcn CLI turns into plain files in your repository. Read them, change them, delete the parts you do not need." },
-        { t: "h3", text: "What is inside" },
+        { t: "h3", text: "What do you want to do?" },
         {
-          t: "table",
-          head: ["Collection", "Count", "What it is"],
-          rows: [
-            ["Components", String(c.components), "Heroes, type, menus, cards, scroll stories, forms, footers and 404 pages. Each one has an idea of its own."],
-            ["Templates", String(c.templates), "Whole apps that install into your Next.js project: AI Chat, File Manager, Learning Platform and Abyss, plus twenty websites that play a 3D film as you scroll."],
-            ["Backgrounds", String(c.backgrounds), "Live canvases with controls, for hero sections and full pages."],
-            ["Loaders", String(c.loaders), "Small loading motions you can drop in anywhere."],
-            ["Design systems", "78", "DESIGN.md briefs for well known brands, written for AI tools to read."],
+          t: "cards",
+          items: [
+            { title: "Add a piece to my website", text: "You have a React project and want a menu, a footer or a hero in it. One command.", href: "/docs/installation", icon: "add" },
+            { title: "Let my AI tool do it", text: "You build with Claude, Cursor, ChatGPT, v0 or Lovable. Copy a prompt, or connect it once.", href: "/docs/mcp", icon: "ai" },
+            { title: "Start with a whole website", text: "You have nothing yet. Pick a finished site and change the words and pictures.", href: "/docs/templates", icon: "site" },
           ],
         },
         { t: "h3", text: "How it works" },
         {
-          t: "list",
-          ordered: true,
+          t: "steps",
           items: [
-            "Find something on the site and open its page.",
-            "Run the install command, or press Copy prompt and paste it into your AI tool.",
-            "The CLI writes the source into your project and adds any packages it needs.",
-            "Import it, pass your own content, and change anything you like.",
+            { title: "Find something you like", blocks: [{ t: "p", text: "Open [Components](/components), or press ⌘K and type what you need, such as \"footer\" or \"restaurant\"." }] },
+            { title: "Copy it into your project", blocks: [{ t: "p", text: "Every page has one command under the preview. It puts the code in your project as a normal file. If you use an AI tool, press **Copy prompt** there instead." }] },
+            { title: "Make it yours", blocks: [{ t: "p", text: "Put in your own words and pictures. Nothing links back to us, so it keeps working whatever we do." }] },
           ],
         },
-        { t: "h3", text: "Principles" },
+        { t: "h3", text: "What you can pick from" },
+        {
+          t: "table",
+          head: ["Section", "How many", "What it is"],
+          rows: [
+            ["[Components](/components)", String(c.components), "Parts of a page: heroes, menus, cards, forms, footers and 404 pages."],
+            ["[Templates](/templates)", String(c.templates), "Whole websites and apps. Twenty of them play a 3D film as you scroll."],
+            ["[Backgrounds](/backgrounds)", String(c.backgrounds), "Moving scenes to put behind a hero or a whole page."],
+            ["[Loaders](/loaders)", String(c.loaders), "Small animations for while something loads."],
+            ["[Brand styles](/design)", "78", "How brands such as Stripe and Spotify use colour and type, as a file your AI tool can follow."],
+          ],
+        },
+        { t: "h3", text: "Good to know" },
         {
           t: "list",
           items: [
-            "**It fits in.** Interface pieces read your shadcn theme. Pieces with a look of their own take their colours as props.",
-            "**One file each.** Open a component and you can read the whole thing.",
-            "**It behaves like the real thing.** Things have weight. You can grab them, let go and change your mind halfway.",
-            "**Everyone gets the words.** Text and links are real HTML, focus is visible, and motion holds still for people who ask.",
+            "**It is free.** You can use it in client work, and you do not have to credit us.",
+            "**You need React and Tailwind CSS.** Templates also need Next.js.",
+            "**You do not need an account.**",
+            "**Stuck?** [Common problems](/docs/faq) has the usual fixes.",
           ],
         },
       ],
     },
     {
       slug: "installation",
-      group: "Getting started",
-      title: "Installation",
-      lead: "Quarry UI installs through the shadcn CLI. If your project already uses shadcn/ui, you can add a component right now.",
+      group: "First steps",
+      title: "Install",
+      lead: "From nothing to a working component in four steps. If your project already uses shadcn/ui, start at step 3.",
       blocks: [
-        { t: "h3", text: "Requirements" },
         {
-          t: "list",
+          t: "steps",
           items: [
-            "A React project. Templates need Next.js with the App Router.",
-            "Tailwind CSS 4.",
-            "shadcn/ui set up in the project, so a `components.json` file exists.",
-            "Node.js 20 or newer.",
+            { title: "Open or create a project", blocks: [{ t: "p", text: "No project yet? This makes a new Next.js one with everything you need. Say yes to the suggested answers." }, { t: "code", lang: "bash", code: "npx create-next-app@latest my-site\ncd my-site" }, { t: "p", text: "You need Node.js 20 or newer. An existing React project works too, as long as it has Tailwind CSS 4." }] },
+            { title: "Set up shadcn, once", blocks: [{ t: "p", text: "shadcn is the free tool that copies the code into your project. This adds a small settings file called `components.json`. If you already have that file, skip this step." }, { t: "code", lang: "bash", code: "npx shadcn@latest init" }] },
+            { title: "Add a component", blocks: [{ t: "p", text: "Every page on this site has its own command at the top. This one adds Pull Cord, a lamp cord that turns the lights of your page on and off." }, { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/pull-cord.json` }, { t: "p", text: "You now have a new file, `components/pull-cord.tsx`." }] },
+            {
+              title: "Put it on a page",
+              blocks: [
+                {
+                  t: "code",
+                  lang: "tsx",
+                  title: "app/page.tsx",
+                  code: `import { PullCord } from "@/components/pull-cord";
+
+export default function Page() {
+  return (
+    <PullCord>
+      <main className="min-h-dvh">Tug the cord and the lights come on.</main>
+    </PullCord>
+  );
+}`,
+                },
+                { t: "p", text: "Run `npm run dev` and open http://localhost:3000. You should see the cord hanging from the top of the page. Pull it." },
+              ],
+            },
           ],
         },
-        { t: "h3", text: "Set up shadcn once" },
-        { t: "p", text: "Skip this if you already have a `components.json`." },
-        { t: "code", lang: "bash", code: "npx shadcn@latest init" },
-        { t: "h3", text: "Add a component" },
-        { t: "p", text: "Every item has a JSON address on this site. Pass it to the CLI:" },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/pull-cord.json` },
-        { t: "p", text: "The CLI copies the file into your components folder, installs any packages it needs and makes sure `lib/utils.ts` has the `cn()` helper." },
-        { t: "h3", text: "Other package managers" },
+        { t: "note", title: "What next", text: "The **Code** tab of every component shows an example you can paste. [Make it yours](/docs/theming) explains how to change colours, words and size." },
+        { t: "h3", text: "Shorter commands" },
+        { t: "p", text: "Run this once and you can use the short name instead of the full address." },
+        { t: "code", lang: "bash", code: `${NAMESPACE_SETUP}\nnpx shadcn@latest add ${NAMESPACE}/pull-cord` },
+        { t: "h3", text: "pnpm, yarn and bun" },
+        { t: "p", text: "The small menu next to each command switches it for you. By hand, only the beginning changes." },
         {
           t: "table",
           head: ["Manager", "Command"],
@@ -100,86 +124,31 @@ export function getDocs(): Doc[] {
             ["bun", `bunx --bun shadcn@latest add ${R}/<name>.json`],
           ],
         },
-        { t: "h3", text: "Add a template" },
-        { t: "p", text: "Templates are installed the same way. They write several files, including pages under `app/`:" },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/ai-chat.json` },
-        { t: "p", text: "Start your dev server and open the route the template documents, for example `/ai-chat`." },
-        { t: "note", title: "Overwriting", text: "If a file already exists, the CLI asks before replacing it. Commit your work first so you can review the diff." },
-      ],
-    },
-    {
-      slug: "quick-start",
-      group: "Getting started",
-      title: "Quick start",
-      lead: "From an empty page to a working component in about a minute.",
-      blocks: [
-        { t: "p", text: "This walks through Pull Cord, a lamp cord that turns the lights of your page on and off. Every other component follows the same steps." },
-        { t: "h3", text: "1. Install it" },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/pull-cord.json` },
-        { t: "h3", text: "2. Use it" },
-        {
-          t: "code",
-          lang: "tsx",
-          title: "app/page.tsx",
-          code: `import { PullCord } from "@/components/pull-cord";
-
-export default function Page() {
-  return (
-    <PullCord>
-      <main className="min-h-dvh">Tug the cord and the lights come on.</main>
-    </PullCord>
-  );
-}`,
-        },
-        { t: "h3", text: "3. Make it yours" },
-        { t: "p", text: "Every component has sensible defaults and accepts your own content through props. Each one also takes a `className`, merged with `cn()`, so you can adjust spacing and size without editing the file." },
-        { t: "code", lang: "tsx", code: `<PullCord className="min-h-dvh">...</PullCord>` },
-        { t: "p", text: "When props are not enough, open the file in `components/` and edit it. It is your code." },
-        { t: "note", title: "Each page shows its own usage", text: "Open any item on the site to see a live preview, the install command, the props and a usage snippet." },
+        { t: "note", title: "Files you already have", text: "If a file already exists, the command asks before it replaces it." },
       ],
     },
     {
       slug: "mcp",
-      group: "Getting started",
-      title: "Use it from your AI tool",
-      lead: "Set it up once, then ask for things by name. Your AI tool can search the library, read the code and install what you want.",
+      group: "First steps",
+      title: "Use with AI",
+      lead: "Your AI tool can add things from Quarry for you. There are two ways, and the first one needs no setup.",
       blocks: [
-        { t: "p", text: "This uses the official shadcn MCP server. MCP is how AI tools talk to other programs. There is no extra server from us to trust, no key and no account." },
-        { t: "h3", text: "1. Tell your project about Quarry" },
-        { t: "p", text: "Run this once in a project that already has shadcn/ui. It adds one line to your `components.json`." },
-        { t: "code", lang: "bash", code: NAMESPACE_SETUP },
-        { t: "h3", text: "2. Connect your tool" },
         {
-          t: "tabs",
-          label: "AI tool",
-          tabs: [
-            { label: "Claude Code", icon: "claude-code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client claude" }, { t: "p", text: "Restart Claude Code. Type `/mcp` and you should see **shadcn** connected." }] },
-            { label: "Cursor", icon: "cursor", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client cursor" }, { t: "p", text: "Open Cursor Settings, find MCP and switch on **shadcn**." }] },
-            { label: "VS Code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client vscode" }, { t: "p", text: "Open `.vscode/mcp.json`, press **Start** next to shadcn, then use Copilot Chat in agent mode." }] },
-            { label: "Codex", icon: "codex", blocks: [{ t: "p", text: "Add this to `~/.codex/config.toml`, then restart Codex." }, { t: "code", lang: "toml", title: "config.toml", code: '[mcp_servers.shadcn]\ncommand = "npx"\nargs = ["shadcn@latest", "mcp"]' }] },
-            { label: "Anything else", blocks: [{ t: "p", text: "Most tools read a file like this one. Look for MCP in the settings." }, { t: "code", lang: "json", title: "mcp.json", code: '{\n  "mcpServers": {\n    "shadcn": {\n      "command": "npx",\n      "args": ["shadcn@latest", "mcp"]\n    }\n  }\n}' }] },
+          t: "cards",
+          items: [
+            { title: "Copy a prompt", text: "The quick way. Works in any AI tool, right now.", href: "#copy-a-prompt", icon: "copy" },
+            { title: "Connect it once", text: "Then ask for things by name, and it finds and installs them.", href: "#connect-it-once", icon: "connect" },
           ],
         },
-        { t: "h3", text: "3. Ask" },
-        { t: "code", lang: "text", code: `Add the lock code from ${NAMESPACE} to my login page and check the code with my verify function.` },
-        { t: "code", lang: "text", code: `Find a footer with water in it from ${NAMESPACE} and use my own links.` },
-        { t: "code", lang: "text", code: `What does ${NAMESPACE} have for picking dates? Show me how to use it.` },
-        { t: "h3", text: "Without an AI tool" },
-        { t: "p", text: "The short name works in the terminal too, after step 1." },
-        { t: "code", lang: "bash", code: `npx shadcn@latest add ${NAMESPACE}/pull-cord\nnpx shadcn@latest search ${NAMESPACE} -q "footer"\nnpx shadcn@latest view ${NAMESPACE}/lock-code` },
-        { t: "h3", text: "Open in v0" },
-        { t: "p", text: "Every component, background and loader page has an **Open in v0** link. It opens the piece in v0, where you can change it by chatting before you install anything." },
-        { t: "note", title: "It cannot find Quarry", text: "Check that `components.json` has a `registries` entry for `@quarry`, then restart your tool. MCP servers read that file when they start." },
-      ],
-    },
-    {
-      slug: "ai-prompts",
-      group: "Getting started",
-      title: "Copy prompt",
-      lead: "Prefer to let an AI tool do the work? Every item has a Copy prompt button.",
-      blocks: [
-        { t: "p", text: "The prompt contains everything the tool needs: what to install, how to import it, and for some tools the full source. Paste it into the tool and it sets the component up in your project." },
-        { t: "h3", text: "Supported tools" },
+        { t: "h3", text: "Copy a prompt" },
+        {
+          t: "steps",
+          items: [
+            { title: "Open anything on this site", blocks: [{ t: "p", text: "For example [Pull Cord](/components/pull-cord)." }] },
+            { title: "Press Copy prompt", blocks: [{ t: "p", text: "The prompt says what to install and how to use it. The arrow beside it has versions made for one tool." }] },
+            { title: "Paste it into your AI tool", blocks: [{ t: "p", text: "Say where you want it, for example \"put this at the top of my home page\"." }] },
+          ],
+        },
         {
           t: "table",
           head: ["Tool", "How it works"],
@@ -193,34 +162,59 @@ export default function Page() {
             ["Replit", "Agent with a shell"],
           ],
         },
-        { t: "p", text: "Use the arrow next to the button to choose your tool. The site remembers your choice." },
-        { t: "h3", text: "Limits" },
-        { t: "p", text: "You can copy a couple of prompts without an account. After that, sign in with Google or GitHub to keep copying. Signing in is free and only stores your name, email and bookmarks. The install command and the source code are never limited." },
+        { t: "p", text: "You can copy two prompts without an account. After that, sign in with Google or GitHub to keep copying. It is free. The install command and the code are never limited." },
+        { t: "h3", text: "Connect it once" },
+        { t: "p", text: "This needs a project that already has shadcn. If yours does not, do the first two steps of [Install](/docs/installation)." },
+        {
+          t: "steps",
+          items: [
+            { title: "Tell your project about Quarry", blocks: [{ t: "p", text: "It adds one line to your `components.json`." }, { t: "code", lang: "bash", code: NAMESPACE_SETUP }] },
+            { title: "Connect your tool", blocks: [
+        {
+          t: "tabs",
+          label: "AI tool",
+          tabs: [
+            { label: "Claude Code", icon: "claude-code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client claude" }, { t: "p", text: "Restart Claude Code. Type `/mcp` and you should see **shadcn** connected." }] },
+            { label: "Cursor", icon: "cursor", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client cursor" }, { t: "p", text: "Open Cursor Settings, find MCP and switch on **shadcn**." }] },
+            { label: "VS Code", blocks: [{ t: "code", lang: "bash", code: "npx shadcn@latest mcp init --client vscode" }, { t: "p", text: "Open `.vscode/mcp.json`, press **Start** next to shadcn, then use Copilot Chat in agent mode." }] },
+            { label: "Codex", icon: "codex", blocks: [{ t: "p", text: "Add this to `~/.codex/config.toml`, then restart Codex." }, { t: "code", lang: "toml", title: "config.toml", code: '[mcp_servers.shadcn]\ncommand = "npx"\nargs = ["shadcn@latest", "mcp"]' }] },
+            { label: "Anything else", blocks: [{ t: "p", text: "Most tools read a file like this one. Look for MCP in the settings." }, { t: "code", lang: "json", title: "mcp.json", code: '{\n  "mcpServers": {\n    "shadcn": {\n      "command": "npx",\n      "args": ["shadcn@latest", "mcp"]\n    }\n  }\n}' }] },
+          ],
+        },
+            ] },
+            { title: "Ask for something", blocks: [{ t: "code", lang: "text", code: `Add the lock code from ${NAMESPACE} to my login page.` }, { t: "code", lang: "text", code: `Find a footer with water in it from ${NAMESPACE} and use my own links.` }, { t: "code", lang: "text", code: `What does ${NAMESPACE} have for picking dates?` }] },
+          ],
+        },
+        { t: "note", title: "It cannot find Quarry", text: "Check that `components.json` has a `registries` entry for `@quarry`, then restart your AI tool." },
+        { t: "h3", text: "What is MCP?" },
+        { t: "p", text: "MCP is the standard way for AI tools to talk to other programs. This uses the official one from shadcn, so there is no server from us, no key and no account." },
+        { t: "h3", text: "Teach it to build 3D websites" },
+        { t: "p", text: "We also wrote down how we make our 3D scroll websites, as a skill your AI agent can read. It covers the idea, the pictures, the film, fonts and checking the result." },
+        { t: "code", lang: "bash", code: "npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites" },
+        { t: "p", text: "The installer asks which agent to add it to, such as Claude Code, Cursor or Codex. Then ask for a website:" },
+        { t: "code", lang: "text", code: "Build a 3D scroll website for a small bakery. The camera should walk in from the street and end at the counter." },
+        { t: "p", text: "It first asks what the site is for, how it should feel and which image tool you have. Pictures can come from an AI tool or be your own photos." },
       ],
     },
     {
       slug: "theming",
       group: "Guides",
-      title: "Theming",
-      lead: "Components follow your design system because they only use shadcn tokens.",
+      title: "Make it yours",
+      lead: "Change the words, the colours and the size, from the easiest way to the deepest.",
       blocks: [
-        { t: "p", text: "There are no hard coded colours in a Quarry component. Everything reads CSS variables from your `globals.css`, so a new theme or dark mode applies to every component at once." },
-        { t: "h3", text: "Tokens in use" },
+        { t: "h3", text: "Words, pictures and size" },
         {
-          t: "table",
-          head: ["Token", "Used for"],
-          rows: [
-            ["`background`, `foreground`", "Page surface and default text"],
-            ["`card`, `card-foreground`", "Raised panels and cards"],
-            ["`muted`, `muted-foreground`", "Quiet surfaces and secondary text"],
-            ["`primary`, `primary-foreground`", "Main buttons and emphasis"],
-            ["`accent`, `accent-foreground`", "Hover states and highlights"],
-            ["`border`, `ring`", "Outlines and focus rings"],
-            ["`destructive`", "Errors and delete actions"],
+          t: "list",
+          ordered: true,
+          items: [
+            "**Pass your own content.** The Props list on each page says what you can set, such as the title, the items or the pictures.",
+            "**Add a `className`** for size and spacing, for example `<PullCord className=\"min-h-dvh\">`.",
+            "**Open the file and edit it.** It is in your `components` folder, and it is your code.",
           ],
         },
-        { t: "h3", text: "Change the look" },
-        { t: "p", text: "Edit the variables in your stylesheet. Nothing inside the components needs to change." },
+        { t: "h3", text: "Colours" },
+        { t: "p", text: "Most components take their colours from your shadcn theme, so they match your site on their own. Change a colour in `globals.css` and all of them follow. Pieces with a look of their own, such as painted scenes, take colours as props." },
+        { t: "p", text: "These are the variables to edit." },
         {
           t: "code",
           lang: "css",
@@ -240,41 +234,28 @@ export default function Page() {
   --primary-foreground: oklch(0.14 0 0);
 }`,
         },
-        { t: "h3", text: "Dark mode" },
-        { t: "p", text: "Use the `dark` class on a parent element, the same way shadcn does. Components switch with it and need no extra props." },
-        { t: "h3", text: "Presets on the site" },
-        { t: "p", text: "Previews on the site wrap some components in a preset, a small set of tokens and a font they were designed with. The component page shows the preset as CSS you can paste into your own `globals.css` if you want the same look." },
-      ],
-    },
-    {
-      slug: "components",
-      group: "Guides",
-      title: "Components",
-      lead: "How components are built, and how to change them.",
-      blocks: [
-        { t: "h3", text: "Anatomy" },
-        { t: "p", text: "Each component is a single file with a named export and a `className` prop." },
+        { t: "h3", text: "Which colour is used where" },
         {
-          t: "code",
-          lang: "tsx",
-          code: `import { cn } from "@/lib/utils";
-
-export function Example({ title = "Hello", className }: { title?: string; className?: string }) {
-  return <section className={cn("rounded-2xl border bg-card p-6", className)}>{title}</section>;
-}`,
-        },
-        { t: "h3", text: "Kinds" },
-        { t: "p", text: "The sidebar lists the kinds: heroes, type, navigation, cards, scroll stories and so on. Pick one and the page shows everything of that kind, moving. The bar above the cards filters by any word and changes the order." },
-        { t: "h3", text: "Customising" },
-        {
-          t: "list",
-          items: [
-            "**Props first.** Pass your own text, items and images.",
-            "**className second.** Adjust layout and spacing from outside.",
-            "**Edit the source last.** The file is in your repository. Change what you like.",
+          t: "table",
+          head: ["Token", "Used for"],
+          rows: [
+            ["`background`, `foreground`", "Page surface and default text"],
+            ["`card`, `card-foreground`", "Raised panels and cards"],
+            ["`muted`, `muted-foreground`", "Quiet surfaces and secondary text"],
+            ["`primary`, `primary-foreground`", "Main buttons and emphasis"],
+            ["`accent`, `accent-foreground`", "Hover states and highlights"],
+            ["`border`, `ring`", "Outlines and focus rings"],
+            ["`destructive`", "Errors and delete actions"],
           ],
         },
-        { t: "h3", text: "Scroll driven sections" },
+        { t: "h3", text: "Dark mode" },
+        { t: "p", text: "Use the `dark` class on a parent element, the same way shadcn does. Components switch with it and need no extra props." },
+        { t: "h3", text: "Colours in our previews" },
+        { t: "p", text: "Some previews on this site use their own colours and font. If you want the same look, open the **Code** tab of that component. The colours are at the bottom, ready to paste into `globals.css`." },
+        { t: "h3", text: "Loaders" },
+        { t: "p", text: "Loaders take the text colour around them. Put one in a button or a card and it fits." },
+        { t: "code", lang: "tsx", code: `import { ArcSpinner } from "@/components/arc-spinner";\n\n<ArcSpinner className="size-8" />` },
+        { t: "h3", text: "Scroll sections inside a box" },
         { t: "p", text: "Pinned sections such as Scene Handover and Cloud Rise follow the page scroll by default. If you place one inside a scrolling box, make the box `position: relative`, pass it as `scrollContainer` and set `stageHeight` to the height of the box." },
         { t: "code", lang: "tsx", code: `const box = useRef<HTMLDivElement>(null);
 
@@ -282,18 +263,49 @@ export function Example({ title = "Hello", className }: { title?: string; classN
   <CloudRise scrollContainer={box} stageHeight="34rem" />
 </div>` },
         { t: "h3", text: "Motion" },
-        { t: "p", text: "Motion is plain CSS, `framer-motion` or WebGL2, whichever suits the piece. Scenes stop drawing when they are off screen and hold still for `prefers-reduced-motion`." },
-        { t: "h3", text: "Dependencies" },
-        { t: "p", text: "The install command adds what a component needs. Many need none at all. The rest mostly use `framer-motion` and `lucide-react`." },
+        { t: "p", text: "Everything holds still for people who turned on reduced motion, and scenes stop drawing when they are off screen. You do not have to do anything for that." },
       ],
     },
     {
       slug: "templates",
       group: "Guides",
       title: "Templates",
-      lead: "Complete apps that install into a Next.js project and become yours.",
+      lead: "Whole websites and apps. Install one, change the words and pictures, and put it online.",
       blocks: [
-        { t: "p", text: "A template is a set of files: pages under `app/`, components, a small data layer and a layout. Everything runs on sample data, so you can see it working before you connect anything." },
+        {
+          t: "steps",
+          items: [
+            { title: "Pick one and try it", blocks: [{ t: "p", text: "Open a [template](/templates) and press **Try it here**. It is the real site, running." }] },
+            { title: "Install it in a Next.js project", blocks: [{ t: "p", text: "No project yet? Do the first two steps of [Install](/docs/installation), then run the command from the template's page. This one is a café." }, { t: "code", lang: "bash", code: `npx shadcn@latest add ${R}/long-pour.json` }] },
+            { title: "Open it", blocks: [{ t: "p", text: "Run `npm run dev` and open http://localhost:3000/long-pour. Every template lives at its own name, so it never replaces your pages." }] },
+            { title: "Change the words and pictures", blocks: [{ t: "p", text: "Everything runs on sample content. The list below says which file holds what." }] },
+          ],
+        },
+        { t: "h3", text: "Move it to your home page" },
+        { t: "p", text: "Each template is one folder in `app`. Move its files up to `app` itself and it becomes your home page. The links inside it keep working." },
+        { t: "h3", text: "Where things are in a scroll website" },
+        { t: "p", text: "Twenty templates open with a 3D film that plays as you scroll. The packages they need are installed for you." },
+        {
+          t: "list",
+          items: [
+            "**Words and prices.** Prices, services and lists are in `lib/<name>/data.ts`. Headlines are in `components/<name>/page.tsx`.",
+            "**Film.** The camera path and timing are in `components/<name>/film.ts`, counted from 0 at the top to 1 at the end.",
+            "**Pictures.** They load from the Quarry site at first. Before you ship, copy them into `public/films/<name>` and change the path in `lib/<name>/assets.ts`.",
+            "**Forms.** Booking and order forms only show a message. Connect them to your own system.",
+            "**Fallbacks.** Without WebGL the page shows a still picture instead of the film. With reduced motion turned on, nothing moves unless you scroll.",
+          ],
+        },
+        { t: "h3", text: "Connect your own data" },
+        {
+          t: "list",
+          items: [
+            "**AI Chat and Abyss.** Replace the `replyFor` function in the data file with a call to your model API and stream tokens into the message.",
+            "**Abyss sign in and sign up.** The forms validate input and then open the chat. Connect their submit handlers to your auth service.",
+            "**File Manager and Learning Platform.** Swap the sample data in the template's `lib` folder for your own queries.",
+          ],
+        },
+        { t: "note", title: "Theme", text: "App templates read your tokens, and the preview on the site sets its own theme so you see the design as intended. Scroll websites bring their own colours and fonts." },
+        { t: "h3", text: "Every template and its address" },
         {
           t: "table",
           head: ["Template", "Install", "Routes"],
@@ -324,37 +336,13 @@ export function Example({ title = "Hello", className }: { title?: string; classN
             ["Long Pour Café", `npx shadcn@latest add ${R}/long-pour.json`, "/long-pour"],
           ],
         },
-        { t: "h3", text: "Mount point" },
-        { t: "p", text: "Each template lives under its own folder in `app/`. Links inside it work wherever it is mounted, so you can move the folder or serve it from a different path." },
-        { t: "h3", text: "Scroll websites" },
-        { t: "p", text: "Every template except the four apps is a full website that opens with a 3D film: a café, a hotel, a gym, a student portfolio, a machine shop and more. Scrolling plays it, and scrolling back up plays it in reverse. They need the `three` and `gsap` packages, which the CLI installs for you." },
-        {
-          t: "list",
-          items: [
-            "**Words and prices.** Prices, services and lists are in `lib/<name>/data.ts`. Headlines are in `components/<name>/page.tsx`.",
-            "**Film.** The camera path and timing are in `components/<name>/film.ts`, counted from 0 at the top to 1 at the end.",
-            "**Pictures.** They load from the Quarry site at first. Before you ship, copy them into `public/films/<name>` and change the path in `lib/<name>/assets.ts`.",
-            "**Forms.** Booking and order forms only show a message. Connect them to your own system.",
-            "**Fallbacks.** Without WebGL the page shows a still picture instead of the film. With reduced motion turned on, nothing moves unless you scroll.",
-          ],
-        },
-        { t: "h3", text: "Connect your backend" },
-        {
-          t: "list",
-          items: [
-            "**AI Chat and Abyss.** Replace the `replyFor` function in the data file with a call to your model API and stream tokens into the message.",
-            "**Abyss sign in and sign up.** The forms validate input and then open the chat. Connect their submit handlers to your auth service.",
-            "**File Manager and Learning Platform.** Swap the sample data in the template's `lib` folder for your own queries.",
-          ],
-        },
-        { t: "note", title: "Theme", text: "App templates read your tokens, and the preview on the site sets its own theme so you see the design as intended. Scroll websites bring their own colours and fonts." },
       ],
     },
     {
       slug: "backgrounds",
       group: "Guides",
       title: "Backgrounds",
-      lead: "Live canvases for hero sections and full pages, each with controls you can tune.",
+      lead: "Moving scenes for a hero or a whole page, and how to set them up.",
       blocks: [
         { t: "p", text: "Backgrounds are components that fill their container. Give them a height, put your content inside as children, and they draw behind it." },
         {
@@ -386,11 +374,215 @@ export default function Hero() {
             "Reduced motion shows a still frame instead of animating.",
           ],
         },
+        { t: "h3", text: "The two with guides of their own" },
+        { t: "p", text: "[ASCII Aquarium](/docs/ascii-aquarium) and [ASCII Lagoon](/docs/ascii-lagoon) have more to set than the others." },
+      ],
+    },
+    {
+      slug: "design-systems",
+      group: "Guides",
+      title: "Brand styles",
+      lead: "A file that tells your AI tool how a brand uses colour, type and space, so what it builds looks considered.",
+      blocks: [
+        { t: "p", text: "AI tools often make pages that all look alike. Give yours a `DESIGN.md` and it has rules to follow. There are 78 to pick from, such as Stripe, Spotify and Linear." },
+        { t: "h3", text: "How to use one" },
+        {
+          t: "list",
+          ordered: true,
+          items: [
+            "Open a brand on the [Brand styles](/design) page and press **Copy DESIGN.md**.",
+            "Save it as `DESIGN.md` in the main folder of your project.",
+            "Ask your AI tool to build a page following it.",
+          ],
+        },
+        { t: "code", lang: "text", code: "Build a pricing page that follows DESIGN.md. Use its colours, type scale and component rules." },
+        { t: "note", title: "Brand names", text: "The briefs describe the public look of each brand for reference. Names and designs belong to their owners, and a brief gives you no right to use their trademarks. Build your own product in your own name." },
+      ],
+    },
+    {
+      slug: "faq",
+      group: "Help",
+      title: "Common problems",
+      lead: "Quick answers to the things people ask most.",
+      blocks: [
+        { t: "h3", text: "The install command says components.json is missing" },
+        { t: "p", text: "shadcn is not set up in the project yet. Run `npx shadcn@latest init`, then try again." },
+        { t: "h3", text: "A component looks unstyled" },
+        { t: "p", text: "Check that Tailwind CSS 4 is installed and that your stylesheet defines the shadcn tokens. Components read `--background`, `--foreground`, `--primary` and the rest, so a missing token shows as missing colour." },
+        { t: "h3", text: "I get an error about the utils file" },
+        { t: "p", text: "Components import `cn` from `@/lib/utils`. The CLI creates it for you. If you moved it, update the import or restore the file." },
+        { t: "h3", text: "My background shows nothing" },
+        { t: "p", text: "The container needs a height. Add `h-screen` or a fixed height to the parent, or pass a height class through `className`." },
+        { t: "h3", text: "Can I use it in a commercial project?" },
+        { t: "p", text: "Yes. The code is MIT licensed. No credit is needed." },
+        { t: "h3", text: "Do I need an account?" },
+        { t: "p", text: "No. Browsing, installing and copying source are open. You can save things too, and they stay in your browser. An account keeps them on every device and lets you copy more than two prompts." },
+        { t: "h3", text: "Does it work with Vite or Remix?" },
+        { t: "p", text: "Components do, as long as you have Tailwind CSS 4 and shadcn set up. Templates are built for the Next.js App Router." },
+        { t: "h3", text: "How do I get updates?" },
+        { t: "p", text: "Run the install command again for the item and review the diff. Because the code is yours, the CLI asks before replacing files you have changed." },
+        { t: "h3", text: "I found a bug or want a component" },
+        { t: "p", text: `Open an issue on GitHub, or write to ${CONTACT_EMAIL}.` },
+      ],
+    },
+    {
+      slug: "registry",
+      group: "Help",
+      title: "Addresses for tools",
+      lead: "How items are published, and how tools and agents can read them.",
+      blocks: [
+        { t: "p", text: "Quarry UI is a shadcn registry. Every item is a JSON file at a predictable address." },
+        { t: "code", lang: "text", code: `${R}/<name>.json` },
+        { t: "h3", text: "Machine readable indexes" },
+        {
+          t: "table",
+          head: ["Address", "Contents"],
+          rows: [
+            ["`/llms.txt`", "A short index of every component, template, background and loader."],
+            ["`/llms-full.txt`", "The index with descriptions and usage for each item."],
+            ["`/sitemap.xml`", "Every public page."],
+            ["`/r/<name>.json`", "The install payload for one item."],
+          ],
+        },
+        { t: "h3", text: "Item shape" },
+        {
+          t: "code",
+          lang: "json",
+          code: `{
+  "name": "cloud-rise",
+  "type": "registry:component",
+  "title": "Cloud Rise",
+  "dependencies": ["framer-motion"],
+  "registryDependencies": ["utils"],
+  "files": [{ "path": "registry/quarry/cloud-rise.tsx", "type": "registry:component" }]
+}`,
+        },
+        { t: "p", text: "Multi file items, such as templates, list every file with a `target` path that says where it is written in your project." },
+      ],
+    },
+    {
+      slug: "self-hosting",
+      group: "Help",
+      title: "Run this site yourself",
+      lead: "Clone the site, run it locally, or deploy your own copy.",
+      blocks: [
+        { t: "h3", text: "Run locally" },
+        {
+          t: "code",
+          lang: "bash",
+          code: `git clone https://github.com/PRODHOSH/quarry-ui.git
+cd quarry-ui
+npm install
+npm run dev`,
+        },
+        { t: "p", text: "Open http://localhost:3000. The site works without any configuration. Sign in, saved items and AI prompts need one more command, explained below." },
+        { t: "h3", text: "Scripts" },
+        {
+          t: "table",
+          head: ["Command", "What it does"],
+          rows: [
+            ["`npm run dev`", "Start the dev server."],
+            ["`npm run build`", "Build the registry JSON, then the site, into `out`."],
+            ["`npm start`", "Serve the built site the way Cloudflare does."],
+            ["`npm run registry:build`", "Build only the registry JSON into `public/r`."],
+            ["`npm run demos`", "List the previews in `registry/demos` for the site."],
+            ["`npm run media`", "Fingerprint the stills and films on the cards, so browsers can keep them."],
+            ["`npm run lint`", "Run ESLint."],
+            ["`npm run typecheck`", "Write the route types, then run the TypeScript compiler without emitting."],
+          ],
+        },
+        { t: "h3", text: "Environment variables" },
+        { t: "p", text: "All optional. Copy `.env.example` to `.env.local` and fill what you need. They are read while the site is built." },
+        {
+          t: "table",
+          head: ["Variable", "Purpose"],
+          rows: [
+            ["`NEXT_PUBLIC_SITE_URL`", "The public address of your copy. Used in links, the sitemap and install commands."],
+            ["`NEXT_PUBLIC_CONTACT_EMAIL`", "Where the contact links point."],
+            ["`NEXT_PUBLIC_GITHUB_URL`", "Your repository address."],
+            ["`NEXT_PUBLIC_GA_ID`", "Google Analytics measurement id. Leave empty to turn it off."],
+            ["`NEXT_PUBLIC_CLARITY_ID`", "Microsoft Clarity project id. Leave empty to turn it off."],
+          ],
+        },
+        { t: "h3", text: "Sign in and saved items" },
+        { t: "p", text: "Accounts, saved items, the waiting list and the prompt counter live in one small Cloudflare Worker with a D1 database. To run it on your computer:" },
+        {
+          t: "code",
+          lang: "bash",
+          code: `cp .dev.vars.example .dev.vars
+npm run build
+npx wrangler d1 migrations apply DB --local
+npm run dev:api`,
+        },
+        { t: "p", text: "Keep it running next to `npm run dev`, which passes everything under `/api` on to it. Sign in needs your own Google and GitHub keys in `.dev.vars`. Their callback addresses end in `/api/auth/callback/google` and `/api/auth/callback/github`." },
+        { t: "h3", text: "Deploy" },
+        {
+          t: "list",
+          ordered: true,
+          items: [
+            "Create a database with `npx wrangler d1 create quarry-ui` and put its id in `wrangler.jsonc`. Change the domain there too.",
+            "Add the secrets one by one with `npx wrangler secret put`: `PROMPT_SECRET` (a long random string), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.",
+            "Run `npm run deploy`. It builds the site, updates the database and puts both online.",
+          ],
+        },
+        { t: "p", text: "The pages are plain files in `out`, so any static host can serve them. Only the sign in, saved items and AI prompts need the Worker." },
+      ],
+    },
+    {
+      slug: "contributing",
+      group: "Help",
+      title: "Contributing",
+      lead: "One good pull request makes a real difference. Here is the short version.",
+      blocks: [
+        { t: "h3", text: "Add a component" },
+        {
+          t: "list",
+          ordered: true,
+          items: [
+            "Create `registry/quarry/<name>.tsx` with a named export and a `className` prop.",
+            "Add an entry to `registry.json`. Copy a neighbour and change the details.",
+            "Say what kind it is in `lib/kinds.ts`.",
+            "Add a preview at `registry/demos/<name>.tsx` and run `npm run demos`.",
+            "Save a picture at `public/thumbs/<name>.webp` and run `npm run media`.",
+            "Run `npm run registry:build`.",
+            "Open the page, then check light and dark mode, phone width and the keyboard.",
+            "Run `npm run check`. It names anything you forgot and tells you how to fix it.",
+            "Run `npm run typecheck` and `npm run lint`, then open the pull request.",
+          ],
+        },
+        { t: "h3", text: "What a good component looks like" },
+        {
+          t: "list",
+          items: [
+            "An idea, not an effect. Would someone send it to a friend?",
+            "One self contained file. It imports `@/lib/utils` and as few packages as it can.",
+            "A named export and a `className` prop merged with `cn()`.",
+            "Looks good with zero props, and the content is overridable.",
+            "Colours are theme tokens or props with good defaults.",
+            "It rests when it is off screen and holds still for reduced motion.",
+            "Accessible: real buttons, visible focus, labels on icon buttons.",
+            "Works at phone width.",
+          ],
+        },
+        { t: "h3", text: "What happens next" },
+        { t: "p", text: "A small bot takes a first look and says if something is missing. GitHub then builds the site and opens every page. After that a person reviews it, usually within a few days." },
+        { t: "p", text: "The full guide is in CONTRIBUTING.md in the repository. Security problems should be reported privately, as described in SECURITY.md." },
+      ],
+    },
+    {
+      slug: "license",
+      group: "Help",
+      title: "License and credits",
+      lead: "Free to use anywhere.",
+      blocks: [
+        { t: "p", text: "Quarry UI is released under the MIT License. You can use, copy, change and distribute it, in private and commercial work, without asking and without credit. The software comes with no warranty." },
+        { t: "p", text: "A few assets come from other people and keep their own terms, including illustrations and the DESIGN.md collection. They are credited in THIRD_PARTY_NOTICES.md in the repository." },
+        { t: "p", text: "Brand names and designs mentioned in the design briefs belong to their owners." },
       ],
     },
     {
       slug: "ascii-aquarium",
-      group: "Guides",
+      group: "Backgrounds",
       title: "ASCII Aquarium",
       lead: "Sea creatures, birds and pets drawn as live ASCII, with colourways and controls. Used by the Abyss template.",
       blocks: [
@@ -460,7 +652,7 @@ export default function Hero() {
     },
     {
       slug: "ascii-lagoon",
-      group: "Guides",
+      group: "Backgrounds",
       title: "ASCII Lagoon",
       lead: "A top down Hawaiian lagoon drawn as ASCII cells, on a seamless loop.",
       blocks: [
@@ -506,242 +698,6 @@ export default function Hero() {
         },
       ],
     },
-    {
-      slug: "loaders",
-      group: "Guides",
-      title: "Loaders",
-      lead: "Small loading motions that match any theme.",
-      blocks: [
-        { t: "p", text: "Loaders are tiny components with no required props. Drop one where something is loading." },
-        { t: "code", lang: "tsx", code: `import { ArcSpinner } from "@/components/arc-spinner";\n\n<ArcSpinner className="size-8" />` },
-        { t: "p", text: "They use `currentColor`, so they take the text colour of their parent. Put them in a button, a card or a full page overlay." },
-      ],
-    },
-    {
-      slug: "design-systems",
-      group: "Guides",
-      title: "Design systems",
-      lead: "DESIGN.md briefs your AI tool can read to build in a familiar visual language.",
-      blocks: [
-        { t: "p", text: "A DESIGN.md is a plain text description of a design language: colours, type, spacing, components and the reasoning behind them. The site has briefs for 78 well known brands." },
-        { t: "h3", text: "How to use one" },
-        {
-          t: "list",
-          ordered: true,
-          items: [
-            "Open a brand on the Design systems page and download or copy its DESIGN.md.",
-            "Save it in your project root as `DESIGN.md`.",
-            "Ask your AI tool to build a page following it.",
-          ],
-        },
-        { t: "code", lang: "text", code: "Build a pricing page that follows DESIGN.md. Use its colours, type scale and component rules." },
-        { t: "note", title: "Brand names", text: "The briefs describe the public look of each brand for reference. Names and designs belong to their owners, and a brief gives you no right to use their trademarks. Build your own product in your own name." },
-      ],
-    },
-    {
-      slug: "skills",
-      group: "Guides",
-      title: "Agent skill",
-      lead: "Teach your AI agent to build 3D scroll websites the way we do.",
-      blocks: [
-        { t: "p", text: "A skill is a folder of instructions, examples and scripts that an AI agent reads when a task needs it. This one covers the whole job: the idea, the pictures, the WebGL film, fonts, the page below it, and checking the result." },
-        { t: "h3", text: "Install" },
-        { t: "code", lang: "bash", code: "npx skills add PRODHOSH/quarry-ui --skill 3d-scroll-websites" },
-        { t: "p", text: "The installer asks which agent to add it to, such as Claude Code, Cursor or Codex." },
-        { t: "h3", text: "Use it" },
-        { t: "code", lang: "text", code: "Build a 3D scroll website for a small bakery. The camera should walk in from the street and end at the counter." },
-        {
-          t: "list",
-          items: [
-            "It first asks what the site is for, how it should feel and which image tool you have.",
-            "Pictures can come from ChatGPT, Gemini, another tool or your own photos. A site can also be built without any.",
-            "The included film engine is for Next.js with Tailwind. In other projects the agent uses the same ideas with what you already have.",
-          ],
-        },
-        { t: "note", title: "A guide, not a rulebook", text: "Your brief, brand and existing code come first. The fonts, tools and techniques in the skill are suggestions." },
-      ],
-    },
-    {
-      slug: "registry",
-      group: "Reference",
-      title: "Registry",
-      lead: "How items are published, and how tools and agents can read them.",
-      blocks: [
-        { t: "p", text: "Quarry UI is a shadcn registry. Every item is a JSON file at a predictable address." },
-        { t: "code", lang: "text", code: `${R}/<name>.json` },
-        { t: "h3", text: "Machine readable indexes" },
-        {
-          t: "table",
-          head: ["Address", "Contents"],
-          rows: [
-            ["`/llms.txt`", "A short index of every component, template, background and loader."],
-            ["`/llms-full.txt`", "The index with descriptions and usage for each item."],
-            ["`/sitemap.xml`", "Every public page."],
-            ["`/r/<name>.json`", "The install payload for one item."],
-          ],
-        },
-        { t: "h3", text: "Item shape" },
-        {
-          t: "code",
-          lang: "json",
-          code: `{
-  "name": "cloud-rise",
-  "type": "registry:component",
-  "title": "Cloud Rise",
-  "dependencies": ["framer-motion"],
-  "registryDependencies": ["utils"],
-  "files": [{ "path": "registry/quarry/cloud-rise.tsx", "type": "registry:component" }]
-}`,
-        },
-        { t: "p", text: "Multi file items, such as templates, list every file with a `target` path that says where it is written in your project." },
-      ],
-    },
-    {
-      slug: "self-hosting",
-      group: "Reference",
-      title: "Run it yourself",
-      lead: "Clone the site, run it locally, or deploy your own copy.",
-      blocks: [
-        { t: "h3", text: "Run locally" },
-        {
-          t: "code",
-          lang: "bash",
-          code: `git clone https://github.com/PRODHOSH/quarry-ui.git
-cd quarry-ui
-npm install
-npm run dev`,
-        },
-        { t: "p", text: "Open http://localhost:3000. The site works without any configuration. Sign in, saved items and Copy prompt need one more command, explained below." },
-        { t: "h3", text: "Scripts" },
-        {
-          t: "table",
-          head: ["Command", "What it does"],
-          rows: [
-            ["`npm run dev`", "Start the dev server."],
-            ["`npm run build`", "Build the registry JSON, then the site, into `out`."],
-            ["`npm start`", "Serve the built site the way Cloudflare does."],
-            ["`npm run registry:build`", "Build only the registry JSON into `public/r`."],
-            ["`npm run demos`", "List the previews in `registry/demos` for the site."],
-            ["`npm run media`", "Fingerprint the stills and films on the cards, so browsers can keep them."],
-            ["`npm run lint`", "Run ESLint."],
-            ["`npm run typecheck`", "Write the route types, then run the TypeScript compiler without emitting."],
-          ],
-        },
-        { t: "h3", text: "Environment variables" },
-        { t: "p", text: "All optional. Copy `.env.example` to `.env.local` and fill what you need. They are read while the site is built." },
-        {
-          t: "table",
-          head: ["Variable", "Purpose"],
-          rows: [
-            ["`NEXT_PUBLIC_SITE_URL`", "The public address of your copy. Used in links, the sitemap and install commands."],
-            ["`NEXT_PUBLIC_CONTACT_EMAIL`", "Where the contact links point."],
-            ["`NEXT_PUBLIC_GITHUB_URL`", "Your repository address."],
-            ["`NEXT_PUBLIC_GA_ID`", "Google Analytics measurement id. Leave empty to turn it off."],
-            ["`NEXT_PUBLIC_CLARITY_ID`", "Microsoft Clarity project id. Leave empty to turn it off."],
-          ],
-        },
-        { t: "h3", text: "Sign in and saved items" },
-        { t: "p", text: "Accounts, saved items, the waiting list and the prompt counter live in one small Cloudflare Worker with a D1 database. To run it on your computer:" },
-        {
-          t: "code",
-          lang: "bash",
-          code: `cp .dev.vars.example .dev.vars
-npm run build
-npx wrangler d1 migrations apply DB --local
-npm run dev:api`,
-        },
-        { t: "p", text: "Keep it running next to `npm run dev`, which passes everything under `/api` on to it. Sign in needs your own Google and GitHub keys in `.dev.vars`. Their callback addresses end in `/api/auth/callback/google` and `/api/auth/callback/github`." },
-        { t: "h3", text: "Deploy" },
-        {
-          t: "list",
-          ordered: true,
-          items: [
-            "Create a database with `npx wrangler d1 create quarry-ui` and put its id in `wrangler.jsonc`. Change the domain there too.",
-            "Add the secrets one by one with `npx wrangler secret put`: `PROMPT_SECRET` (a long random string), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.",
-            "Run `npm run deploy`. It builds the site, updates the database and puts both online.",
-          ],
-        },
-        { t: "p", text: "The pages are plain files in `out`, so any static host can serve them. Only the sign in, saved items and Copy prompt need the Worker." },
-      ],
-    },
-    {
-      slug: "contributing",
-      group: "Reference",
-      title: "Contributing",
-      lead: "One good pull request makes a real difference. Here is the short version.",
-      blocks: [
-        { t: "h3", text: "Add a component" },
-        {
-          t: "list",
-          ordered: true,
-          items: [
-            "Create `registry/quarry/<name>.tsx` with a named export and a `className` prop.",
-            "Add an entry to `registry.json`. Copy a neighbour and change the details.",
-            "Say what kind it is in `lib/kinds.ts`.",
-            "Add a preview at `registry/demos/<name>.tsx` and run `npm run demos`.",
-            "Save a picture at `public/thumbs/<name>.webp` and run `npm run media`.",
-            "Run `npm run registry:build`.",
-            "Open the page, then check light and dark mode, phone width and the keyboard.",
-            "Run `npm run check`. It names anything you forgot and tells you how to fix it.",
-            "Run `npm run typecheck` and `npm run lint`, then open the pull request.",
-          ],
-        },
-        { t: "h3", text: "What a good component looks like" },
-        {
-          t: "list",
-          items: [
-            "An idea, not an effect. Would someone send it to a friend?",
-            "One self contained file. It imports `@/lib/utils` and as few packages as it can.",
-            "A named export and a `className` prop merged with `cn()`.",
-            "Looks good with zero props, and the content is overridable.",
-            "Colours are theme tokens or props with good defaults.",
-            "It rests when it is off screen and holds still for reduced motion.",
-            "Accessible: real buttons, visible focus, labels on icon buttons.",
-            "Works at phone width.",
-          ],
-        },
-        { t: "h3", text: "What happens next" },
-        { t: "p", text: "A small bot takes a first look and says if something is missing. GitHub then builds the site and opens every page. After that a person reviews it, usually within a few days." },
-        { t: "p", text: "The full guide is in CONTRIBUTING.md in the repository. Security problems should be reported privately, as described in SECURITY.md." },
-      ],
-    },
-    {
-      slug: "faq",
-      group: "Reference",
-      title: "Troubleshooting and FAQ",
-      lead: "Quick answers to the things people ask most.",
-      blocks: [
-        { t: "h3", text: "The install command says components.json is missing" },
-        { t: "p", text: "shadcn is not set up in the project yet. Run `npx shadcn@latest init`, then try again." },
-        { t: "h3", text: "A component looks unstyled" },
-        { t: "p", text: "Check that Tailwind CSS 4 is installed and that your stylesheet defines the shadcn tokens. Components read `--background`, `--foreground`, `--primary` and the rest, so a missing token shows as missing colour." },
-        { t: "h3", text: "I get an error about the utils file" },
-        { t: "p", text: "Components import `cn` from `@/lib/utils`. The CLI creates it for you. If you moved it, update the import or restore the file." },
-        { t: "h3", text: "My background shows nothing" },
-        { t: "p", text: "The container needs a height. Add `h-screen` or a fixed height to the parent, or pass a height class through `className`." },
-        { t: "h3", text: "Can I use it in a commercial project?" },
-        { t: "p", text: "Yes. The code is MIT licensed. No credit is needed." },
-        { t: "h3", text: "Do I need an account?" },
-        { t: "p", text: "No. Browsing, installing and copying source are open. An account is only needed for bookmarks and for copying more than a couple of prompts." },
-        { t: "h3", text: "Does it work with Vite or Remix?" },
-        { t: "p", text: "Components do, as long as you have Tailwind CSS 4 and shadcn set up. Templates are built for the Next.js App Router." },
-        { t: "h3", text: "How do I get updates?" },
-        { t: "p", text: "Run the install command again for the item and review the diff. Because the code is yours, the CLI asks before replacing files you have changed." },
-        { t: "h3", text: "I found a bug or want a component" },
-        { t: "p", text: `Open an issue on GitHub, or write to ${CONTACT_EMAIL}.` },
-      ],
-    },
-    {
-      slug: "license",
-      group: "Reference",
-      title: "License and credits",
-      lead: "Free to use anywhere.",
-      blocks: [
-        { t: "p", text: "Quarry UI is released under the MIT License. You can use, copy, change and distribute it, in private and commercial work, without asking and without credit. The software comes with no warranty." },
-        { t: "p", text: "A few assets come from other people and keep their own terms, including illustrations and the DESIGN.md collection. They are credited in THIRD_PARTY_NOTICES.md in the repository." },
-        { t: "p", text: "Brand names and designs mentioned in the design briefs belong to their owners." },
-      ],
-    },
   ];
 }
 
@@ -749,4 +705,5 @@ export function getDoc(slug: string) {
   return getDocs().find((d) => d.slug === slug);
 }
 
-export const DOC_GROUPS = ["Getting started", "Guides", "Reference"] as const;
+/** The groups in the sidebar. A page in any other group is only linked from where it is useful. */
+export const DOC_GROUPS = ["First steps", "Guides", "Help"] as const;

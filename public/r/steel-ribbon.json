@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { SteelRibbon } from \"@/components/steel-ribbon\"\n\n<div className=\"h-screen\">\n  <SteelRibbon look=\"rosegold\">\n    <h1>Your headline</h1>\n  </SteelRibbon>\n</div>",
+  "docs": "import { SteelRibbon } from \"@/components/steel-ribbon\"\n\n<div className=\"h-screen\">\n  <SteelRibbon look=\"steel\">\n    <h1>Your headline</h1>\n  </SteelRibbon>\n</div>",
   "categories": [
     "backgrounds"
   ],

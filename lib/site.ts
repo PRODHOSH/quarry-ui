@@ -24,6 +24,9 @@ export const SOCIAL = {
   x: process.env.NEXT_PUBLIC_X_URL ?? "https://x.com",
 };
 
+/** Who made this. */
+export const MAKER = { name: "Prodhosh", url: "https://github.com/PRODHOSH" };
+
 /** Where a browser remembers that its owner turned analytics off. */
 export const ANALYTICS_OFF = "quarry-analytics-off";
 

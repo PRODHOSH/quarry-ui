@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The kinds of a section as a row you can swipe. Phones and tablets get this in place of the sidebar. */
+/** The kinds of a section as a row you can swipe, for screens without the sidebar. */
 export function KindTabs({ base, all, kinds, here }: { base: string; all: string; kinds: { id: string; title: string }[]; here?: string }) {
   const row = useRef<HTMLUListElement>(null);
 
@@ -14,13 +14,13 @@ export function KindTabs({ base, all, kinds, here }: { base: string; all: string
   }, [here]);
 
   return (
-    <nav aria-label="Kinds" className="sticky top-14 z-30 -mx-4 mt-6 border-b bg-background sm:-mx-8 lg:hidden">
+    <nav aria-label="Kinds" className="sticky top-14 z-30 -mx-4 mt-4 bg-background sm:-mx-8 lg:hidden">
       <ul ref={row} className="relative flex gap-1.5 overflow-x-auto px-4 py-2.5 scrollbar-none sm:px-8">
         {[{ id: "", title: all }, ...kinds].map((k) => {
           const on = (here ?? "") === k.id;
           return (
             <li key={k.id} className="shrink-0">
-              <Link href={k.id ? `${base}/${k.id}` : base} scroll={false} aria-current={on ? "page" : undefined} className={cn("block rounded-full border px-3.5 py-2 text-sm transition-colors", on ? "border-foreground bg-foreground font-medium text-background" : "text-muted-foreground")}>
+              <Link href={k.id ? `${base}/${k.id}` : base} scroll={false} aria-current={on ? "page" : undefined} className={cn("block rounded-xl px-3.5 py-2.5 text-sm transition-colors", on ? "bg-foreground font-medium text-background" : "bg-card text-muted-foreground hover:bg-accent hover:text-foreground")}>
                 {k.title}
               </Link>
             </li>

@@ -21,7 +21,7 @@
     "stage": "fill",
     "theme": "flare"
   },
-  "docs": "import { ServicePath } from \"@/components/service-path\"\n\n<ServicePath services={services} />",
+  "docs": "import { ServicePath } from \"@/components/service-path\"\n\n<ServicePath\n  services={[\n    { words: [\"Brand\", \"design\"], icon: \"✳\", body: \"A name, a mark and the rules for using them.\", tags: [\"Logo\", \"Type\"] },\n    { words: [\"Web\", \"sites\"], icon: \"◐\", body: \"Pages that load fast and are easy to change.\", tags: [\"Design\", \"Code\"] },\n  ]}\n/>",
   "categories": [
     "sections"
   ],

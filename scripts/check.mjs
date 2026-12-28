@@ -91,6 +91,24 @@ for (const [dir, key, limit] of [["thumbs", "still", 450], ["clips", "clip", 200
   }
 }
 
+// The examples. Each one is read as the whole page people paste, so a name that does not exist shows up here and not on their screen.
+{
+  const { default: ts } = await import("typescript");
+  const usage = await import(`data:text/javascript,${encodeURIComponent(ts.transpileModule(read("lib/usage.ts"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)}`);
+  const root = process.cwd(), pages = new Map(items.filter((i) => i.categories[0] !== "templates" && i.docs).map((i) => [`${root}/registry/example-${i.name}.tsx`, usage.asPage(i.docs)]));
+  const { options } = ts.parseJsonConfigFileContent(ts.readConfigFile("tsconfig.json", ts.sys.readFile).config, ts.sys, root);
+  Object.assign(options, { noEmit: true, incremental: false, paths: { "@/components/*": [`${root}/registry/quarry/*`], "@/*": [`${root}/*`] } });
+  const host = ts.createCompilerHost(options), { fileExists, readFile, getSourceFile } = host;
+  host.fileExists = (f) => pages.has(f) || fileExists.call(host, f);
+  host.readFile = (f) => pages.get(f) ?? readFile.call(host, f);
+  host.getSourceFile = (f, ...rest) => (pages.has(f) ? ts.createSourceFile(f, pages.get(f), rest[0], true) : getSourceFile.call(host, f, ...rest));
+  const program = ts.createProgram([`${root}/next-env.d.ts`, ...pages.keys()].filter((f) => host.fileExists(f)), options, host);
+  for (const f of pages.keys()) {
+    const page = program.getSourceFile(f), name = f.match(/example-(.*)\.tsx$/)[1];
+    for (const e of [...program.getSyntacticDiagnostics(page), ...program.getSemanticDiagnostics(page)]) problem("registry.json", `The example for \`${name}\` would not work: ${ts.flattenDiagnosticMessageText(e.messageText, " ").slice(0, 160)}`, "Change `docs` in its entry so that it runs when somebody pastes it.");
+  }
+}
+
 // Say it in a way people can act on.
 const inActions = Boolean(process.env.GITHUB_ACTIONS);
 const clean = (s) => s.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");

@@ -19,7 +19,7 @@
     "theme": "sunlight",
     "wide": true
   },
-  "docs": "import { WallCalendar } from \"@/components/wall-calendar\"\n\n<WallCalendar\n  min=\"2027-01-04\"\n  pictures={[\"/january.jpg\", \"/february.jpg\"]}\n  isOff={(day) => booked.includes(day)}\n  onChange={({ from, to }) => setStay({ from, to })}\n/>",
+  "docs": "import { WallCalendar } from \"@/components/wall-calendar\"\n\n<WallCalendar\n  min=\"2027-01-04\"\n  pictures={[\"/january.jpg\", \"/february.jpg\"]}\n  isOff={(day) => [\"2027-01-09\", \"2027-01-10\"].includes(day)}\n  onChange={({ from, to }) => console.log(from, to)}\n/>",
   "categories": [
     "elements"
   ],

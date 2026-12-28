@@ -1,4 +1,4 @@
-export type NavItem = { title: string; href: string; /** File name of the still in /thumbs. */ thumb?: string; /** Slug of a brand mark. */ brand?: string };
+export type NavItem = { title: string; href: string; /** File name of the still in /thumbs. */ thumb?: string; /** Slug of a brand mark. */ brand?: string; /** One of the latest arrivals. */ fresh?: true };
 export type NavSection = {
   id: "components" | "templates" | "backgrounds" | "loaders" | "design" | "docs";
   title: string;

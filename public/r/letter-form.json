@@ -19,7 +19,7 @@
     "theme": "flare",
     "wide": true
   },
-  "docs": "import { LetterForm, LetterLine } from \"@/components/letter-form\"\n\n<LetterForm greeting=\"Dear Quarry,\" onSend={async (data) => { await fetch(\"/api/contact\", { method: \"POST\", body: data }) }}>\n  <p>\n    My name is <LetterLine name=\"name\" label=\"Your name\" required />.\n  </p>\n  <LetterLine name=\"message\" label=\"Your message\" long />\n</LetterForm>",
+  "docs": "import { LetterForm, LetterLine } from \"@/components/letter-form\"\n\n<LetterForm greeting=\"Dear Quarry,\" onSend={async (data) => { console.log(Object.fromEntries(data)) }}>\n  <p>\n    My name is <LetterLine name=\"name\" label=\"Your name\" required />.\n  </p>\n  <LetterLine name=\"message\" label=\"Your message\" long />\n</LetterForm>",
   "categories": [
     "sections"
   ],

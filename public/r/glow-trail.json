@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "circuit"
   },
-  "docs": "import { GlowTrail } from \"@/components/glow-trail\"\n\n<div className=\"h-screen\">\n  <GlowTrail color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </GlowTrail>\n</div>",
+  "docs": "import { GlowTrail } from \"@/components/glow-trail\"\n\n<div className=\"h-screen\">\n  <GlowTrail color=\"#3ddc97\" interaction=\"trail\">\n    <h1>Your headline</h1>\n  </GlowTrail>\n</div>",
   "categories": [
     "backgrounds"
   ],

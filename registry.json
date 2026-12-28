@@ -321,7 +321,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LetterForm, LetterLine } from \"@/components/letter-form\"\n\n<LetterForm greeting=\"Dear Quarry,\" onSend={async (data) => { await fetch(\"/api/contact\", { method: \"POST\", body: data }) }}>\n  <p>\n    My name is <LetterLine name=\"name\" label=\"Your name\" required />.\n  </p>\n  <LetterLine name=\"message\" label=\"Your message\" long />\n</LetterForm>",
+      "docs": "import { LetterForm, LetterLine } from \"@/components/letter-form\"\n\n<LetterForm greeting=\"Dear Quarry,\" onSend={async (data) => { console.log(Object.fromEntries(data)) }}>\n  <p>\n    My name is <LetterLine name=\"name\" label=\"Your name\" required />.\n  </p>\n  <LetterLine name=\"message\" label=\"Your message\" long />\n</LetterForm>",
       "meta": {
         "stage": "fill",
         "theme": "flare",
@@ -421,7 +421,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ReceiptBuilder } from \"@/components/receipt-builder\"\n\n<ReceiptBuilder\n  shop=\"Corner Store\"\n  lines={[\"12 Mill Lane\"]}\n  start={[\"site\"]}\n  items={[\n    { id: \"site\", name: \"One website\", note: \"Up to twenty pages\", price: 18 },\n    { id: \"shop\", name: \"A shop on it\", price: 12 },\n  ]}\n  onPay={(ids, total) => checkout(ids, total)}\n/>",
+      "docs": "import { ReceiptBuilder } from \"@/components/receipt-builder\"\n\n<ReceiptBuilder\n  shop=\"Corner Store\"\n  lines={[\"12 Mill Lane\"]}\n  start={[\"site\"]}\n  items={[\n    { id: \"site\", name: \"One website\", note: \"Up to twenty pages\", price: 18 },\n    { id: \"shop\", name: \"A shop on it\", price: 12 },\n  ]}\n  onPay={(ids, total) => console.log(\"Pay\", total, \"for\", ids)}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "sunlight",
@@ -471,7 +471,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { KolamMark } from \"@/components/kolam-mark\"\n\n<KolamMark name=\"Meera Krishnan\" />\n\n<KolamMark name={team.id} size={7} draw=\"appear\" className=\"w-40 rounded-2xl\" />",
+      "docs": "import { KolamMark } from \"@/components/kolam-mark\"\n\n<KolamMark name=\"Meera Krishnan\" />\n\n<KolamMark name=\"Studio Kaveri\" size={7} draw=\"appear\" className=\"w-40 rounded-2xl\" />",
       "meta": {
         "stage": "fill",
         "theme": "sunlight"
@@ -495,7 +495,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ShyButton } from \"@/components/shy-button\"\n\n<form action={join}>\n  <label>Your email <input name=\"email\" type=\"email\" required /></label>\n  <ShyButton>Join</ShyButton>\n</form>",
+      "docs": "import { ShyButton } from \"@/components/shy-button\"\n\n<form onSubmit={(e) => e.preventDefault()}>\n  <label>Your email <input name=\"email\" type=\"email\" required /></label>\n  <ShyButton>Join</ShyButton>\n</form>",
       "meta": {
         "stage": "fill",
         "theme": "sunlight"
@@ -544,7 +544,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { TapeMeasure } from \"@/components/tape-measure\"\n\n<TapeMeasure\n  label=\"Width of the shelf\"\n  name=\"width\"\n  max={200}\n  major={10}\n  defaultValue={120}\n  format={(cm) => `${cm} cm`}\n  onChange={setWidth}\n/>",
+      "docs": "import { TapeMeasure } from \"@/components/tape-measure\"\n\n<TapeMeasure\n  label=\"Width of the shelf\"\n  name=\"width\"\n  max={200}\n  major={10}\n  defaultValue={120}\n  format={(cm) => `${cm} cm`}\n  onChange={(cm) => console.log(cm)}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "sunlight",
@@ -569,7 +569,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LockCode } from \"@/components/lock-code\"\n\n<LockCode\n  length={6}\n  label=\"Code from your email\"\n  onComplete={async (code) => {\n    const { ok } = await verify(code)\n    return ok\n  }}\n/>",
+      "docs": "import { LockCode } from \"@/components/lock-code\"\n\n<LockCode\n  length={6}\n  label=\"Code from your email\"\n  onComplete={async (code) => code === \"123456\"}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "sunlight"
@@ -593,7 +593,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { PaperShredder } from \"@/components/paper-shredder\"\n\n<PaperShredder gone={deleting === note.id} onGone={() => remove(note.id)}>\n  <NoteCard {...note} />\n</PaperShredder>",
+      "docs": "\"use client\"\n\nimport { useState } from \"react\"\nimport { PaperShredder } from \"@/components/paper-shredder\"\n\nexport default function Page() {\n  const [gone, setGone] = useState(false)\n  return (\n    <main className=\"p-10\">\n      <PaperShredder gone={gone} onGone={() => console.log(\"Deleted\")}>\n        <div className=\"rounded-xl border p-6\">Old invoice</div>\n      </PaperShredder>\n      <button onClick={() => setGone(true)}>Delete</button>\n    </main>\n  )\n}",
       "meta": {
         "stage": "fill",
         "theme": "sunlight"
@@ -617,7 +617,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { WallCalendar } from \"@/components/wall-calendar\"\n\n<WallCalendar\n  min=\"2027-01-04\"\n  pictures={[\"/january.jpg\", \"/february.jpg\"]}\n  isOff={(day) => booked.includes(day)}\n  onChange={({ from, to }) => setStay({ from, to })}\n/>",
+      "docs": "import { WallCalendar } from \"@/components/wall-calendar\"\n\n<WallCalendar\n  min=\"2027-01-04\"\n  pictures={[\"/january.jpg\", \"/february.jpg\"]}\n  isOff={(day) => [\"2027-01-09\", \"2027-01-10\"].includes(day)}\n  onChange={({ from, to }) => console.log(from, to)}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "sunlight",
@@ -945,7 +945,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { NightWatchHero } from \"@/components/night-watch-hero\"\n\n<NightWatchHero onChange={(night) => arm(night)} />\n\nThe pictures load from quarry-ui. To host them yourself, copy public/heroes and set from=\"/heroes/\".",
+      "docs": "import { NightWatchHero } from \"@/components/night-watch-hero\"\n\n<NightWatchHero onChange={(night) => console.log(night)} />\n\nThe pictures load from quarry-ui. To host them yourself, copy public/heroes and set from=\"/heroes/\".",
       "meta": {
         "stage": "fill",
         "theme": "verdant",
@@ -970,7 +970,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { HeronHero } from \"@/components/heron-hero\"\n\n<HeronHero onSubmit={(email, place) => save(email, place)} />",
+      "docs": "import { HeronHero } from \"@/components/heron-hero\"\n\n<HeronHero onSubmit={(email, place) => console.log(email, place)} />",
       "meta": {
         "stage": "fill",
         "theme": "rosewater",
@@ -995,7 +995,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { HourFanHero } from \"@/components/hour-fan-hero\"\n\n<HourFanHero\n  cities={[{ name: \"Lisbon\", offset: 0 }, { name: \"Osaka\", offset: 9 }]}\n  onBook={(hour, times) => book(hour, times)}\n/>\n\nThe painting loads from quarry-ui. To host it yourself, copy public/heroes/hour-fan.webp and set from=\"/heroes/\".",
+      "docs": "import { HourFanHero } from \"@/components/hour-fan-hero\"\n\n<HourFanHero\n  cities={[{ name: \"Lisbon\", offset: 0 }, { name: \"Osaka\", offset: 9 }]}\n  onBook={(hour, times) => console.log(hour, times)}\n/>\n\nThe painting loads from quarry-ui. To host it yourself, copy public/heroes/hour-fan.webp and set from=\"/heroes/\".",
       "meta": {
         "stage": "fill",
         "theme": "flare",
@@ -1045,7 +1045,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LighthouseFooter } from \"@/components/lighthouse-footer\"\n\n<LighthouseFooter brand=\"Farwater\" onSubscribe={async (email) => save(email)} />",
+      "docs": "import { LighthouseFooter } from \"@/components/lighthouse-footer\"\n\n<LighthouseFooter brand=\"Farwater\" onSubscribe={async (email) => console.log(email)} />",
       "meta": {
         "stage": "fill",
         "theme": "studio",
@@ -1120,7 +1120,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { CloudFooter } from \"@/components/cloud-footer\"\n\n<CloudFooter brand=\"Nimbra\" onSubscribe={async (email) => save(email)} />",
+      "docs": "import { CloudFooter } from \"@/components/cloud-footer\"\n\n<CloudFooter brand=\"Nimbra\" onSubscribe={async (email) => console.log(email)} />",
       "meta": {
         "stage": "fill",
         "theme": "harbor",
@@ -1195,7 +1195,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { DotPrint } from \"@/components/dot-print\"\n\n<DotPrint src=\"/portrait.jpg\" alt=\"Our founder\" className=\"aspect-square\" ink=\"#1c1033\" />\n\n// Several pictures. Change index to print the next one.\n<DotPrint src={[\"/one.jpg\", \"/two.jpg\"]} index={at} alt=\"Our products\" className=\"h-96\" />",
+      "docs": "import { DotPrint } from \"@/components/dot-print\"\n\n<DotPrint src=\"/portrait.jpg\" alt=\"Our founder\" className=\"aspect-square\" ink=\"#1c1033\" />\n\n// Several pictures. Change index to print the next one.\n<DotPrint src={[\"/one.jpg\", \"/two.jpg\"]} index={1} alt=\"Our products\" className=\"h-96\" />",
       "meta": {
         "stage": "fill",
         "theme": "flare",
@@ -1534,7 +1534,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ImageTrail } from \"@/components/image-trail\"\n\n<ImageTrail images={urls}><h2>Your headline</h2></ImageTrail>",
+      "docs": "import { ImageTrail } from \"@/components/image-trail\"\n\n<ImageTrail images={[\"/one.jpg\", \"/two.jpg\", \"/three.jpg\"]}><h2>Your headline</h2></ImageTrail>",
       "meta": {
         "stage": "fill",
         "theme": "porcelain"
@@ -1558,7 +1558,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LiquidChrome } from \"@/components/liquid-chrome\"\n\n<div className=\"h-screen\">\n  <LiquidChrome look=\"ember\">\n    <h1>Your headline</h1>\n  </LiquidChrome>\n</div>",
+      "docs": "import { LiquidChrome } from \"@/components/liquid-chrome\"\n\n<div className=\"h-screen\">\n  <LiquidChrome look=\"ultraviolet\">\n    <h1>Your headline</h1>\n  </LiquidChrome>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1582,7 +1582,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LightBeams } from \"@/components/light-beams\"\n\n<div className=\"h-screen\">\n  <LightBeams look=\"ice\">\n    <h1>Your headline</h1>\n  </LightBeams>\n</div>",
+      "docs": "import { LightBeams } from \"@/components/light-beams\"\n\n<div className=\"h-screen\">\n  <LightBeams look=\"ember\">\n    <h1>Your headline</h1>\n  </LightBeams>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1606,7 +1606,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { MarbleCoast } from \"@/components/marble-coast\"\n\n<div className=\"h-screen\">\n  <MarbleCoast look=\"sunset\">\n    <h1>Your headline</h1>\n  </MarbleCoast>\n</div>",
+      "docs": "import { MarbleCoast } from \"@/components/marble-coast\"\n\n<div className=\"h-screen\">\n  <MarbleCoast look=\"petrol\">\n    <h1>Your headline</h1>\n  </MarbleCoast>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1630,7 +1630,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { SteelRibbon } from \"@/components/steel-ribbon\"\n\n<div className=\"h-screen\">\n  <SteelRibbon look=\"rosegold\">\n    <h1>Your headline</h1>\n  </SteelRibbon>\n</div>",
+      "docs": "import { SteelRibbon } from \"@/components/steel-ribbon\"\n\n<div className=\"h-screen\">\n  <SteelRibbon look=\"steel\">\n    <h1>Your headline</h1>\n  </SteelRibbon>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1654,7 +1654,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { AlpineChapel } from \"@/components/alpine-chapel\"\n\n<div className=\"h-screen\">\n  <AlpineChapel look=\"morning\">\n    <h1>Your headline</h1>\n  </AlpineChapel>\n</div>",
+      "docs": "import { AlpineChapel } from \"@/components/alpine-chapel\"\n\n<div className=\"h-screen\">\n  <AlpineChapel look=\"golden\">\n    <h1>Your headline</h1>\n  </AlpineChapel>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1678,7 +1678,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { PetalLight } from \"@/components/petal-light\"\n\n<div className=\"h-screen\">\n  <PetalLight look=\"orchid\">\n    <h1>Your headline</h1>\n  </PetalLight>\n</div>",
+      "docs": "import { PetalLight } from \"@/components/petal-light\"\n\n<div className=\"h-screen\">\n  <PetalLight look=\"coral\">\n    <h1>Your headline</h1>\n  </PetalLight>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1702,7 +1702,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { SoftFolds } from \"@/components/soft-folds\"\n\n<div className=\"h-screen\">\n  <SoftFolds look=\"lilac\">\n    <h1>Your headline</h1>\n  </SoftFolds>\n</div>",
+      "docs": "import { SoftFolds } from \"@/components/soft-folds\"\n\n<div className=\"h-screen\">\n  <SoftFolds look=\"dawn\">\n    <h1>Your headline</h1>\n  </SoftFolds>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1726,7 +1726,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { DarkBouquet } from \"@/components/dark-bouquet\"\n\n<div className=\"h-screen\">\n  <DarkBouquet look=\"moonlit\">\n    <h1>Your headline</h1>\n  </DarkBouquet>\n</div>",
+      "docs": "import { DarkBouquet } from \"@/components/dark-bouquet\"\n\n<div className=\"h-screen\">\n  <DarkBouquet look=\"coral\">\n    <h1>Your headline</h1>\n  </DarkBouquet>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1750,7 +1750,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { LightColumn } from \"@/components/light-column\"\n\n<div className=\"h-screen\">\n  <LightColumn look=\"azure\">\n    <h1>Your headline</h1>\n  </LightColumn>\n</div>",
+      "docs": "import { LightColumn } from \"@/components/light-column\"\n\n<div className=\"h-screen\">\n  <LightColumn look=\"lime\">\n    <h1>Your headline</h1>\n  </LightColumn>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1774,7 +1774,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { VelvetGlow } from \"@/components/velvet-glow\"\n\n<div className=\"h-screen\">\n  <VelvetGlow look=\"indigo\">\n    <h1>Your headline</h1>\n  </VelvetGlow>\n</div>",
+      "docs": "import { VelvetGlow } from \"@/components/velvet-glow\"\n\n<div className=\"h-screen\">\n  <VelvetGlow look=\"plum\">\n    <h1>Your headline</h1>\n  </VelvetGlow>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1798,7 +1798,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { FireflyValley } from \"@/components/firefly-valley\"\n\n<div className=\"h-screen\">\n  <FireflyValley look=\"violet\">\n    <h1>Your headline</h1>\n  </FireflyValley>\n</div>",
+      "docs": "import { FireflyValley } from \"@/components/firefly-valley\"\n\n<div className=\"h-screen\">\n  <FireflyValley look=\"dusk\">\n    <h1>Your headline</h1>\n  </FireflyValley>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1822,7 +1822,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { MoltenGlass } from \"@/components/molten-glass\"\n\n<div className=\"h-screen\">\n  <MoltenGlass look=\"lilac\">\n    <h1>Your headline</h1>\n  </MoltenGlass>\n</div>",
+      "docs": "import { MoltenGlass } from \"@/components/molten-glass\"\n\n<div className=\"h-screen\">\n  <MoltenGlass look=\"magenta\">\n    <h1>Your headline</h1>\n  </MoltenGlass>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1846,7 +1846,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ChalkCoast } from \"@/components/chalk-coast\"\n\n<div className=\"h-screen\">\n  <ChalkCoast look=\"golden\">\n    <h1>Your headline</h1>\n  </ChalkCoast>\n</div>",
+      "docs": "import { ChalkCoast } from \"@/components/chalk-coast\"\n\n<div className=\"h-screen\">\n  <ChalkCoast look=\"noon\">\n    <h1>Your headline</h1>\n  </ChalkCoast>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1870,7 +1870,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { BlossomLake } from \"@/components/blossom-lake\"\n\n<div className=\"h-screen\">\n  <BlossomLake look=\"dawn\">\n    <h1>Your headline</h1>\n  </BlossomLake>\n</div>",
+      "docs": "import { BlossomLake } from \"@/components/blossom-lake\"\n\n<div className=\"h-screen\">\n  <BlossomLake look=\"sunset\">\n    <h1>Your headline</h1>\n  </BlossomLake>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1894,7 +1894,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { BlackGloss } from \"@/components/black-gloss\"\n\n<div className=\"h-screen\">\n  <BlackGloss look=\"sapphire\">\n    <h1>Your headline</h1>\n  </BlackGloss>\n</div>",
+      "docs": "import { BlackGloss } from \"@/components/black-gloss\"\n\n<div className=\"h-screen\">\n  <BlackGloss look=\"onyx\">\n    <h1>Your headline</h1>\n  </BlackGloss>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1918,7 +1918,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { PalmShadow } from \"@/components/palm-shadow\"\n\n<div className=\"h-screen\">\n  <PalmShadow look=\"clay\">\n    <h1>Your headline</h1>\n  </PalmShadow>\n</div>",
+      "docs": "import { PalmShadow } from \"@/components/palm-shadow\"\n\n<div className=\"h-screen\">\n  <PalmShadow look=\"linen\">\n    <h1>Your headline</h1>\n  </PalmShadow>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1942,7 +1942,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { GlassSash } from \"@/components/glass-sash\"\n\n<div className=\"h-screen\">\n  <GlassSash look=\"ink\">\n    <h1>Your headline</h1>\n  </GlassSash>\n</div>",
+      "docs": "import { GlassSash } from \"@/components/glass-sash\"\n\n<div className=\"h-screen\">\n  <GlassSash look=\"lagoon\">\n    <h1>Your headline</h1>\n  </GlassSash>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1966,7 +1966,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { Eruption } from \"@/components/eruption\"\n\n<div className=\"h-screen\">\n  <Eruption look=\"dusk\">\n    <h1>Your headline</h1>\n  </Eruption>\n</div>",
+      "docs": "import { Eruption } from \"@/components/eruption\"\n\n<div className=\"h-screen\">\n  <Eruption look=\"night\">\n    <h1>Your headline</h1>\n  </Eruption>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -1990,7 +1990,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { CloudFalls } from \"@/components/cloud-falls\"\n\n<div className=\"h-screen\">\n  <CloudFalls look=\"noon\">\n    <h1>Your headline</h1>\n  </CloudFalls>\n</div>",
+      "docs": "import { CloudFalls } from \"@/components/cloud-falls\"\n\n<div className=\"h-screen\">\n  <CloudFalls look=\"sunrise\">\n    <h1>Your headline</h1>\n  </CloudFalls>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2014,7 +2014,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ChromeSilk } from \"@/components/chrome-silk\"\n\n<div className=\"h-screen\">\n  <ChromeSilk look=\"violet\">\n    <h1>Your headline</h1>\n  </ChromeSilk>\n</div>",
+      "docs": "import { ChromeSilk } from \"@/components/chrome-silk\"\n\n<div className=\"h-screen\">\n  <ChromeSilk look=\"mercury\">\n    <h1>Your headline</h1>\n  </ChromeSilk>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2038,7 +2038,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { TallGrass } from \"@/components/tall-grass\"\n\n<div className=\"h-screen\">\n  <TallGrass look=\"spring\">\n    <h1>Your headline</h1>\n  </TallGrass>\n</div>",
+      "docs": "import { TallGrass } from \"@/components/tall-grass\"\n\n<div className=\"h-screen\">\n  <TallGrass look=\"golden\">\n    <h1>Your headline</h1>\n  </TallGrass>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2062,7 +2062,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { FoggedWindow } from \"@/components/fogged-window\"\n\n<div className=\"h-screen\">\n  <FoggedWindow look=\"dusk\">\n    <h1>Your headline</h1>\n  </FoggedWindow>\n</div>",
+      "docs": "import { FoggedWindow } from \"@/components/fogged-window\"\n\n<div className=\"h-screen\">\n  <FoggedWindow look=\"city\">\n    <h1>Your headline</h1>\n  </FoggedWindow>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2086,7 +2086,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { RingCaustic } from \"@/components/ring-caustic\"\n\n<div className=\"h-screen\">\n  <RingCaustic look=\"gold\">\n    <h1>Your headline</h1>\n  </RingCaustic>\n</div>",
+      "docs": "import { RingCaustic } from \"@/components/ring-caustic\"\n\n<div className=\"h-screen\">\n  <RingCaustic look=\"night\">\n    <h1>Your headline</h1>\n  </RingCaustic>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2134,7 +2134,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { EngravedPostcard } from \"@/components/engraved-postcard\"\n\n<div className=\"h-screen\">\n  <EngravedPostcard look=\"rose\">\n    <h1>Your headline</h1>\n  </EngravedPostcard>\n</div>",
+      "docs": "import { EngravedPostcard } from \"@/components/engraved-postcard\"\n\n<div className=\"h-screen\">\n  <EngravedPostcard look=\"marigold\">\n    <h1>Your headline</h1>\n  </EngravedPostcard>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2158,7 +2158,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { Murmuration } from \"@/components/murmuration\"\n\n<div className=\"h-screen\">\n  <Murmuration look=\"winter\">\n    <h1>Your headline</h1>\n  </Murmuration>\n</div>",
+      "docs": "import { Murmuration } from \"@/components/murmuration\"\n\n<div className=\"h-screen\">\n  <Murmuration look=\"dusk\">\n    <h1>Your headline</h1>\n  </Murmuration>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2182,7 +2182,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { VelvetCurtain } from \"@/components/velvet-curtain\"\n\n<div className=\"h-screen\">\n  <VelvetCurtain look=\"emerald\">\n    <h1>Your headline</h1>\n  </VelvetCurtain>\n</div>",
+      "docs": "import { VelvetCurtain } from \"@/components/velvet-curtain\"\n\n<div className=\"h-screen\">\n  <VelvetCurtain look=\"oxblood\">\n    <h1>Your headline</h1>\n  </VelvetCurtain>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2206,7 +2206,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { SandTable } from \"@/components/sand-table\"\n\n<div className=\"h-screen\">\n  <SandTable look=\"bone\">\n    <h1>Your headline</h1>\n  </SandTable>\n</div>",
+      "docs": "import { SandTable } from \"@/components/sand-table\"\n\n<div className=\"h-screen\">\n  <SandTable look=\"dune\">\n    <h1>Your headline</h1>\n  </SandTable>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2230,7 +2230,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { FarStorm } from \"@/components/far-storm\"\n\n<div className=\"h-screen\">\n  <FarStorm look=\"teal\">\n    <h1>Your headline</h1>\n  </FarStorm>\n</div>",
+      "docs": "import { FarStorm } from \"@/components/far-storm\"\n\n<div className=\"h-screen\">\n  <FarStorm look=\"violet\">\n    <h1>Your headline</h1>\n  </FarStorm>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "obsidian"
@@ -2254,7 +2254,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { DotRipple } from \"@/components/dot-ripple\"\n\n<div className=\"h-screen\">\n  <DotRipple color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </DotRipple>\n</div>",
+      "docs": "import { DotRipple } from \"@/components/dot-ripple\"\n\n<div className=\"h-screen\">\n  <DotRipple color=\"#3ddc97\" interaction=\"pull\">\n    <h1>Your headline</h1>\n  </DotRipple>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "ink"
@@ -2278,7 +2278,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { GlowTrail } from \"@/components/glow-trail\"\n\n<div className=\"h-screen\">\n  <GlowTrail color=\"#3ddc97\" interaction=\"swirl\">\n    <h1>Your headline</h1>\n  </GlowTrail>\n</div>",
+      "docs": "import { GlowTrail } from \"@/components/glow-trail\"\n\n<div className=\"h-screen\">\n  <GlowTrail color=\"#3ddc97\" interaction=\"trail\">\n    <h1>Your headline</h1>\n  </GlowTrail>\n</div>",
       "meta": {
         "stage": "fill",
         "theme": "circuit"
@@ -2645,7 +2645,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { ServicePath } from \"@/components/service-path\"\n\n<ServicePath services={services} />",
+      "docs": "import { ServicePath } from \"@/components/service-path\"\n\n<ServicePath\n  services={[\n    { words: [\"Brand\", \"design\"], icon: \"✳\", body: \"A name, a mark and the rules for using them.\", tags: [\"Logo\", \"Type\"] },\n    { words: [\"Web\", \"sites\"], icon: \"◐\", body: \"Pages that load fast and are easy to change.\", tags: [\"Design\", \"Code\"] },\n  ]}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "flare"
@@ -2672,7 +2672,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { CertStack } from \"@/components/cert-stack\"\n\n<CertStack certs={certs} />",
+      "docs": "import { CertStack } from \"@/components/cert-stack\"\n\n<CertStack\n  certs={[\n    { title: \"Cloud Practitioner\", org: \"Northwind Academy\", when: \"March 2026\" },\n    { title: \"Accessible Interfaces\", org: \"Harbour School\", when: \"June 2026\" },\n    { title: \"Motion for the Web\", org: \"Studio Kaveri\", when: \"October 2026\" },\n  ]}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "flare"
@@ -5013,7 +5013,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { OverlayMenu } from \"@/components/overlay-menu\"\n\n<OverlayMenu brand=\"Northwind\" links={links} cta={{ label: \"Start a project\", href: \"/contact\" }} />",
+      "docs": "import { OverlayMenu } from \"@/components/overlay-menu\"\n\n<OverlayMenu brand=\"Northwind\" links={[{ label: \"Work\", href: \"/work\" }, { label: \"Studio\", href: \"/studio\" }]} cta={{ label: \"Start a project\", href: \"/contact\" }} />",
       "meta": {
         "stage": "fill",
         "theme": "reroot"
@@ -5121,7 +5121,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "import { SceneHandover } from \"@/components/scene-handover\"\n\n<SceneHandover panels={panels} />",
+      "docs": "import { SceneHandover } from \"@/components/scene-handover\"\n\n<SceneHandover\n  panels={[\n    { kicker: \"Morning\", title: \"Start with\", accent: \"light\", text: \"The first thing people see when they arrive.\" },\n    { kicker: \"Evening\", title: \"End with\", accent: \"calm\", text: \"What they remember when they leave.\" },\n  ]}\n/>",
       "meta": {
         "stage": "fill",
         "theme": "reroot"
@@ -5152,6 +5152,156 @@
       "meta": {
         "stage": "fill",
         "theme": "spot"
+      }
+    },
+    {
+      "name": "guided-zoom",
+      "type": "registry:component",
+      "title": "Guided Zoom",
+      "description": "One picture and a short list of features. Choose a line and the camera pulls back, travels and settles on that detail. It walks through them by itself until someone takes over.",
+      "categories": [
+        "features"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/guided-zoom.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { GuidedZoom } from \"@/components/guided-zoom\"\n\n<GuidedZoom\n  image=\"/room.webp\"\n  alt=\"A living room with a rust sofa and a green fireplace\"\n  stops={[\n    { title: \"The lamp stays low\", text: \"One warm light at table height.\", x: 0.09, y: 0.6, zoom: 2.6 },\n    { title: \"Tiles that move with the sun\", text: \"Glazed by hand.\", x: 0.93, y: 0.5, zoom: 2.2 },\n  ]}\n>\n  <h2>A room you can explain</h2>\n</GuidedZoom>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "shifting-panes",
+      "type": "registry:component",
+      "title": "Shifting Panes",
+      "description": "Two to six features in one frame. The one you point at takes the room it needs and the others give way, showing more or less of their pictures without scaling them.",
+      "categories": [
+        "features"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/shifting-panes.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { ShiftingPanes } from \"@/components/shifting-panes\"\n\n<ShiftingPanes\n  panes={[\n    { title: \"Swim before breakfast\", text: \"Steps in the rock lead into the sea.\", image: \"/pool.webp\", alt: \"A rock pool\", href: \"/pool\" },\n    { title: \"Leave the doors open\", text: \"Every room faces west.\", image: \"/room.webp\", alt: \"A bedroom by the sea\" },\n    { title: \"Lunch takes three hours\", text: \"Bread from the wood oven.\", image: \"/table.webp\", alt: \"A table under a vine\" },\n    { title: \"Arrive by boat\", text: \"It takes eleven minutes.\", image: \"/boat.webp\", alt: \"The hotel from the water\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "layer-lift",
+      "type": "registry:component",
+      "title": "Layer Lift",
+      "description": "An exploded view for what is inside a product. The layers rise off each other, and when you choose one, everything above it turns to glass. Lines tie each layer to its name.",
+      "categories": [
+        "features"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/layer-lift.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { LayerLift } from \"@/components/layer-lift\"\n\n<LayerLift\n  layers={[\n    { title: \"Wool cover\", text: \"It zips off and goes in a cold wash.\", top: \"/wool.webp\", edge: \"#ddd0b4\", thick: 22 },\n    { title: \"Oak deck\", text: \"Solid herringbone, glued and pegged.\", top: \"/oak.webp\", edge: \"#b27a3a\", thick: 16 },\n    { title: \"Steel base\", text: \"It is not going anywhere.\", top: \"linear-gradient(#9aa0a6,#6b7177)\", edge: \"#7d848a\", thick: 28 },\n  ]}\n>\n  <h2>What you are sitting on</h2>\n</LayerLift>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "peel-compare",
+      "type": "registry:component",
+      "title": "Peel Compare",
+      "description": "Before and after as two prints, one lying on the other. Pull, and the top sheet rolls up under your hand. The roll gets thicker as it goes and leans when you are fast.",
+      "categories": [
+        "features"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/peel-compare.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PeelCompare } from \"@/components/peel-compare\"\n\n<PeelCompare\n  before=\"/noon.webp\"\n  after=\"/night.webp\"\n  beforeAlt=\"The hotel at noon\"\n  afterAlt=\"The same hotel at night\"\n  labels={[\"Noon\", \"Night\"]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "photo-ribbon",
+      "type": "registry:component",
+      "title": "Photo Ribbon",
+      "description": "A gallery printed on one long ribbon that lies flat in front of you and curls up at both ends. Drag it, throw it, or pick a picture in the distance and it travels round to you.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/photo-ribbon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { PhotoRibbon } from \"@/components/photo-ribbon\"\n\n<PhotoRibbon\n  ground=\"#14110f\"\n  photos={[\n    { src: \"/one.webp\", alt: \"A silk dress in the wind\", title: \"Wind, twice\", note: \"Six in the morning\" },\n    { src: \"/two.webp\", alt: \"A rock pool\", title: \"Low water\" },\n    { src: \"/three.webp\", alt: \"A night train in the snow\", title: \"Last carriage\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
+      }
+    },
+    {
+      "name": "lookbook",
+      "type": "registry:component",
+      "title": "Lookbook",
+      "description": "A magazine with pages that really bend. Drag a page over, let go halfway and it falls to the nearer side. For collections, menus and portfolios.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/quarry/lookbook.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "import { Lookbook } from \"@/components/lookbook\"\n\n<Lookbook\n  label=\"Spring collection\"\n  pages={[\n    { ground: \"#6d1626\", ink: \"#f6dfd9\", title: \"The wind issue\", text: \"Eight pieces, one morning.\" },\n    { src: \"/field.webp\", alt: \"A red dress on a salt flat\" },\n    { src: \"/slip.webp\", alt: \"A silk slip\", fit: \"contain\", ground: \"#ecd9d3\" },\n    { ground: \"#ecd9d3\", ink: \"#4d101c\", title: \"The slip\", text: \"One seam, and you will not find it.\" },\n  ]}\n/>",
+      "meta": {
+        "stage": "fill",
+        "theme": "sunlight",
+        "wide": true
       }
     }
   ]

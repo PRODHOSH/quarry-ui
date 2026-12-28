@@ -25,10 +25,10 @@ export function Tabs({ label, tabs }: { label: string; tabs: { label: string; ic
           e.preventDefault();
           move(to);
         }}
-        className="mb-4 flex gap-1 overflow-x-auto border-b scrollbar-none"
+        className="mb-3 flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-xl bg-card p-1 scrollbar-none"
       >
         {tabs.map((t, i) => (
-          <button key={t.label} type="button" role="tab" id={`${id}t${i}`} aria-controls={`${id}p${i}`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)} className={cn("-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors", i === on ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>
+          <button key={t.label} type="button" role="tab" id={`${id}t${i}`} aria-controls={`${id}p${i}`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)} className={cn("flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors max-lg:h-10", i === on ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}>
             {t.icon}
             {t.label}
           </button>

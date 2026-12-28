@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "sunlight"
   },
-  "docs": "import { PaperShredder } from \"@/components/paper-shredder\"\n\n<PaperShredder gone={deleting === note.id} onGone={() => remove(note.id)}>\n  <NoteCard {...note} />\n</PaperShredder>",
+  "docs": "\"use client\"\n\nimport { useState } from \"react\"\nimport { PaperShredder } from \"@/components/paper-shredder\"\n\nexport default function Page() {\n  const [gone, setGone] = useState(false)\n  return (\n    <main className=\"p-10\">\n      <PaperShredder gone={gone} onGone={() => console.log(\"Deleted\")}>\n        <div className=\"rounded-xl border p-6\">Old invoice</div>\n      </PaperShredder>\n      <button onClick={() => setGone(true)}>Delete</button>\n    </main>\n  )\n}",
   "categories": [
     "elements"
   ],

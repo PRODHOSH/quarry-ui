@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { LiquidChrome } from \"@/components/liquid-chrome\"\n\n<div className=\"h-screen\">\n  <LiquidChrome look=\"ember\">\n    <h1>Your headline</h1>\n  </LiquidChrome>\n</div>",
+  "docs": "import { LiquidChrome } from \"@/components/liquid-chrome\"\n\n<div className=\"h-screen\">\n  <LiquidChrome look=\"ultraviolet\">\n    <h1>Your headline</h1>\n  </LiquidChrome>\n</div>",
   "categories": [
     "backgrounds"
   ],

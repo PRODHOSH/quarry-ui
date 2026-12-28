@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { VelvetGlow } from \"@/components/velvet-glow\"\n\n<div className=\"h-screen\">\n  <VelvetGlow look=\"indigo\">\n    <h1>Your headline</h1>\n  </VelvetGlow>\n</div>",
+  "docs": "import { VelvetGlow } from \"@/components/velvet-glow\"\n\n<div className=\"h-screen\">\n  <VelvetGlow look=\"plum\">\n    <h1>Your headline</h1>\n  </VelvetGlow>\n</div>",
   "categories": [
     "backgrounds"
   ],

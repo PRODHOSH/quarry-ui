@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { RingCaustic } from \"@/components/ring-caustic\"\n\n<div className=\"h-screen\">\n  <RingCaustic look=\"gold\">\n    <h1>Your headline</h1>\n  </RingCaustic>\n</div>",
+  "docs": "import { RingCaustic } from \"@/components/ring-caustic\"\n\n<div className=\"h-screen\">\n  <RingCaustic look=\"night\">\n    <h1>Your headline</h1>\n  </RingCaustic>\n</div>",
   "categories": [
     "backgrounds"
   ],

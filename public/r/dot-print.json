@@ -19,7 +19,7 @@
     "theme": "flare",
     "wide": true
   },
-  "docs": "import { DotPrint } from \"@/components/dot-print\"\n\n<DotPrint src=\"/portrait.jpg\" alt=\"Our founder\" className=\"aspect-square\" ink=\"#1c1033\" />\n\n// Several pictures. Change index to print the next one.\n<DotPrint src={[\"/one.jpg\", \"/two.jpg\"]} index={at} alt=\"Our products\" className=\"h-96\" />",
+  "docs": "import { DotPrint } from \"@/components/dot-print\"\n\n<DotPrint src=\"/portrait.jpg\" alt=\"Our founder\" className=\"aspect-square\" ink=\"#1c1033\" />\n\n// Several pictures. Change index to print the next one.\n<DotPrint src={[\"/one.jpg\", \"/two.jpg\"]} index={1} alt=\"Our products\" className=\"h-96\" />",
   "categories": [
     "elements"
   ],

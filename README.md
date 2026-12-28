@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://quarryui.tech"><b>See them all</b></a> ·
   <a href="https://quarryui.tech/docs/installation">Docs</a> ·
-  <a href="https://quarryui.tech/docs/mcp">Use it from your AI tool</a> ·
+  <a href="https://quarryui.tech/docs/mcp">Use with AI</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -114,11 +114,11 @@ There is no package to keep up to date. Want a green lamp? Open the file and mak
 
 | | | |
 |---|---:|---|
-| [**Components**](https://quarryui.tech/components) | 51 | Heroes, type, menus, cards, scroll stories, forms, footers and 404 pages |
+| [**Components**](https://quarryui.tech/components) | 57 | Heroes, features, type, menus, cards, scroll stories, forms, footers and 404 pages |
 | [**Templates**](https://quarryui.tech/templates) | 24 | Twenty websites that play a 3D film as you scroll, and four working apps |
 | [**Backgrounds**](https://quarryui.tech/backgrounds) | 35 | Liquid chrome, a marble coast, a rainy window you can wipe |
 | [**Loaders**](https://quarryui.tech/loaders) | 18 | Small things to watch while something loads |
-| [**Design systems**](https://quarryui.tech/design) | 78 | How well known brands use colour, type and space, written for AI tools to follow |
+| [**Brand styles**](https://quarryui.tech/design) | 78 | How well known brands use colour, type and space, written for AI tools to follow |
 
 We used to have more. In December 2026 we removed 91 components you could find anywhere and spent the time on ones you can't.
 
@@ -144,7 +144,7 @@ After the first step above, connect the official shadcn MCP server and ask for t
 
 > Find a footer with water in it from `@quarry` and use my own links.
 
-Rather not set anything up? Press **Copy prompt** or **Open in v0** on any page. The whole library is also listed for machines at [`/llms.txt`](https://quarryui.tech/llms.txt).
+Rather not set anything up? Press **Copy prompt** on any page to get a prompt, or open the piece in ChatGPT, Claude or v0. The whole library is also listed for machines at [`/llms.txt`](https://quarryui.tech/llms.txt).
 
 If you want a scroll website that isn't one of ours, this skill teaches your agent how we make them:
 

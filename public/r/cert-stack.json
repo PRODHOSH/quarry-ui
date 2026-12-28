@@ -21,7 +21,7 @@
     "stage": "fill",
     "theme": "flare"
   },
-  "docs": "import { CertStack } from \"@/components/cert-stack\"\n\n<CertStack certs={certs} />",
+  "docs": "import { CertStack } from \"@/components/cert-stack\"\n\n<CertStack\n  certs={[\n    { title: \"Cloud Practitioner\", org: \"Northwind Academy\", when: \"March 2026\" },\n    { title: \"Accessible Interfaces\", org: \"Harbour School\", when: \"June 2026\" },\n    { title: \"Motion for the Web\", org: \"Studio Kaveri\", when: \"October 2026\" },\n  ]}\n/>",
   "categories": [
     "sections"
   ],

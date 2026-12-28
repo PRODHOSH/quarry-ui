@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { MoltenGlass } from \"@/components/molten-glass\"\n\n<div className=\"h-screen\">\n  <MoltenGlass look=\"lilac\">\n    <h1>Your headline</h1>\n  </MoltenGlass>\n</div>",
+  "docs": "import { MoltenGlass } from \"@/components/molten-glass\"\n\n<div className=\"h-screen\">\n  <MoltenGlass look=\"magenta\">\n    <h1>Your headline</h1>\n  </MoltenGlass>\n</div>",
   "categories": [
     "backgrounds"
   ],

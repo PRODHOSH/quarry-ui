@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "sunlight"
   },
-  "docs": "import { LockCode } from \"@/components/lock-code\"\n\n<LockCode\n  length={6}\n  label=\"Code from your email\"\n  onComplete={async (code) => {\n    const { ok } = await verify(code)\n    return ok\n  }}\n/>",
+  "docs": "import { LockCode } from \"@/components/lock-code\"\n\n<LockCode\n  length={6}\n  label=\"Code from your email\"\n  onComplete={async (code) => code === \"123456\"}\n/>",
   "categories": [
     "elements"
   ],

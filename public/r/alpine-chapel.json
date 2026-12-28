@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { AlpineChapel } from \"@/components/alpine-chapel\"\n\n<div className=\"h-screen\">\n  <AlpineChapel look=\"morning\">\n    <h1>Your headline</h1>\n  </AlpineChapel>\n</div>",
+  "docs": "import { AlpineChapel } from \"@/components/alpine-chapel\"\n\n<div className=\"h-screen\">\n  <AlpineChapel look=\"golden\">\n    <h1>Your headline</h1>\n  </AlpineChapel>\n</div>",
   "categories": [
     "backgrounds"
   ],

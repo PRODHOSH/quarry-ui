@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       <JsonLd path="/privacy" />
       <LegalDoc
         title="Privacy Policy"
-        updated="27 December 2026"
+        updated="28 December 2026"
         intro={
           <>
             <p>{SITE_NAME} is a free, open source library of components and templates. This page says what information we collect, why, who handles it and how you can have it deleted.</p>
@@ -66,7 +66,8 @@ export default function PrivacyPage() {
                 <ul>
                   <li><strong>Just looking around:</strong> no account and no name. We count visits with the analytics tools described below.</li>
                   <li><strong>Signing in with Google or GitHub:</strong> your name, email address, the link to your profile picture, and the account number that service uses for you. We keep an email address only if the service says it is verified.</li>
-                  <li><strong>Saving an item:</strong> which item you saved and when, linked to your account.</li>
+                  <li><strong>Saving an item without an account:</strong> the list stays in your browser and is not sent to us. If you sign in later, it moves to your account.</li>
+                  <li><strong>Saving an item while signed in:</strong> which item you saved and when, linked to your account.</li>
                   <li><strong>Copying a prompt without signing in:</strong> how many you copied, in a cookie, and the same count next to a scrambled code made from your network address. We do not store the address itself in our database.</li>
                   <li><strong>Joining the waiting list:</strong> your email address and the date.</li>
                   <li><strong>Writing to us:</strong> your message and your address, so that we can answer.</li>

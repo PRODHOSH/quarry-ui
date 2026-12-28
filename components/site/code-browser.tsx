@@ -44,12 +44,12 @@ export function CodeBrowser({ name, files }: { name: string; files: { target: st
 
   const many = files.length > 1;
   return (
-    <div ref={box} className={cn("overflow-hidden rounded-xl border bg-card", many && "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]")}>
+    <div ref={box} className={cn("overflow-hidden rounded-2xl bg-card", many && "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]")}>
       {many && (
         <ul aria-label="Files" className="flex gap-1 overflow-x-auto border-b p-2 scrollbar-none lg:block lg:max-h-[36rem] lg:space-y-px lg:overflow-y-auto lg:border-b-0 lg:border-r">
           {files.map((f, i) => (
             <li key={f.target} className="shrink-0">
-              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)} title={f.target} className={cn("flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[0.8125rem] transition-colors", i === at ? "bg-accent font-medium" : "text-muted-foreground hover:text-foreground")}>
+              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)} title={f.target} className={cn("flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-sm transition-colors", i === at ? "bg-accent font-medium" : "text-muted-foreground hover:text-foreground")}>
                 <FileCode2 aria-hidden strokeWidth={1.6} className="size-3.5 shrink-0" />
                 <span className="truncate">{f.target.split("/").at(-1)}</span>
               </button>
@@ -60,10 +60,10 @@ export function CodeBrowser({ name, files }: { name: string; files: { target: st
       <div className="min-w-0">
         <div className="flex h-10 items-center justify-between gap-4 border-b pl-4 pr-2">
           <span className="truncate font-mono text-xs text-muted-foreground">{files[at].target}</span>
-          <span className="flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground">{files[at].lines} lines <CopyButton value={text} /></span>
+          <span className="flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground">{files[at].lines} lines <CopyButton value={text} label={many ? "Copy this file" : "Copy component"} /></span>
         </div>
         {ready ? (
-          <div ref={pane} tabIndex={0} role="region" aria-label={files[at].target} className={cn("code-block overflow-auto text-[13px] leading-relaxed", many ? "h-[33.5rem]" : "max-h-[36rem]")} dangerouslySetInnerHTML={{ __html: code.html }} />
+          <div ref={pane} tabIndex={0} role="region" aria-label={files[at].target} className={cn("code-block overflow-auto text-sm leading-relaxed", many ? "h-[33.5rem]" : "max-h-[36rem]")} dangerouslySetInnerHTML={{ __html: code.html }} />
         ) : (
           <div className="h-[33.5rem] space-y-3 p-4">
             {failed ? <p className="text-sm text-muted-foreground">The code did not load. Check your connection and pick the file again.</p> : [62, 48, 70, 35, 56, 44, 66, 30].map((w, i) => <div key={i} style={{ width: `${w}%` }}><Skeleton className="h-3.5 w-full rounded" /></div>)}

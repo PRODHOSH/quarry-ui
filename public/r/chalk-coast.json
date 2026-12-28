@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { ChalkCoast } from \"@/components/chalk-coast\"\n\n<div className=\"h-screen\">\n  <ChalkCoast look=\"golden\">\n    <h1>Your headline</h1>\n  </ChalkCoast>\n</div>",
+  "docs": "import { ChalkCoast } from \"@/components/chalk-coast\"\n\n<div className=\"h-screen\">\n  <ChalkCoast look=\"noon\">\n    <h1>Your headline</h1>\n  </ChalkCoast>\n</div>",
   "categories": [
     "backgrounds"
   ],

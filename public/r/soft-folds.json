@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { SoftFolds } from \"@/components/soft-folds\"\n\n<div className=\"h-screen\">\n  <SoftFolds look=\"lilac\">\n    <h1>Your headline</h1>\n  </SoftFolds>\n</div>",
+  "docs": "import { SoftFolds } from \"@/components/soft-folds\"\n\n<div className=\"h-screen\">\n  <SoftFolds look=\"dawn\">\n    <h1>Your headline</h1>\n  </SoftFolds>\n</div>",
   "categories": [
     "backgrounds"
   ],

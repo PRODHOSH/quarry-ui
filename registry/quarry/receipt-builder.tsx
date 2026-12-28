@@ -98,7 +98,7 @@ export function ReceiptBuilder({
 
   return (
     <div className={cn("@container w-full", className)} style={{ "--till": body } as CSSProperties}>
-      <div className="mx-auto grid max-w-5xl items-end gap-x-[6cqw] gap-y-12 @3xl:grid-cols-[1.1fr_1fr]">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-end gap-x-[6cqw] gap-y-12 @3xl:grid-cols-[1.1fr_1fr]">
         <fieldset className="min-w-0 self-center">
           <legend className="sr-only">Choose what you need</legend>
           <ul className="border-t-2 border-current">

@@ -19,7 +19,7 @@
     "theme": "verdant",
     "wide": true
   },
-  "docs": "import { NightWatchHero } from \"@/components/night-watch-hero\"\n\n<NightWatchHero onChange={(night) => arm(night)} />\n\nThe pictures load from quarry-ui. To host them yourself, copy public/heroes and set from=\"/heroes/\".",
+  "docs": "import { NightWatchHero } from \"@/components/night-watch-hero\"\n\n<NightWatchHero onChange={(night) => console.log(night)} />\n\nThe pictures load from quarry-ui. To host them yourself, copy public/heroes and set from=\"/heroes/\".",
   "categories": [
     "sections"
   ],

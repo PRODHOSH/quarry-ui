@@ -43,6 +43,7 @@ const SECTIONS: Record<Owner, { name: string; title: string; description: string
 /** What people type when they look for each kind. `one` describes a single item of it. */
 const KIND: Record<string, { title: string; description: string; one: string }> = {
   heroes: { one: "React hero section", title: "React hero sections", description: "Free React hero sections built around one idea people remember, such as a jacket you unzip. Tailwind CSS, one file each, installed with shadcn." },
+  features: { one: "React feature section", title: "React feature sections", description: "Free React feature sections that are not three cards in a row: a guided zoom, shifting panes, an exploded view and a before and after. Tailwind CSS, one file each." },
   type: { one: "React text effect", title: "React text effects and animated headlines", description: "Free React text effects: headlines you can inflate, sew, magnetise and light from the side. Real, selectable text in one Tailwind CSS file each." },
   navigation: { one: "React navigation menu", title: "React navigation menus", description: "Free React navigation menus worth opening, from a folded paper map to a full screen overlay. Keyboard friendly, one file each, installed with shadcn." },
   cards: { one: "React card and gallery component", title: "React cards and image galleries", description: "Free React cards and image galleries that are not another grid: a record crate, a contact sheet, photos on a clothesline. One file each, with shadcn." },
@@ -113,6 +114,8 @@ function blocks(list: Block[], level = 2): string {
         case "list": return b.items.map((x, i) => `${b.ordered ? `${i + 1}.` : "-"} ${x}`).join("\n");
         case "table": return [b.head, b.head.map(() => "---"), ...b.rows].map((r) => `| ${r.map((c) => c.replace(/\|/g, "\\|")).join(" | ")} |`).join("\n");
         case "note": return `> ${b.title ? `**${b.title}** ` : ""}${b.text}`;
+        case "cards": return b.items.map((i) => `- [${i.title}](${i.href.startsWith("/") ? `${abs(i.href)}.md` : i.href}): ${i.text}`).join("\n");
+        case "steps": return b.items.map((i, n) => `${"#".repeat(level + 1)} ${n + 1}. ${i.title}\n\n${blocks(i.blocks, level + 2)}`).join("\n\n");
         case "tabs": return b.tabs.map((t) => `${"#".repeat(level + 1)} ${t.label}\n\n${blocks(t.blocks, level + 2)}`).join("\n\n");
       }
     })
@@ -191,7 +194,7 @@ function build(): Page[] {
       `${SITE_NAME} has ${n("components")} components, ${n("templates")} templates, ${n("backgrounds")} backgrounds, ${n("loaders")} loaders and ${getDesignIndex().length} DESIGN.md briefs. Everything installs with the shadcn CLI, works with React and Tailwind CSS, and is MIT licensed.`,
       `\`\`\`bash\nnpx shadcn@latest add ${SITE_URL}/r/<name>.json\n\`\`\``,
       ...(Object.keys(SECTIONS) as Owner[]).map((o) => `## [${SECTIONS[o].name}](${abs(`/${o}`)}.md)\n\n${getKinds(o).map((k) => link(`/${o}/${k.id}`, k.title, k.text)).join("\n") || SECTIONS[o].description}`),
-      `## [Design systems](${abs("/design")}.md)\n\n${getDesignGroups().map((g) => link(`/design/${g.id}`, g.title, g.brands.map((b) => b.name).join(", "))).join("\n")}`,
+      `## [Brand styles](${abs("/design")}.md)\n\n${getDesignGroups().map((g) => link(`/design/${g.id}`, g.title, g.brands.map((b) => b.name).join(", "))).join("\n")}`,
       `## Documentation\n\n${docs.map((d) => link(`/docs/${d.slug}`, d.title, d.lead)).join("\n")}`,
     ),
     source: items.map((i) => i.name).join(),
@@ -204,14 +207,14 @@ function build(): Page[] {
   const brands = getDesignIndex(), groups = getDesignGroups();
   const design: Page[] = [
     {
-      path: "/design", map: "pages", title: "DESIGN.md files of famous design systems", heading: "Design systems", trail: [],
+      path: "/design", map: "pages", title: "DESIGN.md files of famous design systems", heading: "Brand styles", trail: [],
       description: `Free DESIGN.md files for ${brands.length} well known brands. Drop one in your project and your AI coding tool builds with those colours, type and spacing.`,
       images: [], share: { look: "brand", line: `${brands.length} DESIGN.md files for AI tools`, stills: [], tone: { page: "#0b0b0c", ink: "#ffffff" }, swatch: ["stripe", "spotify", "figma", "airbnb", "linear", "notion"].flatMap((s) => getDesign(s)?.tone.mark ?? []) },
-      markdown: page("# Design systems", "How well known brands use colour, type and space, written down. Save one as `DESIGN.md` in your project and ask your AI tool to follow it.", ...groups.map((g) => `## [${g.title}](${abs(`/design/${g.id}`)}.md)\n\n${g.brands.map((b) => link(`/design/${b.slug}`, b.name, b.tagline)).join("\n")}`)),
-      source: brands.map((b) => b.slug).join(), ld: [listOf("Design systems", "/design", brands.map((b) => ({ name: b.name, path: `/design/${b.slug}` })))],
+      markdown: page("# Brand styles", "How well known brands use colour, type and space, written down. Save one as `DESIGN.md` in your project and ask your AI tool to follow it.", ...groups.map((g) => `## [${g.title}](${abs(`/design/${g.id}`)}.md)\n\n${g.brands.map((b) => link(`/design/${b.slug}`, b.name, b.tagline)).join("\n")}`)),
+      source: brands.map((b) => b.slug).join(), ld: [listOf("Brand styles", "/design", brands.map((b) => ({ name: b.name, path: `/design/${b.slug}` })))],
     },
     ...groups.map((g): Page => ({
-      path: `/design/${g.id}`, map: "design", title: `${g.title} design systems as DESIGN.md`, heading: g.title, trail: [{ name: "Design systems", path: "/design" }],
+      path: `/design/${g.id}`, map: "design", title: `${g.title} design systems as DESIGN.md`, heading: g.title, trail: [{ name: "Brand styles", path: "/design" }],
       description: fit(`Free DESIGN.md files for ${g.brands.slice(0, 5).map((b) => b.name).join(", ")}${g.brands.length > 5 ? " and more" : ""}.`, ["Colours, type and spacing your AI coding tool can follow.", "Plain text, ready to save."]),
       images: [], share: { look: "brand", line: `${g.brands.length} DESIGN.md files for AI tools`, stills: [], tone: { page: "#0b0b0c", ink: "#ffffff" }, swatch: g.brands.slice(0, 6).map((b) => getDesign(b.slug)!.tone.mark) },
       markdown: page(`# ${g.title} design systems`, g.brands.map((b) => link(`/design/${b.slug}`, b.name, b.tagline)).join("\n")),
@@ -222,7 +225,7 @@ function build(): Page[] {
       return {
         path, map: "design", title: `${b.name} design system: colours, fonts, DESIGN.md`, heading: b.name,
         description: fit(b.tagline, [`The ${b.name} colours, type and spacing as a free DESIGN.md.`, "Made for AI coding tools.", "Copy or download it."]),
-        trail: [{ name: "Design systems", path: "/design" }, ...(group ? [{ name: group.title, path: `/design/${group.id}` }] : [])],
+        trail: [{ name: "Brand styles", path: "/design" }, ...(group ? [{ name: group.title, path: `/design/${group.id}` }] : [])],
         images: [], share: { look: "brand", line: "Colours, type and spacing as DESIGN.md", stills: [], tone: d.colors.length ? { page: d.tone.page, ink: d.tone.ink } : { page: "#0b0b0c", ink: "#ffffff" }, swatch: d.colors.length ? d.swatch : [...new Set(d.body.match(/#[0-9a-f]{6}\b/gi)?.map((c) => c.toLowerCase()))] },
         markdown: page(`# ${b.name} design system`, `> ${b.tagline}`, `Written from the public look of ${b.name} for reference. Not affiliated with or endorsed by ${b.name}. Save the original file as DESIGN.md: ${SITE_URL}/design-md/${b.slug}.md`, d.colors.length > 0 && `## Palette\n\n${d.colors.map((c) => `- ${c.key}: \`${c.value}\``).join("\n")}`, d.body.trim()),
         source: d.body + b.tagline,

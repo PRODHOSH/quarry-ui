@@ -11,7 +11,6 @@ import { entriesOf, kindLabel } from "@/components/site/listing";
 import { GroupHeading } from "@/components/site/page-header";
 import { getDesignCards } from "@/lib/design";
 import { getItem, getItems, getKinds, ownerOf } from "@/lib/registry";
-import { cn } from "@/lib/utils";
 
 /** The order of the wall on the home page. Everything else follows in the recommended order. */
 const FIRST = ["clothesline", "the-long-dusk", "zip-reveal", "chrome-silk", "map-menu", "nila-raman", "balloon-type", "lighthouse-footer", "ring-caustic", "stitch-type", "foldaway", "image-trail", "pool-footer", "contact-sheet", "not-found-stone", "alpine-footer", "ninebore", "liquid-chrome", "harvest-footer", "record-crate"];
@@ -54,13 +53,13 @@ export function HomeDashboard() {
       </Row>
 
       <Row title="Find what you need" text="Every component, sorted by the job it does" href="/components" link="See them all">
-        <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 lg:grid-cols-4">
-          {getKinds("components").map((kind, i) => {
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 lg:grid-cols-5">
+          {getKinds("components").map((kind) => {
             const face = getItem(FACES[kind.id] ?? "") ?? kind.items[0];
             return (
-              <li key={kind.id} className={cn("group relative flex flex-col", i === 0 && "col-span-2 lg:row-span-2")}>
-                <div className="grow overflow-hidden rounded-xl border transition-colors duration-200 group-hover:border-foreground/35">
-                  <ComponentThumb name={face.name} stage={face.meta.stage} theme={face.meta.theme} className={i === 0 ? "h-full" : undefined} />
+              <li key={kind.id} className="group relative">
+                <div className="overflow-hidden rounded-xl border transition-colors duration-200 group-hover:border-foreground/35">
+                  <ComponentThumb name={face.name} stage={face.meta.stage} theme={face.meta.theme} />
                 </div>
                 <div className="mt-2 flex min-h-7 items-baseline justify-between gap-3">
                   <Link href={`/components/${kind.id}`} className="truncate font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-xl group-hover:underline">{kind.title}</Link>
@@ -76,15 +75,15 @@ export function HomeDashboard() {
         <AskDemo />
       </Row>
 
-      <Row title="Design systems" text="Written briefs of well known brands, for your AI tool to follow" href="/design" link={`All ${cards.length} design systems`}>
-        <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+      <Row title="Brand styles" text="How well known brands use colour and type, for your AI tool to follow" href="/design" link={`All ${cards.length} brand styles`}>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-4 sm:gap-x-5 lg:grid-cols-6">
           {brands.map((d) => <li key={d.slug}><DesignTile card={d} compact /></li>)}
         </ul>
       </Row>
 
       <Row title="No account needed" text="Quarry UI is a free library of React components, website templates, backgrounds and loaders. Browse, copy and install all of it without signing in">
         <p className="max-w-[44rem] leading-relaxed text-muted-foreground">
-          Sign in with Google or GitHub only if you want to save items and copy prompts without a limit. We ask for your name, email address and profile picture to make your account and show you that you are signed in, and for nothing else. We never sell it or use it for ads. The <Link href="/privacy" className="text-foreground underline underline-offset-4">Privacy Policy</Link> says exactly what is stored and how to delete it.
+          Saving works without an account too. Sign in with Google or GitHub only if you want your saved list on every device, or more than two prompts. We ask for your name, email address and profile picture to make your account and show you that you are signed in, and for nothing else. We never sell it or use it for ads. The <Link href="/privacy" className="text-foreground underline underline-offset-4">Privacy Policy</Link> says exactly what is stored and how to delete it.
         </p>
       </Row>
     </div>

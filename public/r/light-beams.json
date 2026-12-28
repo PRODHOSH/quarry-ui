@@ -18,7 +18,7 @@
     "stage": "fill",
     "theme": "obsidian"
   },
-  "docs": "import { LightBeams } from \"@/components/light-beams\"\n\n<div className=\"h-screen\">\n  <LightBeams look=\"ice\">\n    <h1>Your headline</h1>\n  </LightBeams>\n</div>",
+  "docs": "import { LightBeams } from \"@/components/light-beams\"\n\n<div className=\"h-screen\">\n  <LightBeams look=\"ember\">\n    <h1>Your headline</h1>\n  </LightBeams>\n</div>",
   "categories": [
     "backgrounds"
   ],

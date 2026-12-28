@@ -46,6 +46,32 @@ const PROBLEMS: Record<string, string> = {
 
 const never = () => () => {};
 
+/** What somebody saved without an account. It stays in this browser until they sign in. */
+const HERE = "quarry-saved", HERE_CHANGED = "quarry-saved";
+const readHere = () => {
+  try {
+    return localStorage.getItem(HERE) ?? "";
+  } catch {
+    return "";
+  }
+};
+const writeHere = (keys: string[]) => {
+  try {
+    if (keys.length) localStorage.setItem(HERE, keys.join(" "));
+    else localStorage.removeItem(HERE);
+  } catch {}
+  window.dispatchEvent(new Event(HERE_CHANGED));
+};
+const watchHere = (tell: () => void) => {
+  window.addEventListener(HERE_CHANGED, tell);
+  window.addEventListener("storage", tell);
+  return () => {
+    window.removeEventListener(HERE_CHANGED, tell);
+    window.removeEventListener("storage", tell);
+  };
+};
+const keysHere = () => readHere().split(" ").filter((k) => /^[a-z]+:[a-z0-9][a-z0-9.-]*$/.test(k));
+
 /**
  * Holds the signed in person and their saved items for the whole app. The session is a cookie this code cannot read.
  * A second cookie, `qin`, only says that there is one, so visitors who never signed in cause no request at all.
@@ -56,7 +82,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [asked, setAsked] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
-  const [bookmarks, setBookmarks] = useState<Set<string>>(new Set());
+  const [mine, setBookmarks] = useState<Set<string>>(new Set());
+  const here = useSyncExternalStore(watchHere, readHere, () => "");
+  const bookmarks = useMemo(() => (user ? mine : new Set(here.split(" ").filter(Boolean))), [user, mine, here]);
 
   useEffect(() => {
     if (!/(?:^|; )qin=1/.test(document.cookie)) return;
@@ -67,6 +95,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!alive || !me) return;
         setUser(me.user);
         setBookmarks(new Set(me.bookmarks));
+        // Things saved before signing in move to the account, one by one. What does not arrive stays here for next time.
+        const waiting = me.user ? keysHere() : [];
+        if (!waiting.length) return;
+        setBookmarks(new Set([...me.bookmarks, ...waiting]));
+        void (async () => {
+          const left: string[] = [];
+          for (const k of waiting) {
+            const [kind, slug] = k.split(":");
+            const res = me.bookmarks.includes(k) ? null : await send("PUT", "/api/bookmarks", { kind, slug }).catch(() => ({ ok: false, status: 0 }));
+            // 400 means the item no longer exists, so there is nothing to keep.
+            if (res && !res.ok && res.status !== 400) left.push(k);
+          }
+          writeHere(left);
+        })();
       })
       .catch(() => {})
       .finally(() => alive && setAsked(true));
@@ -105,12 +147,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const toggleBookmark = useCallback(
     async (kind: BookmarkKind, slug: string) => {
+      const k = key(kind, slug), had = bookmarks.has(k);
       if (!user) {
-        setReason(null);
-        setDialogOpen(true);
+        const kept = keysHere().filter((x) => x !== k);
+        writeHere(had ? kept : [...kept, k]);
         return;
       }
-      const k = key(kind, slug), had = bookmarks.has(k);
       const set = (on: boolean) =>
         setBookmarks((prev) => {
           const next = new Set(prev);

@@ -69,7 +69,7 @@ export function Markdown({ source, className }: { source: string; className?: st
       i++;
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++;
-      out.push(<pre key={k++} className="my-5 overflow-x-auto rounded-xl border bg-card p-4 font-mono text-[13px] leading-relaxed"><code>{buf.join("\n")}</code></pre>);
+      out.push(<pre key={k++} className="my-5 overflow-x-auto rounded-2xl bg-card p-4 font-mono text-[13px] leading-relaxed"><code>{buf.join("\n")}</code></pre>);
       continue;
     }
 
@@ -78,10 +78,10 @@ export function Markdown({ source, className }: { source: string; className?: st
       const level = h[1].length;
       const text = h[2].replace(/\s+#+\s*$/, "");
       const id = slugify(text);
-      if (level === 1) out.push(<h2 key={k++} id={id} className="mt-12 scroll-mt-24 text-2xl font-semibold tracking-tight first:mt-0">{inline(text)}</h2>);
-      else if (level === 2) out.push(<h2 key={k++} id={id} className="mt-14 scroll-mt-24 border-t pt-8 text-2xl font-semibold tracking-tight first:mt-0 first:border-0 first:pt-0">{inline(text)}</h2>);
-      else if (level === 3) out.push(<h3 key={k++} id={id} className="mt-8 scroll-mt-24 text-lg font-semibold tracking-tight">{inline(text)}</h3>);
-      else out.push(<h4 key={k++} id={id} className="mt-6 scroll-mt-24 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{inline(text)}</h4>);
+      if (level === 1) out.push(<h2 key={k++} id={id} className="mt-10 scroll-mt-20 text-lg font-medium tracking-[-0.01em] first:mt-0">{inline(text)}</h2>);
+      else if (level === 2) out.push(<h2 key={k++} id={id} className="mt-10 scroll-mt-20 text-lg font-medium tracking-[-0.01em] first:mt-0">{inline(text)}</h2>);
+      else if (level === 3) out.push(<h3 key={k++} id={id} className="mt-7 scroll-mt-20 font-medium">{inline(text)}</h3>);
+      else out.push(<h4 key={k++} id={id} className="mt-6 scroll-mt-20 text-[0.9375rem] font-medium text-muted-foreground">{inline(text)}</h4>);
       i++;
       continue;
     }
@@ -91,7 +91,7 @@ export function Markdown({ source, className }: { source: string; className?: st
     if (line.startsWith(">")) {
       const buf: string[] = [];
       while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
-      out.push(<blockquote key={k++} className="my-5 rounded-xl border bg-muted/40 px-4 py-3 text-sm leading-relaxed text-muted-foreground">{inline(buf.join(" "))}</blockquote>);
+      out.push(<blockquote key={k++} className="my-5 rounded-2xl bg-card px-5 py-4 text-[0.9375rem] leading-relaxed text-muted-foreground">{inline(buf.join(" "))}</blockquote>);
       continue;
     }
 
@@ -101,9 +101,9 @@ export function Markdown({ source, className }: { source: string; className?: st
       const rows: string[][] = [];
       while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(splitRow(lines[i++]));
       out.push(
-        <div key={k++} className="my-5 overflow-x-auto rounded-xl border">
+        <div key={k++} className="my-5 overflow-x-auto rounded-2xl bg-card">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
-            <thead className="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
+            <thead className="border-b">
               <tr>{head.map((c, j) => <th key={j} className="px-4 py-2.5 font-medium">{inline(c)}</th>)}</tr>
             </thead>
             <tbody>
@@ -135,14 +135,14 @@ export function Markdown({ source, className }: { source: string; className?: st
         i++;
       }
       const Tag = ordered ? "ol" : "ul";
-      out.push(<Tag key={k++} className={cn("my-4 space-y-2 text-[15px] leading-relaxed text-muted-foreground marker:text-muted-foreground/60", ordered ? "list-decimal pl-5" : "list-disc pl-5")}>{items}</Tag>);
+      out.push(<Tag key={k++} className={cn("my-4 space-y-2 text-base leading-relaxed text-muted-foreground marker:text-muted-foreground/60", ordered ? "list-decimal pl-5" : "list-disc pl-5")}>{items}</Tag>);
       continue;
     }
 
     const buf: string[] = [line];
     i++;
     while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\|)/.test(lines[i])) buf.push(lines[i++]);
-    out.push(<p key={k++} className="my-4 text-[15px] leading-relaxed text-muted-foreground">{inline(buf.join(" "))}</p>);
+    out.push(<p key={k++} className="my-4 text-base leading-relaxed text-muted-foreground">{inline(buf.join(" "))}</p>);
   }
 
   return <div className={className}>{out}</div>;

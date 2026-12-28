@@ -45,11 +45,11 @@ export function AskDemo() {
   const steps = ["Searched @quarry", `Found ${ask.title}`, "Added it to your project"];
 
   return (
-    <div ref={box} className="grid overflow-hidden rounded-2xl border lg:grid-cols-[1fr_1.15fr]">
+    <div ref={box} className="grid overflow-hidden rounded-2xl bg-card lg:grid-cols-[1fr_1.15fr]">
       <div className="flex min-w-0 flex-col gap-7">
         <ul className="flex grow flex-col divide-y border-b">
           {ASKS.map((a, i) => (
-            <li key={a.name} className={cn("flex grow items-center justify-between gap-3 pr-3 transition-colors", i === at && "bg-card")}>
+            <li key={a.name} className={cn("flex grow items-center justify-between gap-3 pr-3 transition-colors", i === at && "bg-accent")}>
               <button type="button" aria-pressed={i === at} onClick={() => { setAt(i); setTime(0); }} className={cn("min-w-0 flex-1 self-stretch text-pretty py-5 pl-5 text-left text-base transition-colors hover:text-foreground focus-visible:-outline-offset-2 sm:pl-7 sm:text-lg lg:text-[1.375rem] lg:leading-snug lg:tracking-[-0.01em]", i !== at && "text-muted-foreground")}>{a.say}</button>
               <CopyButton value={a.say} />
             </li>
@@ -63,12 +63,12 @@ export function AskDemo() {
           </div>
           <ul className="mt-6 flex items-center gap-5 text-muted-foreground">
             {(["claude-code", "cursor", "codex", "v0"] as const).map((a) => <li key={a}>{AGENT_ICONS[a]("size-5")}</li>)}
-            <li className="text-sm">and anything that speaks MCP</li>
+            <li className="text-sm">and most other AI tools</li>
           </ul>
         </div>
       </div>
 
-      <div aria-hidden className="flex min-h-[30rem] min-w-0 flex-col bg-muted/60 p-4 sm:p-7 lg:border-l">
+      <div aria-hidden className="flex min-h-[30rem] min-w-0 flex-col bg-muted/50 p-4 sm:p-7 lg:border-l">
         <div className="flex min-h-[4.5rem] justify-end sm:min-h-[3.25rem]">
           <p className="h-fit max-w-[30rem] rounded-2xl rounded-br-md bg-foreground px-4 py-3 text-[0.9375rem] leading-snug text-background">
             {ask.say.slice(0, letters)}

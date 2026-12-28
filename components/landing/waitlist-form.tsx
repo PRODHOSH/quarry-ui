@@ -37,7 +37,7 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-12 items-center gap-3 rounded-full border px-5 text-sm font-normal"
+            className="flex h-12 items-center gap-3 rounded-xl bg-background px-4 text-sm font-normal"
           >
             <motion.span
               initial={{ scale: 0 }}
@@ -47,7 +47,7 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
             >
               <Check className="size-3" strokeWidth={3} />
             </motion.span>
-            You&apos;re on the list. We&apos;ll email you the day Quarry opens.
+            You&apos;re on the list. We&apos;ll email you the day Quarry Pro opens.
           </motion.div>
         ) : (
           <motion.form
@@ -57,7 +57,7 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -6 }}
             noValidate
-            className="group relative flex h-12 items-center rounded-full border bg-card/40 pl-5 pr-1.5 transition-colors focus-within:border-foreground/40"
+            className="group relative flex h-12 items-center rounded-xl bg-background pl-4 pr-1.5 focus-within:ring-2 focus-within:ring-ring"
           >
             <label htmlFor={id} className="sr-only">
               Email address
@@ -76,7 +76,7 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:opacity-60"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:opacity-60"
             >
               {status === "loading" ? "Joining" : "Notify me"}
               <ArrowRight className="size-3.5" />
@@ -88,9 +88,9 @@ export function WaitlistForm({ id = "waitlist-email" }: { id?: string }) {
       <p
         role="status"
         aria-live="polite"
-        className={`mt-3 h-5 text-center text-xs font-normal ${status === "error" ? "text-red-400" : "text-muted-foreground"}`}
+        className={`mt-3 h-5 text-[0.8125rem] font-normal ${status === "error" ? "text-red-400" : "text-muted-foreground"}`}
       >
-        {status === "error" ? message : status === "success" ? "" : "We will email you once, when we open."}
+        {status === "error" ? message : status === "success" ? "" : "Only for this. No newsletter."}
       </p>
     </div>
   );
